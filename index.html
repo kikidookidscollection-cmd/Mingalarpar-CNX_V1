@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mingalabar Chiang Mai — Editorial & Broadcast Studio</title>
+  <title>Mingalabar Chiang Mai — Senior Editorial & Broadcast Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -95,10 +95,10 @@
 
     .studio-grid {
       display: grid;
-      grid-template-columns: 340px 380px 1fr;
+      grid-template-columns: 355px 380px 1fr;
       gap: 16px;
       padding: 16px;
-      max-width: 1640px;
+      max-width: 1660px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
@@ -146,12 +146,12 @@
       font-size: 0.86rem;
       font-family: inherit;
     }
-    textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
+    textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .news-feed {
-      max-height: 220px;
+      max-height: 190px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -247,61 +247,88 @@
 
 <header>
   <div class="brand-lockup">
-    <!-- Exact Original Brand Crest SVG (#490E17 & #C6A25A) -->
-    <svg width="46" height="46" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="116" height="116" rx="22" fill="#490E17" stroke="#C6A25A" stroke-width="4"/>
-      <path d="M26 24 Q14 54 26 84" fill="none" stroke="#C6A25A" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M94 24 Q106 54 94 84" fill="none" stroke="#C6A25A" stroke-width="3.5" stroke-linecap="round"/>
-      <polygon points="60,16 82,29 76,58 44,58 38,29" fill="none" stroke="#C6A25A" stroke-width="3.5"/>
-      <polyline points="48,58 60,44 72,58" fill="none" stroke="#C6A25A" stroke-width="3"/>
-      <circle cx="60" cy="40" r="4" fill="#C6A25A"/>
-      <polygon points="34,76 60,58 86,76" fill="#C6A25A"/>
-      <path d="M30 82 Q45 76 60 82 T90 82" fill="none" stroke="#C6A25A" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M34 90 Q47 85 60 90 T86 90" fill="none" stroke="#C6A25A" stroke-width="3" stroke-linecap="round"/>
-      <text x="60" y="106" text-anchor="middle" fill="#C6A25A" font-family="Playfair Display, serif" font-size="11" font-weight="800">Mingalabar</text>
+    <!-- Exact IMG_0609.jpeg Official Brand Logo SVG -->
+    <svg width="56" height="56" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="lanternGlowHeader" cx="50%" cy="62%" r="45%">
+          <stop offset="0%" stop-color="#E5C47A" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#490E17" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="200" height="200" rx="28" fill="#490E17" stroke="#C6A25A" stroke-width="4"/>
+      <!-- Warm lantern inner glow -->
+      <polygon points="100,24 128,38 126,86 74,86 72,38" fill="url(#lanternGlowHeader)"/>
+      <!-- Left and right vertical curved arches -->
+      <path d="M 64 56 C 53 70, 53 96, 56 112" fill="none" stroke="#C6A25A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 136 56 C 147 70, 147 96, 144 112" fill="none" stroke="#C6A25A" stroke-width="5" stroke-linecap="round"/>
+      <!-- 3D Geometric Yi Peng Sky Lantern -->
+      <polygon points="100,24 128,38 126,86 74,86 72,38" fill="none" stroke="#C6A25A" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Center vertical ridge -->
+      <line x1="100" y1="24" x2="100" y2="54" stroke="#C6A25A" stroke-width="4.5" stroke-linecap="round"/>
+      <!-- Inverted-V front opening -->
+      <polyline points="74,86 100,54 126,86" fill="none" stroke="#C6A25A" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Top-right L-shaped highlight -->
+      <polyline points="112,38 120,42 120,56" fill="none" stroke="#C6A25A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Bottom oval rim & hanging flame/wick -->
+      <ellipse cx="100" cy="88" rx="26" ry="7.5" fill="none" stroke="#C6A25A" stroke-width="4.5"/>
+      <path d="M 96 86 Q 100 94 104 86" fill="none" stroke="#C6A25A" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Doi Suthep Mountain Peak & Two Ping River Waves -->
+      <path d="M 58 116 Q 74 108 86 110 Q 100 100 114 110 Q 126 108 142 116 Q 138 123 134 126 Q 122 119 112 123 Q 100 128 88 123 Q 78 119 66 126 Q 62 123 58 116 Z" fill="#C6A25A"/>
+      <path d="M 69 131 Q 80 126 90 130 Q 100 135 110 130 Q 120 126 131 131 Q 122 141 100 143 Q 78 141 69 131 Z" fill="#C6A25A"/>
+      <!-- Brand Wordmark: Mingalabar (Gold) + Chiang Mai (White) -->
+      <text x="100" y="168" text-anchor="middle" fill="#C6A25A" font-family="Playfair Display, Georgia, serif" font-size="27" font-weight="800" letter-spacing="0.2">Mingalabar</text>
+      <text x="100" y="188" text-anchor="middle" fill="#F5F3EE" font-family="Playfair Display, Georgia, serif" font-size="16" font-weight="700" letter-spacing="0.4">Chiang Mai</text>
     </svg>
+
     <div class="brand-title">
-      <h1>Mingalabar Chiang Mai <span style="font-weight:400; font-style:italic; color:#F5F3EE;">Editorial & Broadcast Studio</span></h1>
-      <p>ချင်းမိုင်နှင့် ထိုင်းနိုင်ငံရောက် မြန်မာများအတွက် သတင်းအချက်အလက်၊ Dynamic Card နှင့် မြန်မာအသံထွက် ဗီဒီယို စတူဒီယို</p>
+      <h1>Mingalabar Chiang Mai <span style="font-weight:400; font-style:italic; color:#F5F3EE;">Senior Reporter & Press Studio</span></h1>
+      <p>ချင်းမိုင်နှင့် ထိုင်းနိုင်ငံရောက် မြန်မာများအတွက် သတင်းအချက်အလက် အကိုးအကားအပြည့်အစုံနှင့် Dynamic Press Card စတူဒီယို</p>
     </div>
   </div>
 
   <div class="api-bar">
     <span id="engineStatus" class="status-pill">● Gemini API Ready</span>
-    <input type="password" id="apiKeyInput" placeholder="AIzaSy... Gemini API Key ထည့်ပါ" style="width:210px; padding:6px 10px; font-size:0.78rem;" />
+    <input type="password" id="apiKeyInput" placeholder="AIzaSy... Gemini API Key ထည့်ပါ" style="width:205px; padding:6px 10px; font-size:0.78rem;" />
     <button class="btn btn-burgundy btn-sm" id="syncKeyBtn">Sync</button>
+    <label class="btn btn-outline btn-sm" style="cursor:pointer;" title="IMG_0609.jpeg မူရင်းဖိုင် တိုက်ရိုက်တင်ရန်">
+      🖼️ Logo (IMG_0609)
+      <input type="file" id="uploadLogoInput" accept="image/*" hidden />
+    </label>
   </div>
 </header>
 
 <main class="studio-grid">
-  <!-- Column 1: Live News & Translation -->
+  <!-- Column 1: Senior Reporter News Engine -->
   <section class="panel">
     <div class="panel-title">
-      <span>၁။ သတင်းဆွဲယူရန် & မြန်မာသဒ္ဒါ ဘာသာပြန်</span>
+      <span>၁။ သတင်းရင်းမြစ် & Senior Reporter ရေးသားမှု</span>
     </div>
 
     <div class="row">
       <button class="btn btn-burgundy btn-sm" id="fetchRssBtn">🔄 Auto-Fetch</button>
-      <input type="text" id="searchInput" placeholder="ဥပမာ- Chiang Mai traffic, visa..." style="flex:1;" />
+      <input type="text" id="searchInput" placeholder="ဥပမာ- Chiang Mai visa, PM2.5..." style="flex:1;" />
       <button class="btn btn-sm" id="searchBtn">🔍 ရှာမည်</button>
     </div>
 
     <div id="newsFeed" class="news-feed"></div>
 
     <div>
-      <label class="field-lbl">မူရင်းသတင်းစာသား (Thai / English)</label>
-      <textarea id="rawNewsInput" placeholder="သတင်းစာသား ထည့်ပါ (သို့မဟုတ် အပေါ်မှ ရွေးပါ)...">Chiang Mai Municipality announced enhanced traffic management and night-market security around Tha Phae Gate and the Old City moat ahead of the cool-season tourist peak.</textarea>
-      <button class="btn" id="translateBtn" style="width:100%; margin-top:6px;">✨ မြန်မာသဒ္ဒါမှန် ဘာသာပြန် & ခေါင်းစဉ်ထုတ်ရန်</button>
+      <label class="field-lbl">မူရင်းသတင်းစာသားနှင့် ရင်းမြစ် (Source Text / URL)</label>
+      <textarea id="rawNewsInput" placeholder="သတင်းစာသား ထည့်ပါ (သို့မဟုတ် အပေါ်မှ ရွေးပါ)...">Chiang Mai Municipality and Traffic Police announced on November 29, 2026 that new smart traffic controls and extra tourist police patrols have been deployed around Tha Phae Gate, the Old City moat, and Night Bazaar ahead of the peak cool-season tourist influx.</textarea>
+      <div class="row" style="margin-top:6px;">
+        <input type="text" id="sourceRefInput" value="Chiang Mai Municipality / Chiang Mai News" placeholder="ရင်းမြစ်အမည် (ဥပမာ- Bangkok Post)" style="flex:1;" />
+        <button class="btn" id="translateBtn">✍️ Senior Reporter ပုံစံရေးမည်</button>
+      </div>
     </div>
 
     <div>
-      <label class="field-lbl">Facebook Post စာသား (Short / Full)</label>
+      <label class="field-lbl">Facebook Post စာသား (စာဖတ်သူ စိတ်ဝင်တစား ဖတ်ရှုနိုင်မည့် ပုံစံ)</label>
       <div class="row" style="margin-bottom:6px;">
-        <button class="pill-btn active" id="modeFullBtn" style="flex:1;">📰 သတင်းအပြည့်အစုံ</button>
+        <button class="pill-btn active" id="modeFullBtn" style="flex:1;">📰 သတင်းအပြည့်အစုံ (Senior Reporter)</button>
         <button class="pill-btn" id="modeShortBtn" style="flex:1;">⚡ သတင်းအကျဉ်း</button>
         <button class="btn btn-outline btn-sm" id="copyFbBtn">📋 Copy</button>
       </div>
-      <textarea id="fbPostBox" style="min-height:110px;"></textarea>
+      <textarea id="fbPostBox" style="min-height:175px;"></textarea>
     </div>
   </section>
 
@@ -311,7 +338,6 @@
       <span>၂။ Realistic ဓာတ်ပုံထုတ်ရန် & Multi-Photo (၁-၄ ပုံ)</span>
     </div>
 
-    <!-- Real AI Photographic Image Generator -->
     <div>
       <label class="field-lbl">🎨 AI Realistic Press Photo Generator (ဓာတ်ပုံအစစ်ထုတ်ရန်)</label>
       <div class="row">
@@ -328,7 +354,6 @@
       </div>
     </div>
 
-    <!-- Multi-Photo Upload & Layout -->
     <div>
       <label class="field-lbl">📁 ကိုယ်ပိုင်ဓာတ်ပုံများ ရွေးထည့်ရန် (၁ ပုံ မှ ၄ ပုံအထိ)</label>
       <div class="row">
@@ -349,15 +374,14 @@
       <div id="photoTray" class="photo-grid-tray"></div>
     </div>
 
-    <!-- Card Typography Controls -->
     <div>
       <label class="field-lbl">ခေါင်းစီး (Headline — မြန်မာသဒ္ဒါ အဖြတ်အတောက် ညီညာစွာ စီပေးသည်)</label>
-      <textarea id="headlineInput" style="min-height:68px;">ချင်းမိုင်မြို့ တာ့ဖဲဂိတ်နှင့် မြို့တွင်း ယာဉ်ကြောစနစ်သစ် စတင်ကျင့်သုံး၊ ခရီးသွားရာသီ လုံခြုံရေး တိုးမြှင့်</textarea>
+      <textarea id="headlineInput" style="min-height:66px;">ချင်းမိုင်မြို့ တာ့ဖဲဂိတ်နှင့် မြို့တွင်း ယာဉ်ကြောစနစ်သစ် စတင်ကျင့်သုံး၊ ခရီးသွားရာသီ လုံခြုံရေး တိုးမြှင့်</textarea>
     </div>
 
     <div>
       <label class="field-lbl">သတင်းအကျဉ်းစာပိုဒ် (Deck Summary)</label>
-      <textarea id="deckInput" style="min-height:66px;">နိုဝင်ဘာလကုန် ဆောင်းဦးခရီးသွားရာသီ အမီ ချင်းမိုင်မြို့ဟောင်း တစ်ဝိုက် စမတ်ယာဉ်ထိန်းစနစ်နှင့် ညဈေးတန်း လုံခြုံရေး အဖွဲ့များ တိုးချဲ့ချထားကြောင်း မြူနီစီပယ်အဖွဲ့က ထုတ်ပြန်သည်။</textarea>
+      <textarea id="deckInput" style="min-height:64px;">နိုဝင်ဘာလကုန် ဆောင်းဦးခရီးသွားရာသီ အမီ ချင်းမိုင်မြို့ဟောင်း တစ်ဝိုက် စမတ်ယာဉ်ထိန်းစနစ်နှင့် ညဈေးတန်း လုံခြုံရေး အဖွဲ့များ တိုးချဲ့ချထားကြောင်း မြူနီစီပယ်အဖွဲ့က ထုတ်ပြန်သည်။</textarea>
     </div>
 
     <div class="row">
@@ -371,7 +395,7 @@
       </div>
     </div>
 
-    <div id="statusToast" class="toast">အဆင်သင့်ဖြစ်ပါပြီ — API Key ထည့်ပြီး Sync နှိပ်ပါ (သို့မဟုတ် ဓာတ်ပုံများ တိုက်ရိုက်ရွေးထည့်နိုင်ပါသည်)။</div>
+    <div id="statusToast" class="toast">အဆင်သင့်ဖြစ်ပါပြီ — IMG_0609.jpeg တရားဝင် Logo အစစ်နှင့် Senior Reporter စနစ် တပ်ဆင်ပြီးပါပြီ။</div>
   </section>
 
   <!-- Column 3: Live Press Card & Export -->
@@ -397,7 +421,8 @@
     apiKey: localStorage.getItem('mcm_gemini_api_key') || '',
     ratio: '4:5',
     layout: 1,
-    photos: [], // [{ img: HTMLImageElement, src: string, label: string }]
+    photos: [],
+    customLogoImg: null,
     fbMode: 'full',
     fbFullText: '',
     fbShortText: '',
@@ -411,7 +436,6 @@
     '9:16': { w: 1080, h: 1920, apiAspect: '9:16' }
   };
 
-  // Verified Real Photographic Fallback URLs (No Vector Cartoons!)
   const REAL_PHOTO_FALLBACKS = [
     {
       keywords: ['tha phae', 'gate', 'old city', 'traffic', 'chiang mai', 'မြို့', 'တာ့ဖဲ'],
@@ -431,6 +455,32 @@
     }
   ];
 
+  // Default Senior Reporter Full Dispatch
+  const DEFAULT_SENIOR_REPORT = `ချင်းမိုင်မြို့ တာ့ဖဲဂိတ်နှင့် မြို့တွင်း ယာဉ်ကြောစနစ်သစ် စတင်ကျင့်သုံး၊ ခရီးသွားရာသီ လုံခြုံရေး တိုးမြှင့်
+
+ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ — ဆောင်းဦးခရီးသွားရာသီ အထွတ်အထိပ်ကာလသို့ ရောက်ရှိလာသည်နှင့်အမျှ ချင်းမိုင်မြို့ဟောင်း တစ်ဝိုက် ယာဉ်ကြောပိတ်ဆို့မှု လျှော့ချနိုင်ရန်နှင့် နိုင်ငံတကာ ခရီးသွားများ၏ ဘေးကင်းလုံခြုံရေး အတွက် စမတ်ယာဉ်ထိန်းစနစ်သစ်နှင့် ကင်းလှည့်လုံခြုံရေး အဖွဲ့များကို ယနေ့ နိုဝင်ဘာလ ၂၉ ရက်နေ့မှ စတင်၍ တိုးချဲ့ချထားလိုက်ပြီ ဖြစ်ကြောင်း ချင်းမိုင်မြူနီစီပယ်အဖွဲ့နှင့် ယာဉ်ထိန်းရဲတပ်ဖွဲ့က တရားဝင် ထုတ်ပြန်သည်။
+
+📍 ဖြစ်စဉ်အသေးစိတ်နှင့် အဓိက ပြောင်းလဲမှုများ
+ချင်းမိုင်မြူနီစီပယ်၏ ထုတ်ပြန်ချက်အရ ပြည်တွင်းပြည်ပ ခရီးသွား အများဆုံး လာရောက်လေ့ရှိသည့် တာ့ဖဲဂိတ် (Tha Phae Gate) ရင်ပြင်၊ ကျုံးပတ်လမ်း (Old City Moat) နှင့် ချင်းမိုင် ညဈေးတန်း (Night Bazaar) လမ်းကြောင်းတစ်လျှောက်တွင် ညနေ ၄:၀၀ နာရီမှ ည ၁၁:၀၀ နာရီအထိ တစ်လမ်းမောင်း စနစ်ထိန်းညှိမှုနှင့် အချက်ပြမီးပွိုင့် အချိန်ဇယားသစ်များကို စတင်အသုံးပြုနေပြီ ဖြစ်သည်။
+
+🎙️ တာဝန်ရှိသူများ၏ အတည်ပြုချက်နှင့် ရင်းမြစ်အကိုးအကား
+ခရီးသွားရာသီအတွင်း နေ့စဉ် ယာဉ်အစီးရေ သိန်းနှင့်ချီ ဖြတ်သန်းသွားလာနေသဖြင့် အရေးပေါ် လူနာတင်ယာဉ်များနှင့် အများပြည်သူ သွားလာရေး မနှောင့်နှေးစေရန် CCTV စောင့်ကြည့်ရေး စင်တာမှတစ်ဆင့် တိုက်ရိုက်ထိန်းချုပ်သွားမည် ဖြစ်ကြောင်း ချင်းမိုင် ခရီးသွားရဲတပ်ဖွဲ့ (Tourist Police) တာဝန်ရှိသူတစ်ဦးက အတည်ပြု ပြောကြားသည်။
+
+⚠️ ချင်းမိုင်ရောက် မြန်မာများ သတိပြုရန်အချက်
+• ညနေပိုင်း တာ့ဖဲဂိတ်နှင့် ညဈေးတန်းဘက်သို့ ဆိုင်ကယ်/ကားများဖြင့် သွားလာပါက သတ်မှတ်ယာဉ်ရပ်နားဇုန်များတွင်သာ စနစ်တကျ ရပ်နားကြရန်နှင့် ဆိုင်ကယ်ဦးထုပ်၊ ယာဉ်မောင်းလိုင်စင် အပြည့်အစုံ ယူဆောင်သွားကြရန် သတိပေးအပ်ပါသည်။
+
+ရင်းမြစ်: Chiang Mai Municipality / Chiang Mai News
+#MingalabarChiangMai #ChiangMaiNews #ThaPhaeGate #ChiangMaiTraffic`;
+
+  const DEFAULT_SHORT_REPORT = `ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ — ဆောင်းဦးခရီးသွားရာသီ အမီ ချင်းမိုင်မြို့ဟောင်း တာ့ဖဲဂိတ်နှင့် ညဈေးတန်း တစ်ဝိုက် စမတ်ယာဉ်ထိန်းစနစ်သစ်နှင့် လုံခြုံရေးအဖွဲ့များ တိုးချဲ့ချထားကြောင်း ချင်းမိုင်မြူနီစီပယ်အဖွဲ့က ထုတ်ပြန်သည်။ ညနေပိုင်း သွားလာသူများအနေဖြင့် ယာဉ်စည်းကမ်းနှင့် သတ်မှတ်ရပ်နားဇုန်များကို လိုက်နာကြရန် အသိပေးအပ်ပါသည်။
+
+ရင်းမြစ်: Chiang Mai Municipality / Chiang Mai News
+#MingalabarChiangMai #ChiangMaiNews`;
+
+  state.fbFullText = DEFAULT_SENIOR_REPORT;
+  state.fbShortText = DEFAULT_SHORT_REPORT;
+  document.getElementById('fbPostBox').value = DEFAULT_SENIOR_REPORT;
+
   const canvas = document.getElementById('pressCanvas');
   const ctx = canvas.getContext('2d');
   const toastEl = document.getElementById('statusToast');
@@ -447,6 +497,23 @@
     toastEl.textContent = msg;
     toastEl.className = 'toast' + (isErr ? ' err' : '');
   }
+
+  // Optional Direct Upload of IMG_0609.jpeg
+  document.getElementById('uploadLogoInput').onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        state.customLogoImg = img;
+        renderPressCard();
+        showToast('✅ IMG_0609.jpeg မူရင်း Logo ဖိုင်ကို တိုက်ရိုက်တင်ပြီးပါပြီ။');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Sync & Verify API Key + Discover Active Models
   async function syncGeminiModels(silent = false) {
@@ -483,7 +550,7 @@
 
       engineStatus.textContent = `● Connected (${state.discoveredTextModel})`;
       engineStatus.classList.add('connected');
-      if (!silent) showToast(`✅ API Key ချိတ်ဆက်ပြီးပါပြီ (Text: ${state.discoveredTextModel} | Image: ${state.discoveredImageModel})`);
+      if (!silent) showToast(`✅ API Key ချိတ်ဆက်ပြီးပါပြီ (Text: ${state.discoveredTextModel})`);
       return true;
     } catch (err) {
       engineStatus.textContent = '● Key Error';
@@ -507,9 +574,7 @@
   }
 
   function addPhotoToState(photoObj) {
-    if (state.photos.length >= 4) {
-      state.photos.shift();
-    }
+    if (state.photos.length >= 4) state.photos.shift();
     state.photos.push(photoObj);
     updatePhotoTray();
     setLayout(Math.min(4, Math.max(1, state.photos.length)));
@@ -543,7 +608,6 @@
     renderPressCard();
   };
 
-  // Multi-Select File Upload
   document.getElementById('multiPhotoInput').onchange = async (e) => {
     const files = Array.from(e.target.files || []).slice(0, 4);
     if (!files.length) return;
@@ -560,7 +624,7 @@
     showToast(`✅ ဓာတ်ပုံ ${state.photos.length} ပုံ ထည့်သွင်းပြီးပါပြီ။`);
   };
 
-  // Auto-generate English Photojournalism Prompt from Burmese/English News
+  // Auto-generate English Photojournalism Prompt
   document.getElementById('autoPromptBtn').onclick = async () => {
     const raw = document.getElementById('rawNewsInput').value.trim() || document.getElementById('headlineInput').value.trim();
     if (!state.apiKey) {
@@ -588,7 +652,7 @@
     }
   };
 
-  // REAL AI Photographic Image Generator (No Vector Cartoons!)
+  // REAL AI Photographic Image Generator
   document.getElementById('generateRealPhotoBtn').onclick = async () => {
     const btn = document.getElementById('generateRealPhotoBtn');
     btn.disabled = true;
@@ -598,16 +662,13 @@
     const cleanPrompt = `Real documentary photograph in Chiang Mai Thailand, ${customPrompt.replace(/[^\x20-\x7E]/g, ' ').trim() || 'Tha Phae Gate city street'}, ${stylePreset}, shot on Canon EOS R5 35mm lens, sharp focus, authentic lighting, NO illustration, NO cartoon, NO vector art, NO text.`;
 
     try {
-      if (!state.apiKey) {
-        throw new Error('API Key မထည့်ရသေးပါ');
-      }
+      if (!state.apiKey) throw new Error('API Key မထည့်ရသေးပါ');
       if (!state.discoveredImageModel) await syncGeminiModels(true);
 
       showToast('🎨 Gemini / Imagen AI ဖြင့် Realistic ဓာတ်ပုံအစစ် ဖန်တီးနေပါသည်...');
       let base64 = null;
       let mime = 'image/jpeg';
 
-      // 1. Try Imagen Predict Endpoint
       const imagenModels = ['imagen-3.0-generate-002', 'imagen-3.0-fast-generate-001'];
       for (const m of imagenModels) {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:predict?key=${encodeURIComponent(state.apiKey)}`, {
@@ -626,7 +687,6 @@
         }
       }
 
-      // 2. Fallback to Gemini Native Image Models
       if (!base64) {
         const geminiImgModels = ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview'];
         for (const gm of geminiImgModels) {
@@ -655,7 +715,6 @@
       addPhotoToState(photoObj);
       showToast('✅ AI Realistic ဓာတ်ပုံအစစ် ထုတ်ယူပြီးပါပြီ!');
     } catch (err) {
-      // Load Real Photographic Stock Photo (Never a Vector Cartoon!)
       const lowerContext = (customPrompt + ' ' + document.getElementById('headlineInput').value).toLowerCase();
       const matched = REAL_PHOTO_FALLBACKS.find(item => item.keywords.some(k => lowerContext.includes(k))) || REAL_PHOTO_FALLBACKS[0];
       try {
@@ -670,7 +729,6 @@
     }
   };
 
-  // Layout & Ratio Controls
   function setLayout(n) {
     state.layout = Number(n);
     document.querySelectorAll('#layoutButtons .pill-btn').forEach(b => {
@@ -693,13 +751,13 @@
     };
   });
 
-  // Master Burmese Grammar & Phrase-Boundary Line Wrapper
+  // Burmese Grammar & Particle-Safe Line Wrapping
   function normalizeBurmeseGrammar(text) {
     return (text || '')
       .replace(/,/g, '၊')
       .replace(/\s+([၊။])/g, '$1')
       .replace(/([၊။])([^\s\n”’])/g, '$1 $2')
-      .replace(/\s{2,}/g, ' ')
+      .replace(/[ \t]{2,}/g, ' ')
       .trim();
   }
 
@@ -732,47 +790,145 @@
     return lines;
   }
 
-  // Draw Exact Original Crest Emblem (#490E17 & #C6A25A)
-  function drawOriginalCrest(x, y, size) {
+  // Exact IMG_0609.jpeg Official Logo Renderer on Canvas
+  function drawExactIMG0609Logo(x, y, size) {
     ctx.save();
     ctx.translate(x, y);
-    const s = size / 120;
+
+    if (state.customLogoImg) {
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, Math.round(size * 0.14));
+      ctx.clip();
+      ctx.drawImage(state.customLogoImg, 0, 0, size, size);
+      ctx.strokeStyle = '#C6A25A';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    const s = size / 200;
     ctx.scale(s, s);
 
+    // #490E17 Deep Burgundy Square Crest with #C6A25A Gold Border
     ctx.fillStyle = '#490E17';
     ctx.strokeStyle = '#C6A25A';
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.roundRect(0, 0, 120, 120, 20);
+    ctx.roundRect(0, 0, 200, 200, 26);
     ctx.fill();
     ctx.stroke();
 
-    // Side Arches
-    ctx.lineWidth = 3.5;
-    ctx.beginPath(); ctx.moveTo(26, 22); ctx.quadraticCurveTo(13, 52, 26, 82); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(94, 22); ctx.quadraticCurveTo(107, 52, 94, 82); ctx.stroke();
-
-    // Sky Lantern
+    // Warm Golden Inner Lantern Glow
+    const glow = ctx.createRadialGradient(100, 74, 4, 100, 74, 42);
+    glow.addColorStop(0, 'rgba(229, 196, 122, 0.52)');
+    glow.addColorStop(1, 'rgba(73, 14, 23, 0)');
+    ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.moveTo(60, 15); ctx.lineTo(82, 28); ctx.lineTo(76, 56); ctx.lineTo(44, 56); ctx.lineTo(38, 28);
+    ctx.moveTo(100, 24);
+    ctx.lineTo(128, 38);
+    ctx.lineTo(126, 86);
+    ctx.lineTo(74, 86);
+    ctx.lineTo(72, 38);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = '#C6A25A';
+    ctx.fillStyle = '#C6A25A';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Left and right vertical curved arches
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(64, 56);
+    ctx.bezierCurveTo(53, 70, 53, 96, 56, 112);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(136, 56);
+    ctx.bezierCurveTo(147, 70, 147, 96, 144, 112);
+    ctx.stroke();
+
+    // 3D Geometric Yi Peng Sky Lantern
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(100, 24);
+    ctx.lineTo(128, 38);
+    ctx.lineTo(126, 86);
+    ctx.lineTo(74, 86);
+    ctx.lineTo(72, 38);
     ctx.closePath();
     ctx.stroke();
 
-    ctx.beginPath(); ctx.moveTo(48, 56); ctx.lineTo(60, 42); ctx.lineTo(72, 56); ctx.stroke();
-    ctx.fillStyle = '#C6A25A';
-    ctx.beginPath(); ctx.arc(60, 38, 4, 0, Math.PI * 2); ctx.fill();
+    // Center vertical ridge
+    ctx.beginPath();
+    ctx.moveTo(100, 24);
+    ctx.lineTo(100, 54);
+    ctx.stroke();
 
-    // Doi Suthep Mountain
-    ctx.beginPath(); ctx.moveTo(34, 74); ctx.lineTo(60, 56); ctx.lineTo(86, 74); ctx.closePath(); ctx.fill();
+    // Inverted-V front opening
+    ctx.beginPath();
+    ctx.moveTo(74, 86);
+    ctx.lineTo(100, 54);
+    ctx.lineTo(126, 86);
+    ctx.stroke();
 
-    // Ping River Waves
-    ctx.beginPath(); ctx.moveTo(30, 81); ctx.quadraticCurveTo(45, 75, 60, 81); ctx.quadraticCurveTo(75, 87, 90, 81); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(34, 89); ctx.quadraticCurveTo(47, 84, 60, 89); ctx.quadraticCurveTo(73, 94, 86, 89); ctx.stroke();
+    // Top-right L-shaped highlight
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(112, 38);
+    ctx.lineTo(120, 42);
+    ctx.lineTo(120, 56);
+    ctx.stroke();
 
-    ctx.font = '800 12px "Playfair Display", serif';
+    // Bottom oval rim & hanging crescent flame
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.ellipse(100, 88, 26, 7.5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(96, 86);
+    ctx.quadraticCurveTo(100, 94, 104, 86);
+    ctx.stroke();
+
+    // Doi Suthep Mountain Peak & Two Ping River Waves
+    ctx.beginPath();
+    ctx.moveTo(58, 116);
+    ctx.quadraticCurveTo(74, 108, 86, 110);
+    ctx.quadraticCurveTo(100, 100, 114, 110);
+    ctx.quadraticCurveTo(126, 108, 142, 116);
+    ctx.quadraticCurveTo(138, 123, 134, 126);
+    ctx.quadraticCurveTo(122, 119, 112, 123);
+    ctx.quadraticCurveTo(100, 128, 88, 123);
+    ctx.quadraticCurveTo(78, 119, 66, 126);
+    ctx.quadraticCurveTo(62, 123, 58, 116);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(69, 131);
+    ctx.quadraticCurveTo(80, 126, 90, 130);
+    ctx.quadraticCurveTo(100, 135, 110, 130);
+    ctx.quadraticCurveTo(120, 126, 131, 131);
+    ctx.quadraticCurveTo(122, 141, 100, 143);
+    ctx.quadraticCurveTo(78, 141, 69, 131);
+    ctx.closePath();
+    ctx.fill();
+
+    // Brand Wordmark: Mingalabar (Gold) + Chiang Mai (White)
     ctx.textAlign = 'center';
-    ctx.fillText('Mingalabar', 60, 106);
+    ctx.fillStyle = '#C6A25A';
+    ctx.font = '800 27px "Playfair Display", Georgia, serif';
+    ctx.fillText('Mingalabar', 100, 168);
+
+    ctx.fillStyle = '#F5F3EE';
+    ctx.font = '700 16px "Playfair Display", Georgia, serif';
+    ctx.fillText('Chiang Mai', 100, 188);
     ctx.textAlign = 'left';
+
     ctx.restore();
   }
 
@@ -804,7 +960,7 @@
     ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
   }
 
-  // Render Editorial Press Card (#F5F3EE Ivory + #490E17 Burgundy + #C6A25A Gold)
+  // Render Editorial Press Card
   function renderPressCard() {
     const W = canvas.width;
     const H = canvas.height;
@@ -813,31 +969,29 @@
     const IVORY = '#F5F3EE';
     const CHARCOAL = '#1A1816';
 
-    // Card Base
     ctx.fillStyle = IVORY;
     ctx.fillRect(0, 0, W, H);
 
-    // Top Burgundy Masthead
-    const topH = Math.round(H * 0.125);
+    // Top Burgundy Masthead with Exact IMG_0609 Logo
+    const topH = Math.round(H * 0.135);
     ctx.fillStyle = BURGUNDY;
     ctx.fillRect(0, 0, W, topH);
     ctx.fillStyle = GOLD;
     ctx.fillRect(0, topH - 5, W, 5);
 
-    const crestSize = Math.round(topH * 0.68);
-    drawOriginalCrest(44, Math.round((topH - crestSize) / 2) - 2, crestSize);
+    const crestSize = Math.round(topH * 0.78);
+    drawExactIMG0609Logo(40, Math.round((topH - crestSize) / 2) - 2, crestSize);
 
-    const textStartX = 44 + crestSize + 22;
+    const textStartX = 40 + crestSize + 22;
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '800 34px "Playfair Display", serif';
-    ctx.fillText('Mingalabar Chiang Mai', textStartX, Math.round(topH * 0.46));
+    ctx.fillText('Mingalabar Chiang Mai', textStartX, Math.round(topH * 0.45));
 
     const dateText = document.getElementById('dateInput').value.trim() || '၂၉ နိုဝင်ဘာ ၂၀၂၆';
     ctx.fillStyle = GOLD;
     ctx.font = '600 22px "Noto Sans Myanmar", sans-serif';
-    ctx.fillText(`${dateText} • Chiang Mai News`, textStartX, Math.round(topH * 0.74));
+    ctx.fillText(`${dateText} • Chiang Mai News`, textStartX, Math.round(topH * 0.73));
 
-    // Category Badge Pill
     const catText = document.getElementById('categoryInput').value.trim() || 'ချင်းမိုင်သတင်း • CHIANG MAI';
     ctx.font = '700 20px "Noto Sans Myanmar", sans-serif';
     const pillW = Math.min(390, ctx.measureText(catText).width + 38);
@@ -857,9 +1011,9 @@
 
     // Photo Frame Zone
     const padX = 44;
-    const photoY = topH + 28;
+    const photoY = topH + 26;
     const photoW = W - padX * 2;
-    const photoH = state.ratio === '1:1' ? Math.round(H * 0.42) : Math.round(H * 0.45);
+    const photoH = state.ratio === '1:1' ? Math.round(H * 0.41) : Math.round(H * 0.44);
     const barH = 40;
 
     ctx.save();
@@ -869,7 +1023,7 @@
 
     const gap = 6;
     const mode = state.layout;
-    if (mode === 1 || state.photos.length <= 1 && mode === 1) {
+    if (mode === 1 || (state.photos.length <= 1 && mode === 1)) {
       drawCoverPhoto(state.photos[0], padX, photoY, photoW, photoH);
     } else if (mode === 2) {
       const hw = (photoW - gap) / 2;
@@ -891,7 +1045,6 @@
       drawCoverPhoto(state.photos[3], padX + hw + gap, photoY + hh + gap, hw, hh);
     }
 
-    // Dark Strip under Photo
     ctx.fillStyle = '#1E1412';
     ctx.fillRect(padX, photoY + photoH, photoW, barH);
     ctx.fillStyle = GOLD;
@@ -899,7 +1052,7 @@
     ctx.fillText('LIVE UPDATE  |  SUNDAY, NOVEMBER 29, 2026  •  CHIANG MAI, THAILAND', padX + 20, photoY + photoH + 26);
     ctx.restore();
 
-    // Headline Section with Gold Left Accent Bar
+    // Headline Section
     const headlineRaw = document.getElementById('headlineInput').value.trim();
     let hFontSize = state.ratio === '1:1' ? 40 : 46;
     ctx.font = `800 ${hFontSize}px "Noto Sans Myanmar", sans-serif`;
@@ -931,7 +1084,7 @@
     ctx.font = `500 ${dFontSize}px "Noto Sans Myanmar", sans-serif`;
     ctx.fillStyle = '#3B3630';
     const dLines = wrapBurmeseHeadline(ctx, deckRaw, photoW).slice(0, 3);
-    const dStartY = hStartY + accentH + 36;
+    const dStartY = hStartY + accentH + 34;
     const dLineH = Math.round(dFontSize * 1.56);
 
     dLines.forEach((line, i) => {
@@ -956,25 +1109,33 @@
     document.getElementById(id).addEventListener('input', renderPressCard);
   });
 
-  // Burmese Grammar-Aware Editorial Translator
+  // Senior News Reporter AI Writer (Engaging, Verified, Source-Attributed Burmese Journalism)
   document.getElementById('translateBtn').onclick = async () => {
     const raw = document.getElementById('rawNewsInput').value.trim();
+    const sourceRef = document.getElementById('sourceRefInput').value.trim() || 'Chiang Mai News / Local Authorities';
     if (!raw) return showToast('⚠️ မူရင်းသတင်းစာသား အရင်ထည့်ပေးပါ။', true);
     if (!state.apiKey) return showToast('⚠️ Gemini API Key ထည့်ပြီး Sync နှိပ်ပါ။', true);
     if (!state.discoveredTextModel) await syncGeminiModels(true);
 
-    showToast('✨ မြန်မာသဒ္ဒါ စံချိန်စံညွှန်းနှင့်အညီ ဘာသာပြန်နေပါသည်...');
+    showToast('✍️ Senior Reporter စံချိန်စံညွှန်းဖြင့် သတင်းအပြည့်အစုံ ရေးသားနေပါသည်...');
     try {
-      const prompt = `သင်သည် "Mingalabar Chiang Mai" သတင်းဌာန၏ မြန်မာသဒ္ဒါနှင့် အရေးအသား ကျွမ်းကျင်သော ဝါရင့်သတင်းအယ်ဒီတာ ဖြစ်သည်။
-အောက်ပါသတင်းကို မြန်မာသဒ္ဒါမှန်ကန်စွာ၊ ပုဒ်ဖြတ် (၊) နှင့် ပုဒ်မ (။) တိကျစွာဖြင့် ဘာသာပြန်ပြီး JSON တစ်ခုတည်းသာ ပြန်ဖြေပါ-
+      const prompt = `သင်သည် "Mingalabar Chiang Mai" သတင်းဌာန၏ အတွေ့အကြုံရင့် ပရော်ဖက်ရှင်နယ် သတင်းထောက်ကြီး (Senior News Reporter — AP/Reuters Standard) ဖြစ်သည်။
+အောက်ပါ မူရင်းသတင်းအချက်အလက်များနှင့် ရင်းမြစ် (${sourceRef}) ကို အခြေခံ၍ စာဖတ်သူ စိတ်ဝင်တစား အစအဆုံး ဖတ်ရှုချင်လာအောင် အချက်အလက်၊ အကိုးအကား အပြည့်အစုံဖြင့် မြန်မာသဒ္ဒါမှန်ကန်စွာ (ပုဒ်ဖြတ် ၊ နှင့် ပုဒ်မ ။ တိကျစွာ) ရေးသားပြီး JSON format တစ်ခုတည်းဖြင့် ပြန်ဖြေပါ-
+
 {
-  "headline": "Card ပေါ်တင်ရန် ကျစ်လျစ်ပြတ်သားသော မြန်မာသတင်းခေါင်းစဉ် (စာလုံးရေ ၁၄ လုံးခန့်)",
+  "headline": "Card ပေါ်တင်ရန် ဆွဲဆောင်မှုရှိပြီး ကျစ်လျစ်ပြတ်သားသော မြန်မာသတင်းခေါင်းစဉ် (စာလုံးရေ ၁၄ လုံးခန့်)",
   "deck": "Card အောက်ပိုင်းတွင် ဖော်ပြရန် သတင်းအနှစ်ချုပ် စာပိုဒ်တို (၂ ကြောင်းစာ)",
-  "fb_short": "Facebook တွင်တင်ရန် သတင်းအကျဉ်းချုပ်နှင့် Hashtags",
-  "fb_full": "Facebook တွင်တင်ရန် ခေါင်းစဉ်၊ ဖြစ်စဉ်အပြည့်အစုံ (5W1H)၊ ချင်းမိုင်ရောက် မြန်မာများ သတိပြုရန်အချက်နှင့် Hashtags"
+  "fb_short": "Dateline (မြို့၊ နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ —) ဖြင့် စတင်သော သတင်းအကျဉ်းချုပ်၊ ရင်းမြစ်အကိုးအကားနှင့် Hashtags",
+  "fb_full": "Facebook တွင် တင်ရန် Senior Reporter သတင်းအပြည့်အစုံ — အောက်ပါ အပိုင်း ၅ ပိုင်း အတိအကျ ပါဝင်ရမည်-
+1. ဆွဲဆောင်မှုရှိသော သတင်းခေါင်းစဉ်ကြီး
+2. Dateline (ဥပမာ- ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ —) နှင့် စာဖတ်သူ စိတ်ဝင်စားစေမည့် Narrative Lead (5W1H အနှစ်ချုပ်)
+3. 📍 ဖြစ်စဉ်အသေးစိတ်နှင့် မြေပြင်အချက်အလက်များ (အချိန်၊ နေရာ၊ ကိန်းဂဏန်း အတိအကျ)
+4. 🎙️ တာဝန်ရှိသူများ၏ အတည်ပြုချက်နှင့် ရင်းမြစ်အကိုးအကား (${sourceRef} ၏ တရားဝင် ဖော်ပြချက်)
+5. ⚠️ ချင်းမိုင်ရောက် မြန်မာများ သတိပြုရန်အချက်နှင့် နောက်ဆက်တွဲ အကြံပြုချက် + ရင်းမြစ်: ${sourceRef} + Hashtags"
 }
 
-Source News:
+Source Reference: ${sourceRef}
+Raw News Content:
 ${raw}`;
 
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${state.discoveredTextModel}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
@@ -986,7 +1147,7 @@ ${raw}`;
         })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error?.message || 'Translation Error');
+      if (!res.ok) throw new Error(data?.error?.message || 'Writer Error');
 
       const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
       if (parsed.headline) document.getElementById('headlineInput').value = normalizeBurmeseGrammar(parsed.headline);
@@ -996,9 +1157,9 @@ ${raw}`;
       document.getElementById('fbPostBox').value = state.fbMode === 'full' ? state.fbFullText : state.fbShortText;
 
       renderPressCard();
-      showToast('✅ မြန်မာသဒ္ဒါမှန် ဘာသာပြန်ဆိုခြင်း ပြီးစီးပါပြီ!');
+      showToast('✅ Senior Reporter သတင်းအပြည့်အစုံနှင့် Card စာသား ရေးသားပြီးစီးပါပြီ!');
     } catch (e) {
-      showToast(`❌ Translation Error: ${e.message}`, true);
+      showToast(`❌ Error: ${e.message}`, true);
     }
   };
 
@@ -1019,7 +1180,7 @@ ${raw}`;
     const val = document.getElementById('fbPostBox').value;
     if (!val) return;
     navigator.clipboard.writeText(val);
-    showToast('📋 Facebook Post စာသား Copy ကူးပြီးပါပြီ!');
+    showToast('📋 Senior Reporter Facebook Post စာသား Copy ကူးပြီးပါပြီ!');
   };
 
   // RSS Auto-Fetch & Live Search
@@ -1039,7 +1200,8 @@ ${raw}`;
         div.onclick = () => {
           const clean = item.description.replace(/<[^>]*>?/gm, '').trim();
           document.getElementById('rawNewsInput').value = `${item.title}\n\n${clean}`;
-          showToast('✅ သတင်းရွေးချယ်ပြီးပါပြီ။');
+          document.getElementById('sourceRefInput').value = `Chiang Mai Citylife (${item.link})`;
+          showToast('✅ သတင်းနှင့် ရင်းမြစ်အကိုးအကား ရွေးချယ်ပြီးပါပြီ။');
         };
         feedEl.appendChild(div);
       });
@@ -1053,20 +1215,21 @@ ${raw}`;
     if (!state.apiKey) return showToast('⚠️ Gemini API Key ထည့်ပြီး Sync နှိပ်ပါ။', true);
     if (!state.discoveredTextModel) await syncGeminiModels(true);
     const q = document.getElementById('searchInput').value.trim() || 'Chiang Mai latest news today';
-    showToast('🔍 Google Search ဖြင့် သတင်းရှာဖွေနေပါသည်...');
+    showToast('🔍 Google Search ဖြင့် သတင်းနှင့် ရင်းမြစ်အကိုးအကားများ ရှာဖွေနေပါသည်...');
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${state.discoveredTextModel}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `Find verified latest news about: ${q}. Summarize key facts clearly.` }] }],
+          contents: [{ parts: [{ text: `Find verified latest news about: ${q}. Include exact dates, locations, figures, official quotes, and source names/URLs.` }] }],
           tools: [{ google_search: {} }]
         })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error?.message || 'Search Error');
       document.getElementById('rawNewsInput').value = data.candidates[0].content.parts[0].text;
-      showToast('✅ သတင်းရှာဖွေတွေ့ရှိပါပြီ။');
+      document.getElementById('sourceRefInput').value = `Verified Search: ${q}`;
+      showToast('✅ သတင်းနှင့် ရင်းမြစ်အချက်အလက်များ ရှာဖွေတွေ့ရှိပါပြီ။');
     } catch (e) {
       showToast(`❌ Search Error: ${e.message}`, true);
     }
@@ -1081,11 +1244,10 @@ ${raw}`;
       a.click();
       showToast('⬇️ HD Press Card (PNG) ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ!');
     } catch (e) {
-      showToast('⚠️ External Image CORS ကြောင့် ကိုယ်ပိုင်ပုံ Upload သို့မဟုတ် AI Generate ပုံဖြင့် ပြန်လည်ဒေါင်းလုဒ်ဆွဲပါ။', true);
+      showToast('⚠️ ကိုယ်ပိုင်ပုံ Upload သို့မဟုတ် AI Generate ပုံဖြင့် ဒေါင်းလုဒ်ဆွဲပါ။', true);
     }
   };
 
-  // Initial Load: Load Real Tha Phae Gate Photo & Render Card
   (async () => {
     try {
       const initialPhoto = await loadImageObject(REAL_PHOTO_FALLBACKS[0].url, 'Tha Phae Gate');
