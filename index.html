@@ -2,3013 +2,1036 @@
 <html lang="my">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mingalabar Chiang Mai — Live News, Dynamic Card &amp; Burmese Voice Video Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mingalabar Chiang Mai — Multi-Photo News Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-studio: #11100E;
-      --panel-bg: #1A1815;
-      --panel-border: #2E2A24;
-      --gold-accent: #C6A25A;
-      --ivory-card: #F5F3EE;
+      --burgundy: #490E17;
+      --burgundy-dark: #2E070D;
+      --gold: #C6A25A;
+      --gold-light: #DFC080;
+      --ivory: #F5F3EE;
+      --charcoal: #171414;
+      --panel: #1F191A;
+      --border: rgba(198, 162, 90, 0.28);
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
-      background-color: var(--bg-studio);
-      color: #F4F1EA;
-      overflow-x: hidden;
+      font-family: 'Noto Sans Myanmar', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #120E0F;
+      color: var(--ivory);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .font-myanmar {
-      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+    header {
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy));
+      border-bottom: 1.5px solid var(--gold);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .font-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
+    .brand-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .brand-title span {
+      font-size: 0.8rem;
+      color: var(--ivory);
+      opacity: 0.85;
     }
-    ::-webkit-scrollbar-track {
-      background: #141311;
+    .btn {
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #3A342C;
-      border-radius: 9999px;
+    .btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C6A25A;
+    .btn-outline:hover { background: rgba(198, 162, 90, 0.15); }
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border: 1px solid var(--gold);
     }
-    input[type="range"] {
-      accent-color: #C6A25A;
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
+    .workspace {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+      padding: 18px;
+      flex: 1;
+      max-width: 1540px;
+      width: 100%;
+      margin: 0 auto;
     }
-    .canvas-container-shadow {
-      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(198, 162, 90, 0.28);
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: block;
+    }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      background: #141011;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: 'Noto Sans Myanmar', sans-serif;
+    }
+    textarea { resize: vertical; min-height: 72px; line-height: 1.55; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ratio-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .layout-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .ratio-btn, .layout-btn {
+      background: #141011;
+      border: 1px solid var(--border);
+      color: var(--ivory);
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .ratio-btn.active, .layout-btn.active {
+      background: var(--burgundy);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Multi-Photo Thumbnail Strip */
+    .photo-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .photo-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #141011;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-thumb .badge-num {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(73, 14, 23, 0.9);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .photo-thumb .thumb-actions {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      justify-content: space-around;
+      padding: 3px;
+    }
+    .photo-thumb button {
+      background: none;
+      border: none;
+      color: var(--ivory);
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 1px 4px;
+    }
+    .photo-thumb button:hover { color: var(--gold); }
+    .photo-thumb button.del-btn:hover { color: #ff6b6b; }
+
+    .canvas-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0B0809;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px dashed var(--border);
+      min-height: 540px;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+    .status-bar {
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(198, 162, 90, 0.1);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      display: none;
+    }
+    .status-bar.show { display: block; }
+    .status-bar.error {
+      background: rgba(220, 53, 69, 0.16);
+      border-color: #dc3545;
+      color: #ff9aa2;
+    }
+    .news-list {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .news-item {
+      background: #141011;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .news-item:hover { border-color: var(--gold); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 440px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- Toast Notification Banner -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
-    <div class="bg-[#231F1A] border border-[#C6A25A] text-[#F5F3EE] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
-      <span id="toastIcon" class="text-lg">✨</span>
-      <p id="toastMessage" class="text-xs sm:text-sm font-medium leading-snug"></p>
+<header>
+  <div class="brand-title">
+    <div>
+      <h1>Mingalabar CHIANG MAI</h1>
+      <span>မင်္ဂလာပါ ချင်းမိုင် — Multi-Photo Editorial News Studio</span>
     </div>
   </div>
+  <div class="row">
+    <button class="btn btn-outline" id="openKeyModalBtn">🔑 API Key</button>
+    <button class="btn" id="downloadPngBtn">📥 Save Press Card (PNG)</button>
+  </div>
+</header>
 
-  <!-- Sandbox & Mobile-Safe Download & Share Preview Modal -->
-  <div id="downloadModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-[#1A1815] border border-[#C6A25A] rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl space-y-4 my-auto">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="downloadModalTag" class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">HD Export Ready</span>
-          <h3 id="downloadModalTitle" class="text-base font-bold text-[#F5F3EE]">Press Card &amp; Video Save Preview</h3>
-        </div>
-        <button id="btnCloseDownloadModal" type="button" class="w-8 h-8 rounded-full bg-[#2A251F] hover:bg-[#3A332A] text-[#F5F3EE] flex items-center justify-center text-sm font-bold transition" aria-label="Close">
-          ✕
-        </button>
+<main class="workspace">
+  <!-- Left Controls -->
+  <section class="panel">
+    <div>
+      <span class="section-label">၁။ သတင်းဆွဲယူရန် (Live RSS / Search)</span>
+      <div class="row">
+        <button class="btn btn-burgundy" id="fetchRssBtn">🔄 Auto-Fetch</button>
+        <input type="text" id="searchQuery" placeholder="ဥပမာ- Chiang Mai visa, PM2.5..." style="flex:1;" />
+        <button class="btn" id="liveSearchBtn">🔍 Search</button>
+      </div>
+      <div id="newsList" class="news-list" style="margin-top:8px;"></div>
+    </div>
+
+    <div>
+      <span class="section-label">၂။ မူရင်းသတင်းစာသား & AI ဘာသာပြန်</span>
+      <textarea id="rawNewsInput" placeholder="သတင်းစာသား ထည့်ပါ (သို့မဟုတ် အပေါ်မှ သတင်းရွေးပါ)..."></textarea>
+      <div class="row" style="margin-top:6px;">
+        <button class="btn" id="translateBtn">✨ AI မြန်မာဘာသာပြန် & ခေါင်းစဉ်ထုတ်ရန်</button>
+      </div>
+    </div>
+
+    <!-- Multi-Photo Upload & Layout Section -->
+    <div>
+      <span class="section-label">၃။ သတင်းဓာတ်ပုံများ (ပုံအများကြီး ရွေးထည့်နိုင်သည် — အများဆုံး ၄ ပုံ)</span>
+      <div class="row">
+        <label class="btn" style="cursor:pointer;">
+          📸 ပုံများ ရွေးထည့်ရန် (Multi-Select)
+          <input type="file" id="uploadPhotosInput" accept="image/*" multiple hidden />
+        </label>
+        <button class="btn btn-outline btn-sm" id="clearPhotosBtn">🗑️ ပုံအားလုံးဖျက်</button>
       </div>
 
-      <div class="rounded-xl bg-[#490E17]/65 border border-[#C6A25A]/45 px-3 py-2.5 text-xs text-[#F5E6CC] leading-relaxed font-myanmar">
-        💡 တိုက်ရိုက် Download မကျပါက အောက်ပါ ပုံ/ဗီဒီယိုကို <strong>ဖိနှိပ်ပြီး Save Image / Download Video</strong> နှိပ်ပါ (သို့မဟုတ် <strong>Open in New Tab / Share &amp; Save</strong> ခလုတ်ကို နှိပ်ပါ)။
+      <!-- Collage Layout Selector -->
+      <div class="layout-group" id="layoutGroup">
+        <button type="button" class="layout-btn active" data-layout="1">1 ပုံ (Full)</button>
+        <button type="button" class="layout-btn" data-layout="2">2 ပုံ (Split)</button>
+        <button type="button" class="layout-btn" data-layout="3">3 ပုံ (Grid)</button>
+        <button type="button" class="layout-btn" data-layout="4">4 ပုံ (2x2)</button>
       </div>
 
-      <div class="bg-[#0F0E0C] border border-[#2E2A24] rounded-xl p-2 flex items-center justify-center max-h-[52vh] overflow-hidden">
-        <img id="downloadPreviewImg" alt="Rendered Editorial Press Card" class="hidden max-h-[48vh] w-auto rounded-lg object-contain shadow-lg" />
-        <video id="downloadPreviewVideo" controls playsinline loop class="hidden max-h-[48vh] w-auto rounded-lg shadow-lg"></video>
-      </div>
+      <!-- Selected Photos Thumbnail Tray -->
+      <div id="photoTray" class="photo-tray"></div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <a id="downloadDirectLink" href="#" download="Mingalabar_ChiangMai.png" class="py-2.5 px-3 rounded-xl bg-[#F5F3EE] hover:bg-white text-[#161412] font-bold text-xs text-center transition flex items-center justify-center gap-1.5 shadow">
-          <span>⬇️</span>
-          <span>Save File</span>
-        </a>
-        <button id="btnOpenNewTab" type="button" class="py-2.5 px-3 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-          <span>↗️</span>
-          <span>Open in New Tab</span>
-        </button>
-        <button id="btnShareFile" type="button" class="py-2.5 px-3 rounded-xl bg-[#490E17] hover:bg-[#661420] text-[#F5E6CC] border border-[#C6A25A]/50 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-          <span>📲</span>
-          <span>Share / Save</span>
-        </button>
+      <!-- AI Generate Photo Option -->
+      <div class="row" style="margin-top:8px;">
+        <input type="text" id="imgPromptInput" placeholder="AI ပုံထုတ်ရန် (English prompt)..." style="flex:1;" />
+        <button class="btn btn-burgundy btn-sm" id="genImgBtn">🎨 AI ပုံထပ်ထည့်</button>
       </div>
+    </div>
+
+    <div>
+      <span class="section-label">၄။ Card ပေါ်တွင် ပေါ်မည့် စာသားများ</span>
+      <div class="row" style="margin-bottom:6px;">
+        <input type="text" id="badgeInput" value="BREAKING NEWS" placeholder="Badge" style="flex:1;" />
+        <input type="text" id="dateInput" placeholder="ရက်စွဲ" style="width:145px;" />
+      </div>
+      <textarea id="headlineInput" placeholder="မြန်မာသတင်းခေါင်းစဉ် (၂-၃ ကြောင်းစာ)">ချင်းမိုင်မြို့တွင်း နောက်ဆုံးရ သတင်းအချက်အလက်များ</textarea>
+      <input type="text" id="creditInput" value="Photo: Mingalabar Chiang Mai" placeholder="Photo Credit" style="margin-top:6px;" />
+    </div>
+
+    <div>
+      <span class="section-label">၅။ Facebook Post စာသား (Copy ကူးရန်)</span>
+      <textarea id="fbCaptionOutput" style="min-height:95px;" placeholder="AI မှ ထုတ်ပေးသော Facebook Post အပြည့်အစုံ..."></textarea>
+      <button class="btn btn-outline btn-sm" id="copyCaptionBtn" style="margin-top:6px;">📋 Copy FB Post</button>
+    </div>
+
+    <div id="statusBar" class="status-bar"></div>
+  </section>
+
+  <!-- Right Preview -->
+  <section class="panel">
+    <div class="row" style="justify-content:space-between;">
+      <span class="section-label" style="margin:0;">Live Multi-Photo Press Card Preview</span>
+      <div class="ratio-group" style="width:290px;">
+        <button class="ratio-btn active" data-ratio="4:5">4:5 FB Feed</button>
+        <button class="ratio-btn" data-ratio="1:1">1:1 Square</button>
+        <button class="ratio-btn" data-ratio="9:16">9:16 Reels/TikTok</button>
+      </div>
+    </div>
+
+    <div class="canvas-stage">
+      <canvas id="newsCanvas" width="1080" height="1350"></canvas>
+    </div>
+  </section>
+</main>
+
+<!-- API Key Modal -->
+<div class="modal-backdrop" id="keyModal">
+  <div class="modal">
+    <h3 style="color:var(--gold);">🔑 Gemini API Key ထည့်သွင်းရန်</h3>
+    <p style="font-size:0.83rem; opacity:0.85;">သင့် Google AI Studio API Key ကို Browser ထဲတွင်သာ လုံခြုံစွာ သိမ်းဆည်းထားပါမည်။</p>
+    <input type="password" id="apiKeyField" placeholder="AIzaSy..." />
+    <div class="row" style="justify-content:flex-end;">
+      <button class="btn btn-outline" id="closeKeyModalBtn">ပိတ်မည်</button>
+      <button class="btn" id="saveKeyBtn">သိမ်းဆည်းမည်</button>
     </div>
   </div>
+</div>
 
-  <!-- Gemini API Key Configuration Modal -->
-  <div id="apiKeyModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#1A1815] border border-[#C6A25A] rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Studio AI Settings</span>
-          <h3 class="text-base font-bold text-[#F5F3EE]">🔑 Gemini API Key (Optional)</h3>
+<script>
+  const state = {
+    apiKey: localStorage.getItem('mcm_gemini_api_key') || '',
+    ratio: '4:5',
+    images: [], // Array of { img: HTMLImageElement, src: string }
+    layout: 1,
+    isGeneratingImg: false
+  };
+
+  const RATIOS = {
+    '4:5': { w: 1080, h: 1350, apiRatio: '3:4' },
+    '1:1': { w: 1080, h: 1080, apiRatio: '1:1' },
+    '9:16': { w: 1080, h: 1920, apiRatio: '9:16' }
+  };
+
+  const canvas = document.getElementById('newsCanvas');
+  const ctx = canvas.getContext('2d');
+  const statusBar = document.getElementById('statusBar');
+
+  function setStatus(msg, isError = false) {
+    statusBar.textContent = msg;
+    statusBar.className = 'status-bar show' + (isError ? ' error' : '');
+  }
+
+  // Initialize Today's Date
+  const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  document.getElementById('dateInput').value = todayStr;
+
+  // API Key Modal Logic
+  const keyModal = document.getElementById('keyModal');
+  const apiKeyField = document.getElementById('apiKeyField');
+  document.getElementById('openKeyModalBtn').onclick = () => {
+    apiKeyField.value = state.apiKey;
+    keyModal.classList.add('open');
+  };
+  document.getElementById('closeKeyModalBtn').onclick = () => keyModal.classList.remove('open');
+  document.getElementById('saveKeyBtn').onclick = () => {
+    state.apiKey = apiKeyField.value.trim();
+    localStorage.setItem('mcm_gemini_api_key', state.apiKey);
+    keyModal.classList.remove('open');
+    setStatus('✅ API Key သိမ်းဆည်းပြီးပါပြီ။');
+  };
+
+  // Ratio Switching
+  document.querySelectorAll('.ratio-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.ratio = btn.dataset.ratio;
+      const dim = RATIOS[state.ratio];
+      canvas.width = dim.w;
+      canvas.height = dim.h;
+      renderCard();
+    };
+  });
+
+  // Layout Switching
+  function setLayout(num) {
+    state.layout = Number(num);
+    document.querySelectorAll('.layout-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.layout) === state.layout);
+    });
+    renderCard();
+  }
+
+  document.querySelectorAll('.layout-btn').forEach(btn => {
+    btn.onclick = () => setLayout(btn.dataset.layout);
+  });
+
+  // Update Photo Thumbnail Tray UI
+  function updatePhotoTray() {
+    const tray = document.getElementById('photoTray');
+    tray.innerHTML = '';
+    state.images.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'photo-thumb';
+      div.innerHTML = `
+        <img src="${item.src}" alt="Photo ${index + 1}" />
+        <span class="badge-num">#${index + 1}</span>
+        <div class="thumb-actions">
+          <button type="button" title="Move Left" onclick="movePhoto(${index}, -1)">◀</button>
+          <button type="button" title="Move Right" onclick="movePhoto(${index}, 1)">▶</button>
+          <button type="button" class="del-btn" title="Remove" onclick="removePhoto(${index})">✕</button>
         </div>
-        <button id="btnCloseApiKeyModal" type="button" class="w-8 h-8 rounded-full bg-[#2A251F] hover:bg-[#3A332A] text-[#F5F3EE] flex items-center justify-center text-sm font-bold transition">✕</button>
-      </div>
-      <p class="text-xs text-[#C7BFB2] leading-relaxed font-myanmar">
-        Gemini API Key ထည့်သွင်းထားပါက <strong>AI Press Photo Generator</strong>၊ <strong>Live Search</strong> နှင့် <strong>Thai/EN → Burmese Translator</strong> တို့ကို တိုက်ရိုက်အသုံးပြုနိုင်ပါသည်။ Key မထည့်ထားပါကလည်း <strong>Editorial Press Scene Engine</strong> ဖြင့် သတင်းဓာတ်ပုံများ အလိုအလျောက် ဖန်တီးပေးပါမည်။
-      </p>
-      <div class="space-y-2">
-        <label for="inputGeminiApiKey" class="block text-[11px] text-[#A89F91]">Google Gemini API Key (AIzaSy...)</label>
-        <input id="inputGeminiApiKey" type="password" class="w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-2 text-xs text-[#F5F3EE]" placeholder="AIzaSy..." />
-      </div>
-      <div class="flex items-center justify-end gap-2">
-        <button id="btnClearApiKey" type="button" class="px-3 py-2 rounded-xl bg-[#25211C] hover:bg-[#332D26] text-[#BDB4A6] text-xs font-semibold transition">Clear Key</button>
-        <button id="btnSaveApiKey" type="button" class="px-4 py-2 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white text-xs font-bold transition shadow">Save API Key</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Top Navigation & Studio Header -->
-  <header class="sticky top-0 z-40 bg-[#161412]/95 backdrop-blur-md border-b border-[#2E2A24] px-4 py-3">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- Official Mingalabar Chiang Mai Rounded-Square Deep Burgundy Brand Crest (IMG_0609_2.jpeg) -->
-        <div class="w-11 h-11 rounded-xl bg-[#490E17] border border-[#C6A25A]/75 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
-          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="headerLanternGlowSq" cx="50%" cy="62%" r="46%">
-                <stop offset="0%" stop-color="#E7BA6A" stop-opacity="0.54"/>
-                <stop offset="65%" stop-color="#9A5328" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#490E17" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect x="0" y="0" width="120" height="120" rx="14" fill="#490E17"/>
-            <polygon points="37,18 60,9 83,18 83,61 60,67 37,61" fill="url(#headerLanternGlowSq)"/>
-            <path d="M33 32 C26 39 25 48 25 60 L25 88" stroke="#C6A25A" stroke-width="3.6" stroke-linecap="round"/>
-            <path d="M87 32 C94 39 95 48 95 60 L95 88" stroke="#C6A25A" stroke-width="3.6" stroke-linecap="round"/>
-            <path d="M37 18 L60 9 L83 18 L83 61 C75 66 45 66 37 61 Z" stroke="#C6A25A" stroke-width="3.6" stroke-linejoin="round"/>
-            <path d="M60 9 L60 36 M60 36 L38 61 M60 36 L82 61" stroke="#C6A25A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <ellipse cx="60" cy="61" rx="23" ry="6.8" stroke="#C6A25A" stroke-width="3.4"/>
-            <path d="M69 20 L76.5 23.2 L76.5 35.5" stroke="#C6A25A" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
-            <path d="M56.5 60.2 C56.5 63.5 63.5 63.5 63.5 60.2 Z" fill="#C6A25A"/>
-            <path d="M55 62.5 C53.4 66.8 56.6 70 60.8 70 C64.2 70 66.6 66.8 65 63.4 C64.2 65.8 61.6 66.6 59.2 65.8 C56.8 65 55.8 63.4 55 62.5 Z" fill="#E4BD70"/>
-            <path d="M27.5 89.5 C36.5 85.5 41 83.8 46.8 85.4 C52.5 86.2 55.8 78 60 78 C64.2 78 67.5 86.2 73.2 85.4 C79 83.8 83.5 85.5 92.5 89.5 C81.5 94.5 74.8 89.5 66.6 90.4 C58.4 91.2 53.4 95.4 45 92.8 C37.5 90.4 33.4 92.8 27.5 89.5 Z" fill="#C6A25A"/>
-            <path d="M29.2 93.6 C37.5 97.8 45 97.8 52.5 94.4 C60 91.2 67.5 91.2 75 94.4 C80.8 97 85.8 96.2 90.8 93.6 C88.4 100.2 84.2 103.6 79.2 105.2 C71.6 102 64.2 99.4 55.8 102.8 C48.4 106 40.8 106 34.2 101 C31.6 98.6 30 96 29.2 93.6 Z" fill="#C6A25A"/>
-            <path d="M36.6 106 C43.4 109.4 50 108.5 56.6 105.2 C63.4 102 70.8 102.8 78.4 106.8 C72.5 112.6 66.6 115 60 115 C51.6 115 43.4 111.8 36.6 106 Z" fill="#C6A25A"/>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-editorial text-base sm:text-lg font-bold tracking-tight text-[#F5F3EE]">
-              Mingalabar Chiang Mai
-            </h1>
-            <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#490E17] text-[#F5E6CC] border border-[#C6A25A]/50 font-semibold">
-              Real-Time Newsroom &amp; Voice Studio
-            </span>
-            <span id="studioDiagBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 font-semibold">
-              ● Initializing...
-            </span>
-          </div>
-          <p class="text-[11px] text-[#A89F91] mt-0.5">
-            Saturday, November 28, 2026 • 2:53 PM +07 • Chiang Mai, Thailand
-          </p>
-        </div>
-      </div>
-
-      <!-- Quick Studio Actions -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="btnApiKeyModal" type="button" class="px-3 py-2 rounded-xl bg-[#25211C] hover:bg-[#332D26] text-[#E3C593] border border-[#C6A25A]/45 text-xs font-bold transition shadow-sm flex items-center gap-1.5" title="Configure Gemini API Key for Image & Search">
-          <span>🔑</span>
-          <span id="apiKeyBtnLabel">API Key</span>
-        </button>
-        <button id="btnAutoFetchHeader" type="button" class="px-3.5 py-2 rounded-xl bg-[#490E17] hover:bg-[#61131F] text-[#F5E6CC] border border-[#C6A25A]/60 text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <span>⚡</span>
-          <span>Auto-Fetch Latest News</span>
-        </button>
-        <button id="btnGeminiSearchHeader" type="button" class="px-3.5 py-2 rounded-xl bg-[#243B32] hover:bg-[#2F4D41] text-[#D7F5E8] border border-emerald-500/40 text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <span>🔍</span>
-          <span>Live Search (Gemini AI)</span>
-        </button>
-        <button id="btnQuickPngHeader" type="button" class="px-3.5 py-2 rounded-xl bg-[#F5F3EE] hover:bg-white text-[#1A1815] text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <span>📸</span>
-          <span>Download HD PNG</span>
-        </button>
-        <button id="btnQuickVideoHeader" type="button" class="px-3.5 py-2 rounded-xl bg-[#8C6D3F] hover:bg-[#A17E4B] text-white text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-          <span>🎙️</span>
-          <span>Record Burmese Video</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main 3-Column Studio Workspace -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-    <!-- LEFT COLUMN (4 cols): Real-Time Multi-Source Wire + Live Gemini Search + Translator -->
-    <section class="lg:col-span-4 space-y-5">
-
-      <!-- 1. Real-Time Multi-Source Live News Engine -->
-      <div class="bg-[#1A1815] border border-[#2E2A24] rounded-2xl p-4 shadow-xl space-y-3">
-        <div class="flex items-start justify-between gap-2 flex-wrap">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Live Wire • Nov 28, 2026</span>
-            <h2 class="text-sm font-bold text-[#F5F3EE]">နောက်ဆုံးရ သတင်းများ (Multi-Source Feed)</h2>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="btnAutoFetchMain" type="button" class="px-3 py-1.5 rounded-xl bg-[#490E17] hover:bg-[#631420] text-[#F5E6CC] border border-[#C6A25A]/60 text-xs font-bold transition flex items-center gap-1.5 shadow">
-              <span id="autoFetchSpinner" class="hidden animate-spin">⏳</span>
-              <span id="autoFetchIcon">⚡</span>
-              <span id="autoFetchBtnText">Auto-Fetch</span>
-            </button>
-            <button id="btnGeminiSearchMain" type="button" class="px-3 py-1.5 rounded-xl bg-[#243B32] hover:bg-[#2F4D41] text-[#D7F5E8] border border-emerald-500/40 text-xs font-bold transition flex items-center gap-1 shadow">
-              <span id="geminiSearchSpinner" class="hidden animate-spin">⏳</span>
-              <span id="geminiSearchIcon">🔍</span>
-              <span>Live Search</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Custom Real-Time Topic Search Bar for Gemini Grounded Search -->
-        <div class="flex items-center gap-1.5">
-          <input id="inputLiveSearchTopic" type="text" value="Chiang Mai & Thailand breaking news today November 28 2026" class="flex-1 rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-1.5 text-xs text-[#F5F3EE] placeholder-[#6F685D]" placeholder="သတင်းခေါင်းစဉ် ရိုက်ရှာပါ (ဥပမာ- Chiang Mai weather, flights)..." />
-          <button id="btnRunTopicSearch" type="button" class="px-3 py-1.5 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white text-xs font-bold transition shrink-0">
-            ရှာမည်
-          </button>
-        </div>
-
-        <div id="fetchStatusBar" class="rounded-xl bg-[#12100E] border border-[#2E2A24] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="fetchStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span id="fetchStatusText" class="text-[#D7CEBF] truncate">Multi-Source Wire Ready • Nov 28, 2026</span>
-          </div>
-          <span id="fetchTimestampTag" class="text-[10px] text-[#C6A25A] font-semibold shrink-0">7 Stories</span>
-        </div>
-
-        <!-- Grounding Citations Strip -->
-        <div id="groundingSourcesBox" class="hidden rounded-xl bg-[#141F1B] border border-emerald-500/30 p-2.5 space-y-1">
-          <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold block">🌐 Verified Live Web Sources</span>
-          <div id="groundingSourcesList" class="flex flex-wrap gap-1.5 text-[10.5px]"></div>
-        </div>
-
-        <!-- Source Filter Pills -->
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button type="button" data-wire-filter="all" class="wire-filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-[#8C6D3F] text-white transition">All Wire</button>
-          <button type="button" data-wire-filter="chiangmai" class="wire-filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition">Chiang Mai</button>
-          <button type="button" data-wire-filter="thailand" class="wire-filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition">Thailand &amp; BKK</button>
-          <button type="button" data-wire-filter="live-rss" class="wire-filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition">Live Search / RSS</button>
-        </div>
-
-        <div id="newsWireList" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
-      </div>
-
-      <!-- 2. Gemini AI Powered Thai-Burmese & English-Burmese Editorial Translator -->
-      <div class="bg-[#1A1815] border border-[#2E2A24] rounded-2xl p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Gemini Editorial AI</span>
-            <h2 class="text-sm font-bold text-[#F5F3EE]">Thai / English → Burmese သတင်းဘာသာပြန်</h2>
-          </div>
-          <div class="inline-flex rounded-xl bg-[#12100E] p-1 border border-[#2E2A24]" role="group" aria-label="Translation Source Mode">
-            <button type="button" data-lang-mode="auto" class="lang-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#8C6D3F] text-white transition">Auto</button>
-            <button type="button" data-lang-mode="th" class="lang-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#A89F91] hover:text-white transition">Thai→MM</button>
-            <button type="button" data-lang-mode="en" class="lang-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#A89F91] hover:text-white transition">EN→MM</button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] text-[#9E9587]">Samples:</span>
-          <button type="button" id="btnSampleThai" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#25211C] hover:bg-[#322C25] text-[#E5DEC9] border border-[#3A332A] transition">
-            🇹🇭 Thai Airport Record
-          </button>
-          <button type="button" id="btnSampleEn" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#25211C] hover:bg-[#322C25] text-[#E5DEC9] border border-[#3A332A] transition">
-            🇬🇧 EN Airfare Ceiling
-          </button>
-          <button type="button" id="btnClearTranslator" class="text-[11px] px-2 py-1 rounded-lg text-[#9E9587] hover:text-white transition ml-auto">
-            Clear
-          </button>
-        </div>
-
-        <textarea id="translatorInput" rows="4" class="w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none p-3 text-xs sm:text-sm text-[#F5F3EE] placeholder-[#6F685D] leading-relaxed" placeholder="ထိုင်း (Thai) သို့မဟုတ် အင်္ဂလိပ် (English) သတင်းစာသား / Facebook Post ကို ဤနေရာတွင် ကူးထည့်ပါ..."></textarea>
-
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <label class="inline-flex items-center gap-2 text-xs text-[#C7BFB2] cursor-pointer select-none">
-            <input id="chkAutoApplyTranslate" type="checkbox" checked class="rounded border-[#3A332A] bg-[#12100E] text-[#8C6D3F]" />
-            <span>Auto-Apply to Card &amp; FB Post</span>
-          </label>
-          <button type="button" id="btnRunTranslate" class="px-4 py-2 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white text-xs font-bold transition shadow-md flex items-center gap-2">
-            <span id="translateSpinner" class="hidden animate-spin">⏳</span>
-            <span>🌐 Translate to Burmese Journalism</span>
-          </button>
-        </div>
-
-        <div id="translatorStatus" class="hidden text-[11px] px-3 py-2 rounded-xl bg-[#12100E] border border-[#383229] text-[#D7CEBF]"></div>
-      </div>
-
-    </section>
-
-    <!-- CENTER COLUMN (4 cols): Live #F5F3EE Editorial Press Card Preview & News Photo Studio -->
-    <section class="lg:col-span-4 space-y-4">
-      <div class="bg-[#1A1815] border border-[#2E2A24] rounded-2xl p-4 shadow-xl space-y-3">
-        <!-- Aspect Ratio & Alignment Controls -->
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="inline-flex rounded-xl bg-[#12100E] p-1 border border-[#2E2A24]" role="group" aria-label="Card Aspect Ratio">
-            <button type="button" data-ratio="4:5" class="ratio-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#F5F3EE] text-[#1A1815] transition">4:5 FB Feed</button>
-            <button type="button" data-ratio="1:1" class="ratio-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#A89F91] hover:text-white transition">1:1 Square</button>
-            <button type="button" data-ratio="9:16" class="ratio-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#A89F91] hover:text-white transition">9:16 TikTok</button>
-          </div>
-
-          <div class="inline-flex rounded-xl bg-[#12100E] p-1 border border-[#2E2A24]" role="group" aria-label="Text Alignment">
-            <button type="button" data-align="left" class="align-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#8C6D3F] text-white transition">Left Editorial</button>
-            <button type="button" data-align="center" class="align-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#A89F91] hover:text-white transition">Center</button>
-          </div>
-        </div>
-
-        <!-- 3 Logo Color Themes -->
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" data-theme="burgundy-gold" class="theme-btn px-2 py-2 rounded-xl border border-[#C6A25A] bg-[#26221C] text-[11px] font-semibold text-[#F5F3EE] text-center transition">
-            1. Official Burgundy &amp; Gold Crest
-          </button>
-          <button type="button" data-theme="ivory-gold" class="theme-btn px-2 py-2 rounded-xl border border-[#2E2A24] bg-[#141210] text-[11px] font-semibold text-[#A89F91] hover:text-white text-center transition">
-            2. Ivory &amp; Antique Gold
-          </button>
-          <button type="button" data-theme="minimal-ink" class="theme-btn px-2 py-2 rounded-xl border border-[#2E2A24] bg-[#141210] text-[11px] font-semibold text-[#A89F91] hover:text-white text-center transition">
-            3. Minimal Gold &amp; Ink
-          </button>
-        </div>
-
-        <!-- Responsive Live Canvas Wrapper -->
-        <div class="w-full flex justify-center bg-[#0F0E0C] rounded-2xl p-2 sm:p-3 border border-[#2A2620]">
-          <div id="canvasAspectWrapper" class="w-full max-w-[420px] transition-all duration-200">
-            <canvas id="editorialCanvas" class="w-full h-auto rounded-lg canvas-container-shadow block"></canvas>
-          </div>
-        </div>
-
-        <!-- News Photo Sourcing & Framing Studio -->
-        <div class="pt-2 border-t border-[#2E2A24] space-y-2.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div>
-              <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">News Photo Studio</span>
-              <span class="text-xs font-bold text-[#F5F3EE]">သတင်းဓာတ်ပုံ ရှာဖွေ/ဖန်တီး/ယူသုံးရန်</span>
-            </div>
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <label class="px-2.5 py-1.5 rounded-lg bg-[#25211C] hover:bg-[#332D26] text-[#F5F3EE] border border-[#3D362C] text-[11px] font-semibold cursor-pointer transition">
-                📁 Upload
-                <input id="inputPhotoUpload" type="file" accept="image/*" class="hidden" />
-              </label>
-              <button type="button" id="btnPasteClipboardImg" class="px-2.5 py-1.5 rounded-lg bg-[#25211C] hover:bg-[#332D26] text-[#F5F3EE] border border-[#3D362C] text-[11px] font-semibold transition" title="Paste copied image or screenshot (Ctrl+V)">
-                📋 Paste Photo
-              </button>
-              <button type="button" id="btnDownloadPhotoOnly" class="px-2.5 py-1.5 rounded-lg bg-[#243B32] hover:bg-[#2F4D41] text-[#D7F5E8] border border-emerald-500/40 text-[11px] font-bold transition" title="Download clean news photo without card text">
-                ⬇️ Photo Only
-              </button>
-            </div>
-          </div>
-
-          <!-- AI News Photo Generator & URL Loader -->
-          <div class="bg-[#12100E] border border-[#2E2A24] rounded-xl p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-[10.5px] font-semibold text-[#C6A25A]">✨ AI Press Photo Generator (သတင်းနှင့်ကိုက်ညီသောပုံ ဖန်တီးရန်)</span>
-              <div class="flex items-center gap-2">
-                <span id="photoSourceBadge" class="text-[9.5px] px-2 py-0.5 rounded-full bg-[#25211C] text-[#D7CEBF] border border-[#3A332A] font-semibold">Press Scene</span>
-                <button type="button" id="btnResetPhoto" class="text-[10px] text-[#A89F91] hover:text-white underline">Reset Photo</button>
-                <button type="button" id="btnSyncPromptFromNews" class="text-[10px] text-[#C6A25A] hover:text-white underline">Auto-Fill Prompt</button>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input id="inputAiPhotoPrompt" type="text" class="flex-1 rounded-lg bg-[#1A1815] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-2.5 py-1.5 text-[11px] text-[#F5F3EE] placeholder-[#6F685D]" placeholder="Editorial photojournalism prompt..." />
-              <button type="button" id="btnGenerateAiPhoto" class="px-3 py-1.5 rounded-lg bg-[#490E17] hover:bg-[#661420] text-[#F5E6CC] border border-[#C6A25A]/60 text-[11px] font-bold transition shrink-0 flex items-center gap-1">
-                <span id="aiPhotoSpinner" class="hidden animate-spin">⏳</span>
-                <span id="aiPhotoBtnText">✨ Generate</span>
-              </button>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <input id="inputImageUrl" type="url" class="flex-1 rounded-lg bg-[#1A1815] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-2.5 py-1.5 text-[11px] text-[#F5F3EE] placeholder-[#6F685D]" placeholder="သတင်းဓာတ်ပုံ Image URL လင့်ခ်ထည့်၍ ယူသုံးရန် (https://...)" />
-              <button type="button" id="btnLoadImageUrl" class="px-2.5 py-1.5 rounded-lg bg-[#25211C] hover:bg-[#332D26] text-[#E5DEC9] border border-[#3D362C] text-[11px] font-semibold transition shrink-0">
-                🔗 Load URL
-              </button>
-            </div>
-
-            <!-- Photo Framing Zoom & Pan Sliders -->
-            <div class="grid grid-cols-3 gap-2 pt-1 border-t border-[#24201B]">
-              <div>
-                <div class="flex justify-between text-[10px] text-[#9E9587]">
-                  <span>Zoom</span>
-                  <span id="valPhotoZoom" class="text-[#E3C593]">100%</span>
-                </div>
-                <input id="sliderPhotoZoom" type="range" min="100" max="180" value="100" class="w-full h-1.5" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[10px] text-[#9E9587]">
-                  <span>Pan X</span>
-                  <span id="valPhotoPanX" class="text-[#E3C593]">0</span>
-                </div>
-                <input id="sliderPhotoPanX" type="range" min="-150" max="150" value="0" class="w-full h-1.5" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[10px] text-[#9E9587]">
-                  <span>Pan Y</span>
-                  <span id="valPhotoPanY" class="text-[#E3C593]">0</span>
-                </div>
-                <input id="sliderPhotoPanY" type="range" min="-150" max="150" value="0" class="w-full h-1.5" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
-            <button type="button" data-scene="airport-aviation" class="scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#8C6D3F] text-white transition truncate">✈️ Airport</button>
-            <button type="button" data-scene="southern-rain" class="scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition truncate">🌧️ TMD Rain</button>
-            <button type="button" data-scene="kok-river" class="scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition truncate">🌊 Kok River</button>
-            <button type="button" data-scene="ping-lanterns" class="scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition truncate">🏮 Yi Peng</button>
-            <button type="button" data-scene="bangkok-fire" class="scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition truncate">🚒 Refinery</button>
-            <button type="button" data-scene="weekend-events" class="scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold bg-[#25211C] text-[#BDB4A6] hover:text-white transition truncate">🎆 Weekend</button>
-          </div>
-        </div>
-
-        <!-- Export Card & Broadcast Video Controls -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          <button type="button" id="btnDownloadPng" class="w-full py-2.5 px-3 rounded-xl bg-[#F5F3EE] hover:bg-white text-[#161412] font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-            <span>⬇️</span>
-            <span>Save Press Card (PNG)</span>
-          </button>
-          <button type="button" id="btnPlayBroadcast" class="w-full py-2.5 px-3 rounded-xl bg-[#490E17] hover:bg-[#661420] text-[#F5E6CC] border border-[#C6A25A]/50 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
-            <span id="broadcastBtnIcon">▶️</span>
-            <span id="broadcastBtnLabel">Preview Voice Video</span>
-          </button>
-        </div>
-
-        <!-- Broadcast Video Progress & Download -->
-        <div id="broadcastBar" class="bg-[#12100E] border border-[#2E2A24] rounded-xl p-2.5 space-y-2">
-          <div class="flex items-center justify-between gap-2 flex-wrap text-[11px]">
-            <span id="broadcastStatusText" class="text-[#A89F91]">Ready • Burmese Voiceover + Audio Track</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" id="btnQuickClip5s" class="px-2.5 py-1 rounded-lg bg-[#25211C] hover:bg-[#332D26] text-[#E5DEC9] border border-[#3D362C] font-bold text-[11px] transition">
-                ⚡ Quick 5s Clip
-              </button>
-              <button type="button" id="btnRecordVideo" class="px-2.5 py-1 rounded-lg bg-[#8C6D3F] hover:bg-[#A6824C] text-white font-bold text-[11px] transition">
-                ⏺ Export Video
-              </button>
-            </div>
-          </div>
-          <div class="w-full h-1.5 bg-[#26221C] rounded-full overflow-hidden">
-            <div id="broadcastProgressFill" class="h-full bg-[#C6A25A] w-0 transition-all duration-150"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RIGHT COLUMN (4 cols): Typography Controls + Facebook Post Generator (Short / Full) -->
-    <section class="lg:col-span-4 space-y-5">
-
-      <!-- 1. Editorial Card Copy & Layout Calibration -->
-      <div class="bg-[#1A1815] border border-[#2E2A24] rounded-2xl p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Card Typography</span>
-            <h2 class="text-sm font-bold text-[#F5F3EE]">ခေါင်းစီးနှင့် Frame အတွင်း စာသားချိန်ညှိမှု</h2>
-          </div>
-          <button type="button" id="btnResetOffsets" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#25211C] hover:bg-[#322C25] text-[#D7CEBF] border border-[#3A332A] transition">
-            Reset Offsets
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label for="inputCategoryBadge" class="block text-[11px] text-[#A89F91] mb-1">Category Badge</label>
-            <input id="inputCategoryBadge" type="text" class="w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-2 text-xs text-[#F5F3EE] font-semibold" />
-          </div>
-          <div>
-            <label for="inputDateline" class="block text-[11px] text-[#A89F91] mb-1">Dateline</label>
-            <input id="inputDateline" type="text" class="font-myanmar w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-2 text-xs text-[#F5F3EE]" />
-          </div>
-        </div>
-
-        <div>
-          <label for="inputHeadline" class="block text-[11px] text-[#A89F91] mb-1">Card Headline (Left-Aligned &amp; Frame-Clamped)</label>
-          <textarea id="inputHeadline" rows="2" class="font-myanmar w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-2 text-sm font-bold text-[#F5F3EE] leading-relaxed"></textarea>
-        </div>
-
-        <div>
-          <label for="inputSubDeck" class="block text-[11px] text-[#A89F91] mb-1">Sub-Headline Deck (Below Title • Frame-Clamped)</label>
-          <textarea id="inputSubDeck" rows="2" class="font-myanmar w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-2 text-xs text-[#E5DEC9] leading-relaxed"></textarea>
-        </div>
-
-        <!-- Typography Sliders -->
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <div class="bg-[#12100E] p-2.5 rounded-xl border border-[#2A2620]">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="text-[#A89F91]">Title Size</span>
-              <span id="valTitleSize" class="text-[#E3C593] font-semibold">46px</span>
-            </div>
-            <input id="sliderTitleSize" type="range" min="34" max="60" value="46" class="w-full" />
-          </div>
-
-          <div class="bg-[#12100E] p-2.5 rounded-xl border border-[#2A2620]">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="text-[#A89F91]">Myanmar Line Height</span>
-              <span id="valLineHeight" class="text-[#E3C593] font-semibold">1.45</span>
-            </div>
-            <input id="sliderLineHeight" type="range" min="1.25" max="1.85" step="0.05" value="1.45" class="w-full" />
-          </div>
-
-          <div class="bg-[#12100E] p-2.5 rounded-xl border border-[#2A2620]">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="text-[#A89F91]">W-Offset (X)</span>
-              <span id="valOffsetX" class="text-[#E3C593] font-semibold">0px</span>
-            </div>
-            <input id="sliderOffsetX" type="range" min="-40" max="40" value="0" class="w-full" />
-          </div>
-
-          <div class="bg-[#12100E] p-2.5 rounded-xl border border-[#2A2620]">
-            <div class="flex justify-between text-[11px] mb-1">
-              <span class="text-[#A89F91]">Y-Offset (Y)</span>
-              <span id="valOffsetY" class="text-[#E3C593] font-semibold">0px</span>
-            </div>
-            <input id="sliderOffsetY" type="range" min="-40" max="40" value="0" class="w-full" />
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Facebook Post Generator & Copy Panel (Short Summary vs Full Report) -->
-      <div class="bg-[#1A1815] border border-[#2E2A24] rounded-2xl p-4 shadow-xl space-y-3">
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div>
-            <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Social Publishing</span>
-            <h2 class="text-sm font-bold text-[#F5F3EE]">Facebook Post Generator</h2>
-          </div>
-
-          <!-- Toggle: သတင်းအကျဉ်း (Short Summary) vs သတင်းအပြည့်အစုံ (Full Report) -->
-          <div class="inline-flex rounded-xl bg-[#12100E] p-1 border border-[#2E2A24]" role="group" aria-label="Facebook Post Length">
-            <button type="button" data-fb-mode="short" class="fb-mode-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#8C6D3F] text-white transition">
-              သတင်းအကျဉ်း (Short)
-            </button>
-            <button type="button" data-fb-mode="full" class="fb-mode-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#A89F91] hover:text-white transition">
-              သတင်းအပြည့်အစုံ (Full)
-            </button>
-          </div>
-        </div>
-
-        <textarea id="fbPostOutput" rows="8" class="font-myanmar w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none p-3 text-xs sm:text-sm text-[#F5F3EE] leading-relaxed"></textarea>
-
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <span id="fbCharCount" class="text-[11px] text-[#9E9587]">0 characters</span>
-          <button type="button" id="btnCopyFbPost" class="px-4 py-2 rounded-xl bg-[#F5F3EE] hover:bg-white text-[#161412] text-xs font-bold transition shadow flex items-center gap-1.5">
-            <span>📋</span>
-            <span>Copy Facebook Post</span>
-          </button>
-        </div>
-
-        <!-- Burmese Voice Broadcast Script Editor -->
-        <div class="pt-2 border-t border-[#2E2A24]">
-          <div class="flex items-center justify-between mb-1">
-            <label for="voiceScriptInput" class="text-[11px] font-semibold text-[#C6A25A]">🎙️ Burmese Voice Broadcast Script</label>
-            <button type="button" id="btnCopyVoiceScript" class="text-[11px] text-[#A89F91] hover:text-white transition">Copy Script</button>
-          </div>
-          <textarea id="voiceScriptInput" rows="3" class="font-myanmar w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none p-2.5 text-xs text-[#E5DEC9] leading-relaxed"></textarea>
-        </div>
-      </div>
-
-    </section>
-  </main>
-
-  <script>
-    (function () {
-      'use strict';
-
-      function $id(id) {
-        return document.getElementById(id);
-      }
-
-      // =========================================================================
-      // 1. VERIFIED MULTI-SOURCE LIVE WIRE (SATURDAY, NOVEMBER 28, 2026)
-      // =========================================================================
-      const VERIFIED_STORIES = [
-        {
-          id: 'cnx-airport-record-nov28',
-          category: 'chiangmai',
-          sourceTag: 'Bangkok Post • The Thaiger',
-          badge: 'CHIANG MAI AIRPORT',
-          time: 'Nov 28, 2026 • 14:30 ICT',
-          scene: 'airport-aviation',
-          headline: 'ယီပင်းပွဲတော်အပြီး ချင်းမိုင်လေဆိပ် တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးဖြင့် စံချိန်သစ်တင်',
-          subDeck: 'နိုဝင်ဘာ ၂၁–၂၈ မီးပုံးပျံလုံခြုံရေးကာလအတွင်း လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ၈၀ ခု အချိန်ပြောင်းလဲပြေးဆွဲခဲ့ရ',
-          dateline: 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ယီပင်းနှင့် လွိုင်ကထုံပွဲတော်အပြီး အိမ်ပြန်ခရီးသည် များပြားမှုကြောင့် ချင်းမိုင်အပြည်ပြည်ဆိုင်ရာလေဆိပ်တွင် တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ စံချိန်သစ်တင် ရောက်ရှိခဲ့ကြောင်း နိုဝင်ဘာ ၂၈ ရက်တွင် ထုတ်ပြန်သည်။ နိုဝင်ဘာ ၂၁ မှ ၂၈ ရက်အတွင်း မီးပုံးပျံဘေးကင်းရေး အစီအမံကြောင့် လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ၈၀ ခု အချိန်ပြောင်းလဲခဲ့ရသဖြင့် စနေ-တနင်္ဂနွေ ခရီးသည်များ စောစီးစွာ Check-in ဝင်ရန် အကြံပြုထားသည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — ယီပင်းနှင့် လွိုင်ကထုံပွဲတော်ကြီး ပြီးဆုံးပြီးနောက် ခရီးသွားဧည့်သည်များ ပြန်လည်ထွက်ခွာမှု မြင့်တက်လာခြင်းကြောင့် ချင်းမိုင်အပြည်ပြည်ဆိုင်ရာလေဆိပ်၌ တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ ဝင်ထွက်သွားလာခဲ့ပြီး လေဆိပ်သမိုင်းတစ်လျှောက် အမြင့်ဆုံး စံချိန်သစ်တင်ခဲ့ကြောင်း ယနေ့ နိုဝင်ဘာ ၂၈ ရက်တွင် ထုတ်ပြန်သည်။\n\nလေဆိပ်တာဝန်ရှိသူများ၏ အဆိုအရ နိုဝင်ဘာ ၂၁ ရက်မှ ၂၈ ရက်အထိ မီးပုံးပျံလွှတ်တင်မှု လေကြောင်းလုံခြုံရေး အစီအမံများကြောင့် ပြည်တွင်းပြည်ပ လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ခရီးစဉ် ၈၀ ခုကို အချိန်ပြောင်းလဲပြေးဆွဲခဲ့ရသည်။ ယခု စနေ-တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် လေဆိပ်အတွင်း ခရီးသည် အထူးစည်ကားနေသဖြင့် ခရီးသည်များအနေဖြင့် လေယာဉ်မထွက်ခွာမီ အနည်းဆုံး ၂ နာရီမှ ၃ နာရီ ကြိုတင်ရောက်ရှိကြရန် လေဆိပ်က အသိပေးထားသည်။',
-          voiceScript: 'မင်္ဂလာပါ ချင်းမိုင် သတင်းဌာနမှ ကြိုဆိုပါတယ်။ ယီပင်းပွဲတော်အပြီး ခရီးသွားအပြန်များပြားမှုကြောင့် ချင်းမိုင်လေဆိပ်မှာ တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ စံချိန်သစ်တင် ရောက်ရှိခဲ့ပြီး စနေ-တနင်္ဂနွေ ခရီးသည်တွေ အချိန်စောပြီး Check-in ဝင်ကြဖို့ လေဆိပ်က အသိပေးထားပါတယ်။',
-          hashtags: '#MingalabarChiangMai #ChiangMaiAirport #YiPeng2026 #ChiangMaiNews'
-        },
-        {
-          id: 'tmd-14-provinces-nov28',
-          category: 'thailand',
-          sourceTag: 'TMD Official • Nation Thailand',
-          badge: 'TMD WEATHER ALERT',
-          time: 'Nov 28, 2026 • 13:15 ICT',
-          scene: 'southern-rain',
-          headline: 'ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်ပြီး ရုတ်တရက် ရေကြီးနိုင်ကြောင်း TMD သတိပေး',
-          subDeck: 'ဆူရတ်ဌာနီနှင့် နခွန်စီထမရတ်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ပြီး အရှေ့မြောက်ပိုင်း အပူချိန် ၃°C ထိ ကျဆင်းအေးမြမည်',
-          dateline: 'ချင်းမိုင် / ဘန်ကောက် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ထိုင်းမိုးလေဝသဌာန (TMD) ၏ ယနေ့ နိုဝင်ဘာ ၂၈ ရက် ထုတ်ပြန်ချက်အရ ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်စွာ ရွာသွန်းပြီး ရုတ်တရက် ရေကြီးနိုင်ခြေရှိကြောင်း သတိပေးထားသည်။ အထူးသဖြင့် ဆူရတ်ဌာနီနှင့် နခွန်စီထမရတ်ခရိုင်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ကာ ထိုင်းပင်လယ်ကွေ့အောက်ပိုင်း၌ လှိုင်းအမြင့် ၃ မီတာကျော် မြင့်တက်နိုင်ပြီး အရှေ့မြောက်ပိုင်းတွင် အပူချိန် ၃°C အထိ ကျဆင်းမည်ဖြစ်သည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — ထိုင်းမိုးလေဝသဌာန (TMD) ၏ ယနေ့ နိုဝင်ဘာ ၂၈ ရက် နံနက်ပိုင်း ထုတ်ပြန်ချက်အရ အားကောင်းသော အရှေ့မြောက်မုတ်သုံလေကြောင့် ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်စွာ ရွာသွန်းပြီး ရုတ်တရက် ရေကြီးရေလျှံမှုနှင့် တောင်ကျရေစီးဆင်းမှုများ ဖြစ်ပေါ်နိုင်ကြောင်း သတိပေးချက် ထုတ်ပြန်ထားသည်။\n\nအထူးသဖြင့် ဆူရတ်ဌာနီ (Surat Thani) နှင့် နခွန်စီထမရတ် (Nakhon Si Thammarat) ခရိုင်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ပြီး ထိုင်းပင်လယ်ကွေ့အောက်ပိုင်း၌ လှိုင်းအမြင့် ၃ မီတာကျော် မြင့်တက်နိုင်သဖြင့် ကမ်းခြေနှင့် လှေငယ်များ သတိပြုရန် နှိုးဆော်ထားသည်။ တစ်ချိန်တည်းတွင် အထက်ပိုင်းဒေသများ၌ အအေးပိုလာပြီး အရှေ့မြောက်ပိုင်းတွင် အပူချိန် ၁ မှ ၃°C အထိ ကျဆင်းကာ ဘန်ကောက်တွင် အပူချိန် ၂၄ မှ ၃၅°C အတွင်း ရှိနေမည်ဖြစ်သည်။',
-          voiceScript: 'ထိုင်းမိုးလေဝသဌာနရဲ့ ဒီကနေ့ နိုဝင်ဘာ ၂၈ ရက် သတိပေးချက်အရ ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုမှာ မိုးသည်းထန်ပြီး ရုတ်တရက် ရေကြီးနိုင်ခြေရှိသလို အရှေ့မြောက်ပိုင်းမှာ အပူချိန် ၃ ဒီဂရီစင်တီဂရိတ်အထိ ကျဆင်းအေးမြမှာ ဖြစ်ပါတယ်။',
-          hashtags: '#MingalabarChiangMai #TMDAlert #ThailandWeather #SouthernThailand'
-        },
-        {
-          id: 'airfare-ceiling-ota-nov28',
-          category: 'chiangmai',
-          sourceTag: 'The Thaiger • Nation Thailand',
-          badge: 'AIRFARE CEILING',
-          time: 'Nov 28, 2026 • 12:10 ICT',
-          scene: 'airport-aviation',
-          headline: 'ချင်းမိုင် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ မြင့်တက်မှု ပြည်ပ Online Agency များကြောင့်ဟု ပို့ဆောင်ရေးဝန်ကြီး ပြောကြား',
-          subDeck: 'CAAT သတ်မှတ်ထားသည့် တစ်ကြောင်းစာ အမြင့်ဆုံးဈေး ဘတ် ၅,၃၂၀ ထက် ကျော်လွန်ရောင်းချမှုများကို စိစစ်အရေးယူမည်',
-          dateline: 'ချင်းမိုင် / ဘန်ကောက် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'လွိုင်ကထုံကာလ ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုအပေါ် ဝန်ကြီးချုပ်ဟောင်း သက်ဆင် ရှင်နာဝပ် ဝေဖန်ခဲ့ပြီးနောက် ပို့ဆောင်ရေးဝန်ကြီးဌာနနှင့် လေကြောင်းလိုင်းများ တွေ့ဆုံဆွေးနွေးခဲ့သည်။ ပြည်တွင်းလေကြောင်းလိုင်းများ၏ တစ်ကြောင်းစာ အမြင့်ဆုံးဈေးနှုန်းမှာ ဘတ် ၅,၃၂၀ သာ သတ်မှတ်ထားသော်လည်း ပြည်ပ Online Travel Agency (OTA) များနှင့် တစ်ဆင့်ခံရောင်းချသူများကြောင့် ဈေးနှုန်းအဆမတန် မြင့်တက်ရခြင်းဖြစ်ကြောင်း တာဝန်ရှိသူများက ရှင်းလင်းထားသည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — လွိုင်ကထုံပွဲတော်ကာလအတွင်း ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုအပေါ် ဝန်ကြီးချုပ်ဟောင်း သက်ဆင် ရှင်နာဝပ်က ဝေဖန်ထောက်ပြခဲ့ပြီးနောက် ပို့ဆောင်ရေးဝန်ကြီးဌာနနှင့် ထိုင်းမြို့ပြလေကြောင်းအာဏာပိုင်အဖွဲ့ (CAAT) တို့က လေကြောင်းလိုင်းများနှင့် အရေးပေါ် အစည်းအဝေး ကျင်းပခဲ့သည်။\n\nတာဝန်ရှိသူများ၏ စိစစ်ချက်အရ ပြည်တွင်းလေကြောင်းလိုင်းများ၏ ဘန်ကောက်-ချင်းမိုင် တစ်ကြောင်းစာ အမြင့်ဆုံး သတ်မှတ်ဈေးနှုန်း (Ceiling) မှာ ဘတ် ၅,၃၂၀ သာ ဖြစ်သော်လည်း ပွဲတော်ကာလ လက်မှတ်ပြတ်လပ်ချိန်တွင် ပြည်ပ Online Travel Agency (OTA) များနှင့် တစ်ဆင့်ခံ လက်မှတ်ပြန်ရောင်းသူများက ဈေးနှုန်းအဆမတန် တင်ရောင်းခဲ့ခြင်းဖြစ်ကြောင်း သိရသည်။ နှစ်သစ်ကူးကာလတွင် အလားတူ မဖြစ်ပွားစေရန် ထိန်းချုပ်သွားမည်ဟု ဝန်ကြီးဌာနက ပြောကြားသည်။',
-          voiceScript: 'ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုဟာ ပြည်ပ Online Travel Agency တွေနဲ့ တစ်ဆင့်ခံ ရောင်းချသူတွေကြောင့် ဖြစ်ပြီး CAAT ရဲ့ တစ်ကြောင်းစာ အမြင့်ဆုံးဈေးနှုန်းဟာ ဘတ် ၅,၃၂၀ သာ ဖြစ်ကြောင်း ပို့ဆောင်ရေးဝန်ကြီးဌာနက ရှင်းလင်းထားပါတယ်။',
-          hashtags: '#MingalabarChiangMai #ChiangMaiFlights #ThailandTravel #CAAT'
-        },
-        {
-          id: 'kok-sai-arsenic-2400-students-nov28',
-          category: 'chiangmai',
-          sourceTag: 'Chiang Mai News • Health',
-          badge: 'NORTHERN RIVER HEALTH',
-          time: 'Nov 28, 2026 • 11:05 ICT',
-          scene: 'kok-river',
-          headline: 'ကုတ်မြစ်နှင့် ဆိုင်မြစ် အာဆင်းနစ်ညစ်ညမ်းမှုကြောင့် ချင်းရိုင် ကျောင်းသား ၂,၄၀၀ နှင့် မယ်ဆိုင်ဒေသခံများ ကျန်းမာရေးစိုးရိမ်',
-          subDeck: 'ရင်မ်ကုတ်ရှိ ကျောင်းသူကျောင်းသားနှင့် ဆရာ/မ ၂,၄၀၀ ကျော်အပေါ် သက်ရောက်နေပြီး မယ်ဆိုင်ဒေသခံ ၂၈ ဦး စစ်ဆေးရာ ၄ ဦးတွင် အာဆင်းနစ်မြင့်တက်နေ',
-          dateline: 'ချင်းမိုင် / ချင်းရိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'နယ်စပ်ဖြတ်ကျော် သတ္တုတူးဖော်မှုများကြောင့် ဖြစ်ပေါ်နေသည့် ကုတ်မြစ်နှင့် ဆိုင်မြစ် အာဆင်းနစ်နှင့် လေးလံသတ္တု ညစ်ညမ်းမှုကြောင့် ချင်းရိုင်ခရိုင် ရင်မ်ကုတ်ဒေသရှိ Sahasatsuksa ကျောင်းမှ ဆရာ/မနှင့် ကျောင်းသား ၂,၄၀၀ ကျော်အတွက် ကျန်းမာရေး စိုးရိမ်မှုများ မြင့်တက်နေကြောင်း Chiang Mai News က ဖော်ပြသည်။ ထို့အပြင် မယ်ဆိုင်ဒေသခံ ၂၈ ဦးကို စစ်ဆေးခဲ့ရာ ၄ ဦးတွင် အာဆင်းနစ်ပမာဏ မြင့်တက်နေသည်ကို တွေ့ရှိခဲ့သည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — မြန်မာနယ်စပ်ဘက်မှ စီးဆင်းလာသည့် ကုတ်မြစ် (Kok River) နှင့် ဆိုင်မြစ် (Sai River) တို့တွင် အာဆင်းနစ်နှင့် လေးလံသတ္တု ညစ်ညမ်းမှု မြင့်တက်နေခြင်းကြောင့် မြစ်ကမ်းဘေးနေ ပြည်သူများနှင့် ကျောင်းသားလူငယ်များ၏ ကျန်းမာရေးအပေါ် စိုးရိမ်ပူပန်မှုများ မြင့်တက်လျက်ရှိကြောင်း Chiang Mai News က ယနေ့ နိုဝင်ဘာ ၂၈ ရက်တွင် ဖော်ပြသည်။\n\nအထူးသဖြင့် ကုတ်မြစ်ကမ်းဘေး ရင်မ်ကုတ်ဒေသရှိ Sahasatsuksa ကျောင်းမှ ကျောင်းသူကျောင်းသားနှင့် ဆရာ/မ ၂,၄၀၀ ကျော်၏ သောက်သုံးရေနှင့် နေ့စဉ်ကျန်းမာရေးအတွက် အထူးစောင့်ကြည့်နေရပြီး မယ်ဆိုင်ခရိုင်အတွင်း ဒေသခံ ၂၈ ဦးကို ကျန်းမာရေးစစ်ဆေးခဲ့ရာ ၄ ဦးတွင် အာဆင်းနစ်ဓာတ် ပုံမှန်ထက် မြင့်တက်နေသည်ကို စစ်ဆေးတွေ့ရှိခဲ့ကြောင်း သိရသည်။',
-          voiceScript: 'ကုတ်မြစ်နဲ့ ဆိုင်မြစ် အာဆင်းနစ်ညစ်ညမ်းမှုကြောင့် ချင်းရိုင်ခရိုင် ရင်မ်ကုတ်ဒေသရှိ ကျောင်းသားနဲ့ ဆရာ/မ ၂,၄၀၀ ကျော်ရဲ့ ကျန်းမာရေးအတွက် စိုးရိမ်မှုတွေ မြင့်တက်နေပြီး မယ်ဆိုင်ဒေသခံ ၂၈ ဦး စစ်ဆေးရာမှာ ၄ ဦးမှာ အာဆင်းနစ်ဓာတ် မြင့်တက်နေကြောင်း စစ်ဆေးတွေ့ရှိခဲ့ပါတယ်။',
-          hashtags: '#MingalabarChiangMai #KokRiver #MaeSai #ChiangRaiHealth'
-        },
-        {
-          id: 'ping-river-36-tonnes-nov28',
-          category: 'chiangmai',
-          sourceTag: 'Chiang Mai Citylife • The Thaiger',
-          badge: 'PING RIVER CLEANUP',
-          time: 'Nov 28, 2026 • 09:40 ICT',
-          scene: 'ping-lanterns',
-          headline: 'ယီပင်း ၃ ရက်တာပွဲတော်အပြီး ပင်းမြစ်အတွင်းမှ ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (၃၆ တန်) ဆယ်ယူရှင်းလင်း',
-          subDeck: 'ပါဒက်ရေတံခါးတွင် စုပုံလာသည့် ကထုံအမှိုက် ၃၆ တန်ကို မြူနီစီပယ်နှင့် ဆည်မြောင်းအဖွဲ့များက စက်ယန္တရားများဖြင့် ဆယ်ယူရှင်းလင်း',
-          dateline: 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ချင်းမိုင်မြို့၏ ၃ ရက်တာ ယီပင်းနှင့် လွိုင်ကထုံ ပွဲတော်ကြီးအပြီး ပင်းမြစ်တစ်လျှောက် မျှောချခဲ့သည့် ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (စုစုပေါင်း အလေးချိန် ၃၆ တန်) ကို ပါဒက်ရေတံခါး (Pa Daet floodgate) ၌ ဆယ်ယူရှင်းလင်းခဲ့ကြောင်း ချင်းမိုင်မြူနီစီပယ်နှင့် ဆည်မြောင်းဌာနက ထုတ်ပြန်ထားသည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — ချင်းမိုင်မြို့ တည်ထောင်ခြင်း နှစ် ၇၃၀ ပြည့် အထိမ်းအမှတ် ၃ ရက်တာ ယီပင်းနှင့် လွိုင်ကထုံ ပွဲတော်ကြီး ပြီးဆုံးသွားပြီးနောက် ပင်းမြစ်အတွင်း မျှောချခဲ့သည့် ကထုံခွက်အမှိုက်များကို သက်ဆိုင်ရာအဖွဲ့များက အရှိန်အဟုန်ဖြင့် ဆယ်ယူရှင်းလင်းလျက်ရှိသည်။\n\nပါဒက်ရေတံခါး (Pa Daet floodgate) တွင် စုပုံလာသည့် ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (စုစုပေါင်း အလေးချိန် ၃၆ တန်ခန့်) ကို ဆည်မြောင်းဌာနနှင့် ချင်းမိုင်မြူနီစီပယ် ဝန်ထမ်းများက စက်ယန္တရားကြီးများဖြင့် ဆယ်ယူခဲ့ပြီး ရာခိုင်နှုန်း ၉၀ ကျော်မှာ သဘာဝပစ္စည်းများဖြင့် ပြုလုပ်ထားသည့် ကထုံခွက်များ ဖြစ်ကြောင်း သိရသည်။',
-          voiceScript: 'ချင်းမိုင် ယီပင်း ၃ ရက်တာပွဲတော်အပြီး ပင်းမြစ်အတွင်း မျှောချခဲ့တဲ့ ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု၊ အလေးချိန် ၃၆ တန်ခန့်ကို ပါဒက်ရေတံခါးမှာ ဆယ်ယူရှင်းလင်းခဲ့ကြောင်း ချင်းမိုင်တာဝန်ရှိသူတွေက ထုတ်ပြန်ထားပါတယ်။',
-          hashtags: '#MingalabarChiangMai #PingRiver #YiPeng2026 #ChiangMaiCitylife'
-        },
-        {
-          id: 'bangchak-refinery-probe-nov28',
-          category: 'thailand',
-          sourceTag: 'Bangkok Post • The Thaiger',
-          badge: 'BANGKOK SAFETY',
-          time: 'Nov 28, 2026 • 08:45 ICT',
-          scene: 'bangkok-fire',
-          headline: 'ဘန်ကောက် Bangchak ရေနံချက်စက်ရုံ မီးလောင်မှု Heat Exchanger ပေါက်ကွဲရာမှ စတင်ခဲ့ပြီး လုပ်သား ၉ ဦး ဒဏ်ရာရ',
-          subDeck: 'ဖရာခနောင် စက်ရုံယူနစ် ၄ ခုစလုံးကို စက်မှုဝန်ကြီးဌာနက ဘေးကင်းရေးစစ်ဆေးရန် ယာယီပိတ်သိမ်းထား',
-          dateline: 'ဘန်ကောက် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ဘန်ကောက်မြို့ ဖရာခနောင်ခရိုင်ရှိ Bangchak ရေနံချက်စက်ရုံ မီးလောင်မှုသည် Hydrocracking Unit ရှိ Heat Exchanger ပေါက်ကွဲယိုစိမ့်ရာမှ စတင်ခဲ့ခြင်းဖြစ်ကြောင်း ကနဦးစစ်ဆေးချက်များအရ သိရသည်။ မီးလောင်မှုကြောင့် လုပ်သား ၉ ဦး ဒဏ်ရာရရှိခဲ့ပြီး စက်မှုဝန်ကြီးဌာနက ဘေးကင်းရေးစစ်ဆေးရန် စက်ရုံယူနစ် ၄ ခုစလုံးကို ယာယီပိတ်သိမ်းထားသည်။',
-          fullReport: 'ဘန်ကောက်၊ နိုဝင်ဘာ ၂၈ — ဘန်ကောက်မြို့ ဖရာခနောင်ခရိုင် ဆူခွန်ဗစ်လမ်းသွယ် ၆၄ ရှိ Bangchak ရေနံချက်စက်ရုံတွင် ဖြစ်ပွားခဲ့သည့် မီးလောင်မှုသည် Hydrocracking Unit ရှိ Heat Exchanger အစိတ်အပိုင်း ပေါက်ကွဲယိုစိမ့်ရာမှ စတင်ခဲ့ခြင်းဖြစ်ကြောင်း စက်မှုဝန်ကြီးဌာန၏ ကနဦးစစ်ဆေးချက်များအရ သိရသည်။\n\nအဆိုပါ မီးလောင်မှုကြောင့် စက်ရုံလုပ်သား ၉ ဦး ဒဏ်ရာရရှိခဲ့ပြီး မီးကို အချိန်မီ ထိန်းချုပ်နိုင်ခဲ့သော်လည်း အနီးဝန်းကျင် နေထိုင်သူများ၏ ဘေးကင်းလုံခြုံရေးအတွက် စက်ရုံရှိ ရေနံချက်ယူနစ် ၄ ခုစလုံးကို ယာယီပိတ်သိမ်း၍ အသေးစိတ် စစ်ဆေးလျက်ရှိသည်။',
-          voiceScript: 'ဘန်ကောက်မြို့ ဖရာခနောင်ခရိုင်ရှိ Bangchak ရေနံချက်စက်ရုံ မီးလောင်မှုဟာ Hydrocracking Unit ရှိ Heat Exchanger ပေါက်ကွဲရာက စတင်ခဲ့ပြီး လုပ်သား ၉ ဦး ဒဏ်ရာရရှိခဲ့ကာ စက်ရုံယူနစ် ၄ ခုစလုံးကို ယာယီပိတ်သိမ်း စစ်ဆေးနေပါတယ်။',
-          hashtags: '#MingalabarChiangMai #BangkokNews #BangchakRefinery #Thailand'
-        },
-        {
-          id: 'marathon-pattaya-weekend-nov28',
-          category: 'thailand',
-          sourceTag: 'The Thaiger • Weekend Guide',
-          badge: 'WEEKEND ADVISORY',
-          time: 'Nov 28, 2026 • 08:00 ICT',
-          scene: 'weekend-events',
-          headline: 'ဘန်ကောက် မာရသွန်ပြိုင်ပွဲအတွက် လမ်းပေါင်း ၉၅ လမ်း ပိတ်မည်ဖြစ်ပြီး ပတ္တရား မီးရှူးမီးပန်းပွဲတော် လူစည်ကားနေ',
-          subDeck: 'Amazing Thailand Marathon Bangkok နှင့် Pattaya International Fireworks Festival တို့ကြောင့် စနေ-တနင်္ဂနွေ ခရီးသွားနှင့် ယာဉ်ကြောသတိပေး',
-          dateline: 'ဘန်ကောက် / ပတ္တရား • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ယခု စနေ-တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် ကျင်းပသည့် Amazing Thailand Marathon Bangkok ပြိုင်ပွဲအတွက် ဘန်ကောက်မြို့တွင်း လမ်းမကြီး ၉၅ လမ်းကို ယာယီပိတ်ထားမည်ဖြစ်ကြောင်း ယာဉ်ထိန်းရဲတပ်ဖွဲ့က သတိပေးထားသည်။ တစ်ပြိုင်နက်တည်းတွင် ပတ္တရား အပြည်ပြည်ဆိုင်ရာ မီးရှူးမီးပန်းပွဲတော်သို့လည်း ခရီးသွားဧည့်သည် အများအပြား လာရောက်လည်ပတ်လျက်ရှိသည်။',
-          fullReport: 'ဘန်ကောက်၊ နိုဝင်ဘာ ၂၈ — ယခု နိုဝင်ဘာ ၂၈–၂၉ စနေ-တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် ကျင်းပမည့် Amazing Thailand Marathon Bangkok ပြိုင်ပွဲကြီးအတွက် ဘန်ကောက်မြို့လယ်နှင့် အဓိကလမ်းမကြီး ၉၅ လမ်းကို ယာယီပိတ်ထားမည်ဖြစ်သဖြင့် ခရီးသွားများနှင့် ယာဉ်မောင်းသူများ လမ်းကြောင်းကြိုတင်ရွေးချယ်ကြရန် ယာဉ်ထိန်းရဲတပ်ဖွဲ့က အသိပေးထားသည်။\n\nတစ်ချိန်တည်းတွင် ပတ္တရားကမ်းခြေ၌ ကျင်းပလျက်ရှိသော ပတ္တရား အပြည်ပြည်ဆိုင်ရာ မီးရှူးမီးပန်းပွဲတော် (Pattaya International Fireworks Festival) သို့ ပြည်တွင်းပြည်ပ ခရီးသွားဧည့်သည် သိန်းနှင့်ချီ လာရောက်လည်ပတ်နေသဖြင့် ဟိုတယ်နှင့် လမ်းပန်းဆက်သွယ်ရေးများ အထူးစည်ကားလျက်ရှိသည်။',
-          voiceScript: 'ယခု စနေ-တနင်္ဂနွေ ကျင်းပမယ့် Amazing Thailand Marathon Bangkok ပြိုင်ပွဲအတွက် ဘန်ကောက်မြို့တွင်း လမ်းပေါင်း ၉၅ လမ်းကို ယာယီပိတ်ထားမှာဖြစ်ပြီး ပတ္တရား မီးရှူးမီးပန်းပွဲတော်မှာလည်း ခရီးသွားတွေ အထူးစည်ကားနေပါတယ်။',
-          hashtags: '#MingalabarChiangMai #BangkokMarathon #PattayaFireworks #ThailandWeekend'
-        }
-      ];
-
-      // =========================================================================
-      // 2. LOGO COLOR THEMES (#F5F3EE EDITORIAL CARD PALETTES)
-      // =========================================================================
-      const LOGO_THEMES = {
-        'burgundy-gold': {
-          name: '1. Official Burgundy & Gold Crest',
-          cardBg: '#F5F3EE',
-          crestBg: '#490E17',
-          crestBorder: '#C6A25A',
-          emblemStroke: '#C6A25A',
-          emblemGlowInner: 'rgba(232, 184, 102, 0.50)',
-          emblemGlowMid: 'rgba(154, 83, 40, 0.20)',
-          emblemFlame: '#E4BD70',
-          brandTitle: '#490E17',
-          brandSub: '#9E7B47',
-          badgeBg: '#490E17',
-          badgeText: '#F5E6CC',
-          headlineColor: '#1C1917',
-          subDeckColor: '#443C38',
-          datelineColor: '#490E17',
-          dividerColor: '#D8CFC2',
-          footerBannerBg: '#490E17',
-          footerBannerText: '#F5E6CC'
-        },
-        'ivory-gold': {
-          name: '2. Ivory & Antique Gold',
-          cardBg: '#F5F3EE',
-          crestBg: '#F5F3EE',
-          crestBorder: '#8C6D3F',
-          emblemStroke: '#8C6D3F',
-          emblemGlowInner: 'rgba(197, 155, 95, 0.30)',
-          emblemGlowMid: 'rgba(140, 109, 63, 0.08)',
-          emblemFlame: '#C59B5F',
-          brandTitle: '#1E1D1B',
-          brandSub: '#8C6D3F',
-          badgeBg: '#E7E0D2',
-          badgeText: '#785B2F',
-          headlineColor: '#1E1D1B',
-          subDeckColor: '#4A463F',
-          datelineColor: '#6E685F',
-          dividerColor: '#DDD6C7',
-          footerBannerBg: '#EBE6DC',
-          footerBannerText: '#6E5630'
-        },
-        'minimal-ink': {
-          name: '3. Minimal Gold & Ink',
-          cardBg: '#F5F3EE',
-          crestBg: '#161514',
-          crestBorder: '#C6A25A',
-          emblemStroke: '#C6A25A',
-          emblemGlowInner: 'rgba(229, 188, 114, 0.36)',
-          emblemGlowMid: 'rgba(176, 141, 87, 0.10)',
-          emblemFlame: '#E6C892',
-          brandTitle: '#111111',
-          brandSub: '#9A7842',
-          badgeBg: '#181818',
-          badgeText: '#E6C892',
-          headlineColor: '#111111',
-          subDeckColor: '#3B3B3B',
-          datelineColor: '#5C5C5C',
-          dividerColor: '#D6D2C8',
-          footerBannerBg: '#181818',
-          footerBannerText: '#E6C892'
-        }
-      };
-
-      // =========================================================================
-      // 3. APPLICATION STATE
-      // =========================================================================
-      const state = {
-        stories: [...VERIFIED_STORIES],
-        wireFilter: 'all',
-        activeStoryId: VERIFIED_STORIES[0].id,
-        fetchCycleIndex: 0,
-        ratio: '4:5',
-        align: 'left',
-        themeKey: 'burgundy-gold',
-        scene: 'airport-aviation',
-        customImage: null,
-        photoZoom: 100,
-        photoPanX: 0,
-        photoPanY: 0,
-        isGeneratingPhoto: false,
-        categoryBadge: VERIFIED_STORIES[0].badge,
-        headline: VERIFIED_STORIES[0].headline,
-        subDeck: VERIFIED_STORIES[0].subDeck,
-        dateline: VERIFIED_STORIES[0].dateline,
-        shortSummary: VERIFIED_STORIES[0].shortSummary,
-        fullReport: VERIFIED_STORIES[0].fullReport,
-        voiceScript: VERIFIED_STORIES[0].voiceScript,
-        hashtags: VERIFIED_STORIES[0].hashtags,
-        fbMode: 'short',
-        langMode: 'auto',
-        titleSize: 46,
-        lineHeight: 1.45,
-        offsetX: 0,
-        offsetY: 0,
-        isFetchingNews: false,
-        isSearchingGemini: false,
-        isBroadcasting: false,
-        broadcastProgress: 0,
-        broadcastAnimFrame: null,
-        activeExportBlob: null,
-        activeExportUrl: null,
-        activeExportFilename: '',
-        activeExportMime: '',
-        activeExportType: 'image',
-        revokeTimer: null
-      };
-
-      // =========================================================================
-      // 4. DOM REFERENCES, API KEY STORAGE & TOAST HELPER
-      // =========================================================================
-      const dom = {
-        studioDiagBadge: $id('studioDiagBadge'),
-        btnApiKeyModal: $id('btnApiKeyModal'),
-        apiKeyBtnLabel: $id('apiKeyBtnLabel'),
-        apiKeyModal: $id('apiKeyModal'),
-        btnCloseApiKeyModal: $id('btnCloseApiKeyModal'),
-        inputGeminiApiKey: $id('inputGeminiApiKey'),
-        btnClearApiKey: $id('btnClearApiKey'),
-        btnSaveApiKey: $id('btnSaveApiKey'),
-        canvas: $id('editorialCanvas'),
-        canvasAspectWrapper: $id('canvasAspectWrapper'),
-        toastBanner: $id('toastBanner'),
-        toastIcon: $id('toastIcon'),
-        toastMessage: $id('toastMessage'),
-        downloadModal: $id('downloadModal'),
-        downloadModalTag: $id('downloadModalTag'),
-        downloadModalTitle: $id('downloadModalTitle'),
-        downloadPreviewImg: $id('downloadPreviewImg'),
-        downloadPreviewVideo: $id('downloadPreviewVideo'),
-        downloadDirectLink: $id('downloadDirectLink'),
-        btnCloseDownloadModal: $id('btnCloseDownloadModal'),
-        btnOpenNewTab: $id('btnOpenNewTab'),
-        btnShareFile: $id('btnShareFile'),
-        btnAutoFetchHeader: $id('btnAutoFetchHeader'),
-        btnGeminiSearchHeader: $id('btnGeminiSearchHeader'),
-        btnAutoFetchMain: $id('btnAutoFetchMain'),
-        btnGeminiSearchMain: $id('btnGeminiSearchMain'),
-        inputLiveSearchTopic: $id('inputLiveSearchTopic'),
-        btnRunTopicSearch: $id('btnRunTopicSearch'),
-        autoFetchSpinner: $id('autoFetchSpinner'),
-        autoFetchIcon: $id('autoFetchIcon'),
-        autoFetchBtnText: $id('autoFetchBtnText'),
-        geminiSearchSpinner: $id('geminiSearchSpinner'),
-        geminiSearchIcon: $id('geminiSearchIcon'),
-        fetchStatusDot: $id('fetchStatusDot'),
-        fetchStatusText: $id('fetchStatusText'),
-        fetchTimestampTag: $id('fetchTimestampTag'),
-        groundingSourcesBox: $id('groundingSourcesBox'),
-        groundingSourcesList: $id('groundingSourcesList'),
-        newsWireList: $id('newsWireList'),
-        translatorInput: $id('translatorInput'),
-        chkAutoApplyTranslate: $id('chkAutoApplyTranslate'),
-        btnRunTranslate: $id('btnRunTranslate'),
-        translateSpinner: $id('translateSpinner'),
-        translatorStatus: $id('translatorStatus'),
-        btnSampleThai: $id('btnSampleThai'),
-        btnSampleEn: $id('btnSampleEn'),
-        btnClearTranslator: $id('btnClearTranslator'),
-        inputPhotoUpload: $id('inputPhotoUpload'),
-        btnPasteClipboardImg: $id('btnPasteClipboardImg'),
-        btnDownloadPhotoOnly: $id('btnDownloadPhotoOnly'),
-        inputAiPhotoPrompt: $id('inputAiPhotoPrompt'),
-        photoSourceBadge: $id('photoSourceBadge'),
-        btnResetPhoto: $id('btnResetPhoto'),
-        btnSyncPromptFromNews: $id('btnSyncPromptFromNews'),
-        btnGenerateAiPhoto: $id('btnGenerateAiPhoto'),
-        aiPhotoSpinner: $id('aiPhotoSpinner'),
-        aiPhotoBtnText: $id('aiPhotoBtnText'),
-        inputImageUrl: $id('inputImageUrl'),
-        btnLoadImageUrl: $id('btnLoadImageUrl'),
-        sliderPhotoZoom: $id('sliderPhotoZoom'),
-        valPhotoZoom: $id('valPhotoZoom'),
-        sliderPhotoPanX: $id('sliderPhotoPanX'),
-        valPhotoPanX: $id('valPhotoPanX'),
-        sliderPhotoPanY: $id('sliderPhotoPanY'),
-        valPhotoPanY: $id('valPhotoPanY'),
-        btnDownloadPng: $id('btnDownloadPng'),
-        btnQuickPngHeader: $id('btnQuickPngHeader'),
-        btnPlayBroadcast: $id('btnPlayBroadcast'),
-        broadcastBtnIcon: $id('broadcastBtnIcon'),
-        broadcastBtnLabel: $id('broadcastBtnLabel'),
-        broadcastStatusText: $id('broadcastStatusText'),
-        broadcastProgressFill: $id('broadcastProgressFill'),
-        btnQuickClip5s: $id('btnQuickClip5s'),
-        btnRecordVideo: $id('btnRecordVideo'),
-        btnQuickVideoHeader: $id('btnQuickVideoHeader'),
-        inputCategoryBadge: $id('inputCategoryBadge'),
-        inputDateline: $id('inputDateline'),
-        inputHeadline: $id('inputHeadline'),
-        inputSubDeck: $id('inputSubDeck'),
-        sliderTitleSize: $id('sliderTitleSize'),
-        valTitleSize: $id('valTitleSize'),
-        sliderLineHeight: $id('sliderLineHeight'),
-        valLineHeight: $id('valLineHeight'),
-        sliderOffsetX: $id('sliderOffsetX'),
-        valOffsetX: $id('valOffsetX'),
-        sliderOffsetY: $id('sliderOffsetY'),
-        valOffsetY: $id('valOffsetY'),
-        btnResetOffsets: $id('btnResetOffsets'),
-        fbPostOutput: $id('fbPostOutput'),
-        fbCharCount: $id('fbCharCount'),
-        btnCopyFbPost: $id('btnCopyFbPost'),
-        voiceScriptInput: $id('voiceScriptInput'),
-        btnCopyVoiceScript: $id('btnCopyVoiceScript')
-      };
-
-      const ctx = dom.canvas ? dom.canvas.getContext('2d') : null;
-      let toastTimer = null;
-
-      function showToast(message, icon = '✨') {
-        if (!dom.toastBanner || !dom.toastMessage) return;
-        dom.toastIcon.textContent = icon;
-        dom.toastMessage.textContent = message;
-        dom.toastBanner.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          dom.toastBanner.classList.remove('translate-y-2', 'opacity-0');
-        });
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          dom.toastBanner.classList.add('translate-y-2', 'opacity-0');
-          setTimeout(() => dom.toastBanner.classList.add('hidden'), 300);
-        }, 3600);
-      }
-
-      function getActiveGeminiApiKey() {
-        try {
-          const saved = localStorage.getItem('mingalabar_gemini_api_key');
-          if (saved && saved.trim()) return saved.trim();
-        } catch (e) {}
-        if (typeof window.__GEMINI_API_KEY__ === 'string' && window.__GEMINI_API_KEY__.trim()) {
-          return window.__GEMINI_API_KEY__.trim();
-        }
-        return '';
-      }
-
-      function updateApiKeyBadge() {
-        if (!dom.apiKeyBtnLabel) return;
-        const key = getActiveGeminiApiKey();
-        dom.apiKeyBtnLabel.textContent = key ? 'API Key ✓' : 'API Key';
-      }
-
-      function setPhotoSourceStatus(label, isHighlight = false) {
-        if (!dom.photoSourceBadge) return;
-        dom.photoSourceBadge.textContent = label;
-        dom.photoSourceBadge.className = isHighlight
-          ? 'text-[9.5px] px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 font-semibold'
-          : 'text-[9.5px] px-2 py-0.5 rounded-full bg-[#25211C] text-[#D7CEBF] border border-[#3A332A] font-semibold';
-      }
-
-      // =========================================================================
-      // 5. MYANMAR UNICODE GRAPHEME SEGMENTATION & STRICT FRAME CLAMPING
-      // =========================================================================
-      const mySegmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
-        ? new Intl.Segmenter('my', { granularity: 'grapheme' })
-        : null;
-
-      function splitMyanmarGraphemes(text) {
-        if (!text) return [];
-        if (mySegmenter) {
-          return Array.from(mySegmenter.segment(text), (seg) => seg.segment);
-        }
-        return Array.from(text);
-      }
-
-      function wrapMyanmarTextStrict(context, text, maxWidth, maxLines) {
-        const clean = (text || '').replace(/\s+/g, ' ').trim();
-        if (!clean || maxLines <= 0) return [];
-
-        const words = clean.split(' ');
-        const lines = [];
-        let currentLine = '';
-
-        for (let w = 0; w < words.length; w++) {
-          const word = words[w];
-          const candidate = currentLine ? `${currentLine} ${word}` : word;
-
-          if (context.measureText(candidate).width <= maxWidth) {
-            currentLine = candidate;
-          } else {
-            if (currentLine) {
-              lines.push(currentLine);
-              currentLine = '';
-              if (lines.length >= maxLines) break;
-            }
-            if (context.measureText(word).width <= maxWidth) {
-              currentLine = word;
-            } else {
-              const graphemes = splitMyanmarGraphemes(word);
-              let chunk = '';
-              for (let g = 0; g < graphemes.length; g++) {
-                const nextChunk = chunk + graphemes[g];
-                if (context.measureText(nextChunk).width <= maxWidth) {
-                  chunk = nextChunk;
-                } else {
-                  if (chunk) {
-                    lines.push(chunk);
-                    if (lines.length >= maxLines) break;
-                  }
-                  chunk = graphemes[g];
-                }
-              }
-              if (lines.length < maxLines) {
-                currentLine = chunk;
-              }
-            }
-          }
-          if (lines.length >= maxLines) break;
-        }
-
-        if (currentLine && lines.length < maxLines) {
-          lines.push(currentLine);
-        }
-
-        if (lines.length === maxLines) {
-          const joinedCount = lines.join(' ').replace(/\s+/g, '').length;
-          const origCount = clean.replace(/\s+/g, '').length;
-          if (joinedCount < origCount) {
-            let last = lines[maxLines - 1];
-            const lastGraphemes = splitMyanmarGraphemes(last);
-            while (lastGraphemes.length > 1 && context.measureText(lastGraphemes.join('') + '…').width > maxWidth) {
-              lastGraphemes.pop();
-            }
-            lines[maxLines - 1] = lastGraphemes.join('') + '…';
-          }
-        }
-
-        return lines;
-      }
-
-      // =========================================================================
-      // 6. REAL-TIME MULTI-SOURCE LIVE NEWS ENGINE (CORS-SAFE RSS + GEMINI SEARCH)
-      // =========================================================================
-      function formatTimeICT() {
-        const now = new Date();
-        const hh = String(now.getHours()).padStart(2, '0');
-        const mm = String(now.getMinutes()).padStart(2, '0');
-        return `Updated ${hh}:${mm} ICT`;
-      }
-
-      function stripHtmlTags(raw) {
-        if (!raw) return '';
-        const div = document.createElement('div');
-        div.innerHTML = raw;
-        return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
-      }
-
-      async function fetchCorsSafeRssFeed() {
-        const rssSources = [
-          'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3DChiang%2BMai%2BThailand%26hl%3Den-US%26gl%3DTH%26ceid%3DTH%3Aen',
-          'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thaipbsworld.com%2Ffeed%2F',
-          'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.bangkokpost.com%2Frss%2Fdata%2Ftopstories.xml'
-        ];
-
-        for (const url of rssSources) {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 3500);
-          try {
-            const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-            clearTimeout(timeoutId);
-            if (!res.ok) continue;
-            const json = await res.json();
-            if (json && json.status === 'ok' && Array.isArray(json.items) && json.items.length > 0) {
-              return json.items.slice(0, 4).map((item, idx) => {
-                const cleanTitle = stripHtmlTags(item.title || 'Chiang Mai & Thailand Live Update');
-                const cleanDesc = stripHtmlTags(item.description || item.content || cleanTitle).slice(0, 240);
-                return {
-                  id: `live-rss-${Date.now()}-${idx}`,
-                  category: 'live-rss',
-                  sourceTag: json.feed && json.feed.title ? json.feed.title.slice(0, 26) : 'Live RSS Wire',
-                  badge: 'LIVE RSS WIRE',
-                  time: `Nov 28, 2026 • ${formatTimeICT()}`,
-                  scene: idx % 2 === 0 ? 'airport-aviation' : 'ping-lanterns',
-                  headline: cleanTitle,
-                  subDeck: cleanDesc || cleanTitle,
-                  dateline: 'ချင်းမိုင် / ထိုင်းနိုင်ငံ • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-                  shortSummary: `${cleanTitle}\n\n${cleanDesc}`,
-                  fullReport: `${cleanTitle}\n\n${cleanDesc}\n\n(Mingalabar Chiang Mai Live RSS Wire — Nov 28, 2026)`,
-                  voiceScript: `မင်္ဂလာပါ ချင်းမိုင် Live Wire မှ နောက်ဆုံးရ သတင်းတိုကို တင်ဆက်ပေးပါမယ်။ ${cleanTitle}`,
-                  hashtags: '#MingalabarChiangMai #ThailandNews #ChiangMaiLive'
-                };
-              });
-            }
-          } catch (e) {
-            clearTimeout(timeoutId);
-          }
-        }
-        return null;
-      }
-
-      async function autoFetchLatestNews() {
-        if (state.isFetchingNews) return;
-        state.isFetchingNews = true;
-
-        dom.autoFetchSpinner.classList.remove('hidden');
-        dom.autoFetchIcon.classList.add('hidden');
-        dom.autoFetchBtnText.textContent = 'Fetching...';
-        dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0';
-        dom.fetchStatusText.textContent = 'Syncing Multi-Source Wire (Bangkok Post, Nation, Thaiger, TMD)...';
-
-        let liveRssStories = null;
-        try {
-          liveRssStories = await fetchCorsSafeRssFeed();
-        } catch (err) {
-          liveRssStories = null;
-        }
-
-        state.fetchCycleIndex = (state.fetchCycleIndex + 1) % VERIFIED_STORIES.length;
-        const rotatedVerified = [
-          ...VERIFIED_STORIES.slice(state.fetchCycleIndex),
-          ...VERIFIED_STORIES.slice(0, state.fetchCycleIndex)
-        ];
-
-        const existingGeminiStories = state.stories.filter((s) => s.id.startsWith('gemini-live-'));
-
-        if (liveRssStories && liveRssStories.length > 0) {
-          state.stories = [...existingGeminiStories, ...rotatedVerified, ...liveRssStories];
-          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-          dom.fetchStatusText.textContent = `Live RSS + Verified Nov 28 Wire (${state.stories.length} stories)`;
-          dom.fetchTimestampTag.textContent = formatTimeICT();
-        } else {
-          state.stories = [...existingGeminiStories, ...rotatedVerified];
-          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-          dom.fetchStatusText.textContent = `Verified Nov 28, 2026 Multi-Source Wire (${state.stories.length} stories)`;
-          dom.fetchTimestampTag.textContent = formatTimeICT();
-        }
-
-        loadStory(state.stories[0]);
-
-        state.isFetchingNews = false;
-        dom.autoFetchSpinner.classList.add('hidden');
-        dom.autoFetchIcon.classList.remove('hidden');
-        dom.autoFetchBtnText.textContent = 'Auto-Fetch';
-        showToast('နိုဝင်ဘာ ၂၈ နောက်ဆုံးရ သတင်းများကို Update လုပ်ပြီး Card ပေါ်တင်ပြီးပါပြီ', '⚡');
-      }
-
-      async function runGeminiLiveNewsSearch() {
-        if (state.isSearchingGemini) return;
-        const topicQuery = (dom.inputLiveSearchTopic.value || '').trim() || 'Chiang Mai and Thailand latest breaking news today November 28 2026';
-
-        state.isSearchingGemini = true;
-        dom.geminiSearchSpinner.classList.remove('hidden');
-        dom.geminiSearchIcon.classList.add('hidden');
-        dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0';
-        dom.fetchStatusText.textContent = '🔍 Searching live web via Gemini Google Search...';
-
-        const apiKey = getActiveGeminiApiKey();
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-        const systemPrompt = `You are the senior Burmese newsroom editor for "Mingalabar Chiang Mai".
-Search the live web using Google Search for the latest breaking news matching the user's query (around November 28, 2026, Chiang Mai / Thailand).
-Synthesize the top 2 most current, verified breaking news stories into idiomatic, natural Burmese journalism.
-Do NOT include any 5W1H labels anywhere.
-Return ONLY a valid JSON object with a "stories" array of 2 objects, each having:
-- "sourceTag": source publication name (e.g. "Bangkok Post • Live", "The Nation • Live", "The Thaiger • Live")
-- "categoryBadge": short uppercase English badge (e.g. "CHIANG MAI LIVE", "THAILAND BREAKING", "WEATHER ALERT")
-- "scene": one of "airport-aviation", "southern-rain", "kok-river", "ping-lanterns", "bangkok-fire", "weekend-events"
-- "headline": punchy 1-2 sentence Burmese news headline (max 110 chars)
-- "subDeck": concise Burmese sub-headline deck (max 140 chars)
-- "dateline": Burmese dateline ending with "မင်္ဂလာပါ ချင်းမိုင်" (e.g. "ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်")
-- "shortSummary": 2-3 sentence Burmese summary paragraph for a short Facebook post
-- "fullReport": complete 2-paragraph Burmese news report
-- "voiceScript": natural spoken Burmese newsreader broadcast script (2-3 sentences)
-- "hashtags": 3-4 relevant hashtags starting with #MingalabarChiangMai`;
-
-        const payload = {
-          contents: [{ parts: [{ text: `Find the latest breaking news today (November 28, 2026) about: ${topicQuery}` }] }],
-          tools: [{ google_search: {} }],
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                stories: {
-                  type: 'ARRAY',
-                  items: {
-                    type: 'OBJECT',
-                    properties: {
-                      sourceTag: { type: 'STRING' },
-                      categoryBadge: { type: 'STRING' },
-                      scene: { type: 'STRING' },
-                      headline: { type: 'STRING' },
-                      subDeck: { type: 'STRING' },
-                      dateline: { type: 'STRING' },
-                      shortSummary: { type: 'STRING' },
-                      fullReport: { type: 'STRING' },
-                      voiceScript: { type: 'STRING' },
-                      hashtags: { type: 'STRING' }
-                    },
-                    required: ['sourceTag', 'categoryBadge', 'scene', 'headline', 'subDeck', 'dateline', 'shortSummary', 'fullReport', 'voiceScript', 'hashtags']
-                  }
-                }
-              },
-              required: ['stories']
-            }
-          }
-        };
-
-        try {
-          let response = null;
-          const delays = [1000, 2000, 4000];
-          for (let attempt = 0; attempt <= delays.length; attempt++) {
-            response = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (response.ok || attempt === delays.length) break;
-            await new Promise((r) => setTimeout(r, delays[attempt]));
-          }
-
-          if (!response || !response.ok) {
-            throw new Error('Live search request failed');
-          }
-
-          const result = await response.json();
-          const candidate = result && result.candidates && result.candidates[0];
-          const jsonText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
-          if (!jsonText) throw new Error('Empty live search response');
-
-          const parsed = JSON.parse(jsonText);
-          const fetchedItems = Array.isArray(parsed.stories) ? parsed.stories : [];
-
-          const attributions = (candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingAttributions) || [];
-          const validSources = attributions
-            .map((a) => ({ uri: a.web && a.web.uri, title: a.web && a.web.title }))
-            .filter((s) => s.uri && s.title);
-
-          if (validSources.length > 0) {
-            dom.groundingSourcesBox.classList.remove('hidden');
-            dom.groundingSourcesList.innerHTML = validSources.slice(0, 4).map((s) =>
-              `<a href="${s.uri}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-[#1F332B] hover:bg-[#2B463B] text-emerald-200 underline truncate max-w-[190px]">${s.title}</a>`
-            ).join('');
-          }
-
-          if (fetchedItems.length > 0) {
-            const newWireStories = fetchedItems.map((item, idx) => ({
-              id: `gemini-live-${Date.now()}-${idx}`,
-              category: 'live-rss',
-              sourceTag: item.sourceTag || 'Gemini Live Search',
-              badge: item.categoryBadge || 'BREAKING LIVE',
-              time: `Nov 28, 2026 • ${formatTimeICT()}`,
-              scene: item.scene || 'airport-aviation',
-              headline: item.headline,
-              subDeck: item.subDeck,
-              dateline: item.dateline || 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-              shortSummary: item.shortSummary,
-              fullReport: item.fullReport,
-              voiceScript: item.voiceScript,
-              hashtags: item.hashtags || '#MingalabarChiangMai #ChiangMaiNews'
-            }));
-
-            state.stories = [...newWireStories, ...state.stories];
-            loadStory(newWireStories[0]);
-            dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-            dom.fetchStatusText.textContent = `Live Web Search Updated (${newWireStories.length} new stories)`;
-            dom.fetchTimestampTag.textContent = formatTimeICT();
-            showToast('Live Web Search မှ နောက်ဆုံးရသတင်းများကို မြန်မာလို ထုတ်ပေးပြီးပါပြီ', '🔍');
-          } else {
-            throw new Error('No stories parsed');
-          }
-        } catch (err) {
-          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-          dom.fetchStatusText.textContent = 'Verified Nov 28, 2026 Multi-Source Wire Active';
-          showToast('Live Search ချိတ်ဆက်မှု ခေတ္တမရရှိပါ — နိုဝင်ဘာ ၂၈ စိစစ်ပြီးသတင်းများကို ပြသထားပါသည်', '📰');
-        } finally {
-          state.isSearchingGemini = false;
-          dom.geminiSearchSpinner.classList.add('hidden');
-          dom.geminiSearchIcon.classList.remove('hidden');
-        }
-      }
-
-      // =========================================================================
-      // 7. OFFICIAL MINGALABAR CHIANG MAI SQUARE BURGUNDY CREST (IMG_0609_2.jpeg)
-      // =========================================================================
-      function drawBrandCrestCanvas(context, x, y, size, theme) {
-        context.save();
-        context.translate(x, y);
-        const s = size / 120;
-        context.scale(s, s);
-
-        context.beginPath();
-        context.roundRect(0, 0, 120, 120, 16);
-        context.fillStyle = theme.crestBg;
-        context.fill();
-        context.lineWidth = 2.2;
-        context.strokeStyle = theme.crestBorder;
-        context.stroke();
-
-        const grad = context.createRadialGradient(60, 46, 3, 60, 44, 34);
-        grad.addColorStop(0, theme.emblemGlowInner);
-        grad.addColorStop(0.65, theme.emblemGlowMid);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        context.beginPath();
-        context.moveTo(37, 18);
-        context.lineTo(60, 9);
-        context.lineTo(83, 18);
-        context.lineTo(83, 61);
-        context.lineTo(60, 67);
-        context.lineTo(37, 61);
-        context.closePath();
-        context.fillStyle = grad;
-        context.fill();
-
-        context.strokeStyle = theme.emblemStroke;
-        context.lineCap = 'round';
-        context.lineJoin = 'round';
-
-        context.lineWidth = 3.6;
-        context.beginPath();
-        context.moveTo(33, 32);
-        context.bezierCurveTo(26, 39, 25, 48, 25, 60);
-        context.lineTo(25, 88);
-        context.stroke();
-
-        context.beginPath();
-        context.moveTo(87, 32);
-        context.bezierCurveTo(94, 39, 95, 48, 95, 60);
-        context.lineTo(95, 88);
-        context.stroke();
-
-        context.lineWidth = 3.6;
-        context.beginPath();
-        context.moveTo(37, 18);
-        context.lineTo(60, 9);
-        context.lineTo(83, 18);
-        context.lineTo(83, 61);
-        context.bezierCurveTo(75, 66, 45, 66, 37, 61);
-        context.closePath();
-        context.stroke();
-
-        context.lineWidth = 3.4;
-        context.beginPath();
-        context.moveTo(60, 9);
-        context.lineTo(60, 36);
-        context.lineTo(38, 61);
-        context.moveTo(60, 36);
-        context.lineTo(82, 61);
-        context.stroke();
-
-        context.beginPath();
-        context.ellipse(60, 61, 23, 6.8, 0, 0, Math.PI * 2);
-        context.stroke();
-
-        context.lineCap = 'square';
-        context.lineJoin = 'miter';
-        context.beginPath();
-        context.moveTo(69, 20);
-        context.lineTo(76.5, 23.2);
-        context.lineTo(76.5, 35.5);
-        context.stroke();
-
-        context.fillStyle = theme.emblemStroke;
-        context.beginPath();
-        context.moveTo(56.5, 60.2);
-        context.bezierCurveTo(56.5, 63.5, 63.5, 63.5, 63.5, 60.2);
-        context.closePath();
-        context.fill();
-
-        context.fillStyle = theme.emblemFlame;
-        context.beginPath();
-        context.moveTo(55, 62.5);
-        context.bezierCurveTo(53.4, 66.8, 56.6, 70, 60.8, 70);
-        context.bezierCurveTo(64.2, 70, 66.6, 66.8, 65, 63.4);
-        context.bezierCurveTo(64.2, 65.8, 61.6, 66.6, 59.2, 65.8);
-        context.bezierCurveTo(56.8, 65, 55.8, 63.4, 55, 62.5);
-        context.closePath();
-        context.fill();
-
-        context.fillStyle = theme.emblemStroke;
-        context.beginPath();
-        context.moveTo(27.5, 89.5);
-        context.bezierCurveTo(36.5, 85.5, 41, 83.8, 46.8, 85.4);
-        context.bezierCurveTo(52.5, 86.2, 55.8, 78, 60, 78);
-        context.bezierCurveTo(64.2, 78, 67.5, 86.2, 73.2, 85.4);
-        context.bezierCurveTo(79, 83.8, 83.5, 85.5, 92.5, 89.5);
-        context.bezierCurveTo(81.5, 94.5, 74.8, 89.5, 66.6, 90.4);
-        context.bezierCurveTo(58.4, 91.2, 53.4, 95.4, 45, 92.8);
-        context.bezierCurveTo(37.5, 90.4, 33.4, 92.8, 27.5, 89.5);
-        context.closePath();
-        context.fill();
-
-        context.beginPath();
-        context.moveTo(29.2, 93.6);
-        context.bezierCurveTo(37.5, 97.8, 45, 97.8, 52.5, 94.4);
-        context.bezierCurveTo(60, 91.2, 67.5, 91.2, 75, 94.4);
-        context.bezierCurveTo(80.8, 97, 85.8, 96.2, 90.8, 93.6);
-        context.bezierCurveTo(88.4, 100.2, 84.2, 103.6, 79.2, 105.2);
-        context.bezierCurveTo(71.6, 102, 64.2, 99.4, 55.8, 102.8);
-        context.bezierCurveTo(48.4, 106, 40.8, 106, 34.2, 101);
-        context.bezierCurveTo(31.6, 98.6, 30, 96, 29.2, 93.6);
-        context.closePath();
-        context.fill();
-
-        context.beginPath();
-        context.moveTo(36.6, 106);
-        context.bezierCurveTo(43.4, 109.4, 50, 108.5, 56.6, 105.2);
-        context.bezierCurveTo(63.4, 102, 70.8, 102.8, 78.4, 106.8);
-        context.bezierCurveTo(72.5, 112.6, 66.6, 115, 60, 115);
-        context.bezierCurveTo(51.6, 115, 43.4, 111.8, 36.6, 106);
-        context.closePath();
-        context.fill();
-
-        context.restore();
-      }
-
-      // =========================================================================
-      // 8. EDITORIAL VISUAL PRESS SCENE RENDERER
-      // =========================================================================
-      function drawEditorialScene(context, x, y, w, h, sceneKey, animPhase = 0) {
-        context.save();
-        context.beginPath();
-        context.roundRect(x, y, w, h, 20);
-        context.clip();
-
-        if (state.customImage) {
-          const img = state.customImage;
-          const imgRatio = img.width / img.height;
-          const boxRatio = w / h;
-          let drawW = w;
-          let drawH = h;
-          let offsetX = x;
-          let offsetY = y;
-          if (imgRatio > boxRatio) {
-            drawW = h * imgRatio;
-            offsetX = x - (drawW - w) / 2;
-          } else {
-            drawH = w / imgRatio;
-            offsetY = y - (drawH - h) / 2;
-          }
-          const userZoom = (state.photoZoom || 100) / 100;
-          const animZoom = 1 + Math.sin(animPhase * Math.PI) * 0.035;
-          const totalZoom = userZoom * animZoom;
-          context.translate(x + w / 2 + (state.photoPanX || 0), y + h / 2 + (state.photoPanY || 0));
-          context.scale(totalZoom, totalZoom);
-          context.translate(-(x + w / 2), -(y + h / 2));
-          context.drawImage(img, offsetX, offsetY, drawW, drawH);
-          context.restore();
-          return;
-        }
-
-        if (sceneKey === 'airport-aviation') {
-          const sky = context.createLinearGradient(x, y, x, y + h);
-          sky.addColorStop(0, '#14243B');
-          sky.addColorStop(0.55, '#3E5C76');
-          sky.addColorStop(1, '#D9A760');
-          context.fillStyle = sky;
-          context.fillRect(x, y, w, h);
-
-          context.fillStyle = 'rgba(20, 30, 48, 0.72)';
-          context.beginPath();
-          context.moveTo(x, y + h * 0.74);
-          context.quadraticCurveTo(x + w * 0.35, y + h * 0.44, x + w * 0.65, y + h * 0.66);
-          context.quadraticCurveTo(x + w * 0.85, y + h * 0.56, x + w, y + h * 0.72);
-          context.lineTo(x + w, y + h);
-          context.lineTo(x, y + h);
-          context.closePath();
-          context.fill();
-
-          context.fillStyle = '#1E242B';
-          context.fillRect(x, y + h * 0.76, w, h * 0.24);
-          context.strokeStyle = '#F5E6CC';
-          context.lineWidth = 4;
-          context.setLineDash([28, 22]);
-          context.beginPath();
-          context.moveTo(x + 20, y + h * 0.87);
-          context.lineTo(x + w - 20, y + h * 0.87);
-          context.stroke();
-          context.setLineDash([]);
-
-          const jetX = x + w * 0.52 + animPhase * 28;
-          const jetY = y + h * 0.42 - animPhase * 12;
-          context.save();
-          context.translate(jetX, jetY);
-          context.rotate(-0.16);
-          context.fillStyle = '#F5F3EE';
-          context.beginPath();
-          context.ellipse(0, 0, 125, 19, 0, 0, Math.PI * 2);
-          context.fill();
-          context.fillStyle = '#490E17';
-          context.beginPath();
-          context.moveTo(-105, -6);
-          context.lineTo(-132, -46);
-          context.lineTo(-85, -10);
-          context.closePath();
-          context.fill();
-          context.fillStyle = '#C6A25A';
-          context.beginPath();
-          context.moveTo(-10, 6);
-          context.lineTo(-55, 42);
-          context.lineTo(25, 8);
-          context.closePath();
-          context.fill();
-          context.restore();
-        } else if (sceneKey === 'kok-river') {
-          const sky = context.createLinearGradient(x, y, x, y + h);
-          sky.addColorStop(0, '#1D3C34');
-          sky.addColorStop(0.5, '#3E6B5C');
-          sky.addColorStop(1, '#8C6D3F');
-          context.fillStyle = sky;
-          context.fillRect(x, y, w, h);
-
-          context.fillStyle = '#152B24';
-          context.beginPath();
-          context.moveTo(x, y + h * 0.56);
-          context.quadraticCurveTo(x + w * 0.4, y + h * 0.34, x + w * 0.78, y + h * 0.52);
-          context.lineTo(x + w, y + h * 0.46);
-          context.lineTo(x + w, y + h);
-          context.lineTo(x, y + h);
-          context.closePath();
-          context.fill();
-
-          const river = context.createLinearGradient(x, y + h * 0.55, x, y + h);
-          river.addColorStop(0, '#5A766E');
-          river.addColorStop(1, '#253934');
-          context.fillStyle = river;
-          context.fillRect(x, y + h * 0.56, w, h * 0.44);
-
-          context.strokeStyle = 'rgba(245, 230, 204, 0.35)';
-          context.lineWidth = 3;
-          for (let r = 0; r < 6; r++) {
-            const ry = y + h * (0.62 + r * 0.06);
-            context.beginPath();
-            context.moveTo(x + 30, ry);
-            context.bezierCurveTo(x + w * 0.35, ry - 8, x + w * 0.65, ry + 8, x + w - 30, ry);
-            context.stroke();
-          }
-        } else if (sceneKey === 'bangkok-fire') {
-          const bg = context.createLinearGradient(x, y, x, y + h);
-          bg.addColorStop(0, '#1B1113');
-          bg.addColorStop(0.55, '#490E17');
-          bg.addColorStop(1, '#B85D19');
-          context.fillStyle = bg;
-          context.fillRect(x, y, w, h);
-
-          for (let s = 0; s < 7; s++) {
-            context.fillStyle = `rgba(38, 32, 30, ${0.42 + (s % 3) * 0.12})`;
-            context.beginPath();
-            context.arc(x + w * (0.28 + s * 0.08), y + h * (0.34 - (s % 3) * 0.06), 68 + s * 10, 0, Math.PI * 2);
-            context.fill();
-          }
-
-          context.fillStyle = '#120E0E';
-          context.fillRect(x + w * 0.14, y + h * 0.52, w * 0.72, h * 0.48);
-          context.fillRect(x + w * 0.24, y + h * 0.34, 34, h * 0.22);
-          context.fillRect(x + w * 0.68, y + h * 0.38, 28, h * 0.18);
-
-          const glow = context.createRadialGradient(x + w * 0.5, y + h * 0.62, 10, x + w * 0.5, y + h * 0.62, 180);
-          glow.addColorStop(0, 'rgba(255, 190, 92, 0.85)');
-          glow.addColorStop(1, 'rgba(255, 120, 30, 0)');
-          context.fillStyle = glow;
-          context.fillRect(x, y, w, h);
-        } else if (sceneKey === 'ping-lanterns') {
-          const night = context.createLinearGradient(x, y, x, y + h);
-          night.addColorStop(0, '#140B1A');
-          night.addColorStop(0.6, '#3B182C');
-          night.addColorStop(1, '#1A1322');
-          context.fillStyle = night;
-          context.fillRect(x, y, w, h);
-
-          const lanterns = [
-            [0.22, 0.28, 20], [0.46, 0.2, 26], [0.74, 0.3, 22],
-            [0.34, 0.44, 15], [0.62, 0.42, 17], [0.82, 0.18, 14]
-          ];
-          lanterns.forEach(([lx, ly, lr], idx) => {
-            const floatY = y + h * ly - Math.sin(animPhase * Math.PI * 2 + idx) * 6;
-            const g = context.createRadialGradient(x + w * lx, floatY, 2, x + w * lx, floatY, lr * 2.1);
-            g.addColorStop(0, '#FFE4A3');
-            g.addColorStop(0.5, 'rgba(229, 154, 62, 0.55)');
-            g.addColorStop(1, 'rgba(229, 154, 62, 0)');
-            context.fillStyle = g;
-            context.beginPath();
-            context.arc(x + w * lx, floatY, lr * 2.1, 0, Math.PI * 2);
-            context.fill();
-
-            context.fillStyle = '#F7C97E';
-            context.beginPath();
-            context.roundRect(x + w * lx - lr * 0.55, floatY - lr * 0.7, lr * 1.1, lr * 1.35, 5);
-            context.fill();
-          });
-
-          context.fillStyle = '#0F1826';
-          context.fillRect(x, y + h * 0.68, w, h * 0.32);
-          context.fillStyle = 'rgba(247, 201, 126, 0.32)';
-          context.fillRect(x + w * 0.25, y + h * 0.74, w * 0.5, 6);
-          context.fillRect(x + w * 0.32, y + h * 0.82, w * 0.36, 5);
-        } else if (sceneKey === 'weekend-events') {
-          const eventSky = context.createLinearGradient(x, y, x, y + h);
-          eventSky.addColorStop(0, '#0D1326');
-          eventSky.addColorStop(0.55, '#2A1B47');
-          eventSky.addColorStop(1, '#1A2639');
-          context.fillStyle = eventSky;
-          context.fillRect(x, y, w, h);
-
-          const bursts = [
-            [0.28, 0.32, '#FFD166'],
-            [0.64, 0.26, '#F48C06'],
-            [0.48, 0.44, '#E0AAFF']
-          ];
-          bursts.forEach(([bx, by, col]) => {
-            context.strokeStyle = col;
-            context.lineWidth = 2.5;
-            for (let a = 0; a < 16; a++) {
-              const ang = (a / 16) * Math.PI * 2;
-              context.beginPath();
-              context.moveTo(x + w * bx, y + h * by);
-              context.lineTo(x + w * bx + Math.cos(ang) * 58, y + h * by + Math.sin(ang) * 58);
-              context.stroke();
-            }
-          });
-
-          context.fillStyle = '#0E1726';
-          context.fillRect(x, y + h * 0.72, w, h * 0.28);
-        } else {
-          const storm = context.createLinearGradient(x, y, x, y + h);
-          storm.addColorStop(0, '#131D29');
-          storm.addColorStop(0.55, '#273E54');
-          storm.addColorStop(1, '#1A2A3A');
-          context.fillStyle = storm;
-          context.fillRect(x, y, w, h);
-
-          context.fillStyle = 'rgba(220, 232, 245, 0.16)';
-          context.beginPath();
-          context.arc(x + w * 0.3, y + h * 0.28, 95, 0, Math.PI * 2);
-          context.arc(x + w * 0.52, y + h * 0.25, 115, 0, Math.PI * 2);
-          context.arc(x + w * 0.74, y + h * 0.3, 90, 0, Math.PI * 2);
-          context.fill();
-
-          context.strokeStyle = 'rgba(186, 220, 255, 0.45)';
-          context.lineWidth = 2.5;
-          for (let i = 0; i < 28; i++) {
-            const rx = x + ((i * 39 + animPhase * 80) % w);
-            const ry = y + h * 0.36 + ((i * 53 + animPhase * 180) % (h * 0.56));
-            context.beginPath();
-            context.moveTo(rx, ry);
-            context.lineTo(rx - 10, ry + 26);
-            context.stroke();
-          }
-        }
-
-        const vignette = context.createLinearGradient(x, y, x, y + h);
-        vignette.addColorStop(0, 'rgba(0,0,0,0.08)');
-        vignette.addColorStop(0.75, 'rgba(0,0,0,0.05)');
-        vignette.addColorStop(1, 'rgba(0,0,0,0.34)');
-        context.fillStyle = vignette;
-        context.fillRect(x, y, w, h);
-
-        context.restore();
-      }
-
-      // =========================================================================
-      // 9. MAIN #F5F3EE EDITORIAL PRESS CARD RENDERER (LEFT-ALIGNED & CLAMPED)
-      // =========================================================================
-      function renderPressCard() {
-        if (!dom.canvas || !ctx) return;
-
-        const dimensions = {
-          '4:5': { width: 1080, height: 1350 },
-          '1:1': { width: 1080, height: 1080 },
-          '9:16': { width: 1080, height: 1920 }
-        };
-        const dim = dimensions[state.ratio] || dimensions['4:5'];
-        const W = dim.width;
-        const H = dim.height;
-
-        if (dom.canvas.width !== W || dom.canvas.height !== H) {
-          dom.canvas.width = W;
-          dom.canvas.height = H;
-        }
-
-        const theme = LOGO_THEMES[state.themeKey] || LOGO_THEMES['burgundy-gold'];
-        const marginX = 68;
-        const contentW = W - marginX * 2;
-
-        // 1. #F5F3EE Editorial Paper Background
-        ctx.fillStyle = theme.cardBg;
-        ctx.fillRect(0, 0, W, H);
-
-        // Subtle top editorial accent bar
-        ctx.fillStyle = theme.crestBg;
-        ctx.fillRect(0, 0, W, 12);
-
-        // 2. Top Brand Header with Square Burgundy & Gold Crest (IMG_0609_2.jpeg)
-        const headerY = 44;
-        const crestSize = 86;
-        drawBrandCrestCanvas(ctx, marginX, headerY, crestSize, theme);
-
-        const brandTextX = marginX + crestSize + 20;
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = theme.brandTitle;
-        ctx.font = '700 34px "Playfair Display", Georgia, serif';
-        ctx.fillText('Mingalabar Chiang Mai', brandTextX, headerY + 40);
-
-        ctx.fillStyle = theme.brandSub;
-        ctx.font = '600 17px "Inter", sans-serif';
-        ctx.fillText('CHIANG MAI & THAILAND PRESS DESK', brandTextX, headerY + 68);
-
-        // Category Badge Pill on Right of Header
-        const badgeLabel = (state.categoryBadge || 'CHIANG MAI NEWS').toUpperCase();
-        ctx.font = '700 17px "Inter", sans-serif';
-        const badgeTextW = ctx.measureText(badgeLabel).width;
-        const badgePadX = 20;
-        const badgeW = Math.min(340, badgeTextW + badgePadX * 2);
-        const badgeH = 40;
-        const badgeX = W - marginX - badgeW;
-        const badgeY = headerY + 23;
-
-        ctx.fillStyle = theme.badgeBg;
-        ctx.beginPath();
-        ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 10);
-        ctx.fill();
-
-        ctx.fillStyle = theme.badgeText;
-        ctx.textAlign = 'center';
-        ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + 26, badgeW - 16);
-
-        // 3. Editorial Photo Frame
-        const photoY = headerY + crestSize + 26;
-        const photoH = state.ratio === '1:1' ? 430 : (state.ratio === '9:16' ? 760 : 540);
-        drawEditorialScene(ctx, marginX, photoY, contentW, photoH, state.scene, state.broadcastProgress);
-
-        // 4. Typography Zone (Strictly Bounded Between Photo Bottom and Footer Dateline)
-        const footerH = 74;
-        const datelineAreaH = 58;
-        const bottomSafeY = H - footerH - datelineAreaH;
-        const textStartY = photoY + photoH + 38 + state.offsetY;
-
-        const isCenter = state.align === 'center';
-        const textAnchorX = isCenter
-          ? (W / 2 + state.offsetX)
-          : Math.max(marginX, Math.min(marginX + 60, marginX + state.offsetX));
-        const effectiveMaxW = isCenter
-          ? contentW
-          : Math.max(420, contentW - Math.max(0, state.offsetX));
-
-        ctx.textAlign = isCenter ? 'center' : 'left';
-        ctx.textBaseline = 'top';
-
-        // Headline (1-3 lines, strictly clamped)
-        const headlineFontSize = state.titleSize;
-        const headlineLineHeightPx = Math.round(headlineFontSize * state.lineHeight);
-        ctx.font = `700 ${headlineFontSize}px "Noto Sans Myanmar", "Inter", sans-serif`;
-        ctx.fillStyle = theme.headlineColor;
-
-        const maxHeadlineLines = state.ratio === '1:1' ? 2 : 3;
-        const headlineLines = wrapMyanmarTextStrict(ctx, state.headline, effectiveMaxW, maxHeadlineLines);
-
-        let cursorY = textStartY;
-        headlineLines.forEach((line) => {
-          if (cursorY + headlineLineHeightPx <= bottomSafeY + 6) {
-            ctx.fillText(line, textAnchorX, cursorY);
-            cursorY += headlineLineHeightPx;
-          }
-        });
-
-        // Subtle Editorial Rule between Title and Sub-Headline Deck
-        cursorY += 12;
-        if (cursorY + 8 < bottomSafeY) {
-          ctx.fillStyle = theme.crestBorder;
-          const ruleW = 84;
-          const ruleX = isCenter ? (W / 2 - ruleW / 2 + state.offsetX) : textAnchorX;
-          ctx.fillRect(ruleX, cursorY, ruleW, 4);
-          cursorY += 18;
-        }
-
-        // Sub-Headline Deck (Clamped strictly inside remaining vertical space)
-        const remainingH = bottomSafeY - cursorY;
-        if (remainingH > 32 && state.subDeck) {
-          const deckFontSize = Math.max(24, Math.round(headlineFontSize * 0.56));
-          const deckLineH = Math.round(deckFontSize * 1.48);
-          const maxDeckLines = Math.max(1, Math.min(4, Math.floor(remainingH / deckLineH)));
-
-          ctx.font = `500 ${deckFontSize}px "Noto Sans Myanmar", "Inter", sans-serif`;
-          ctx.fillStyle = theme.subDeckColor;
-          const deckLines = wrapMyanmarTextStrict(ctx, state.subDeck, effectiveMaxW, maxDeckLines);
-
-          deckLines.forEach((dLine) => {
-            if (cursorY + deckLineH <= bottomSafeY + 4) {
-              ctx.fillText(dLine, textAnchorX, cursorY);
-              cursorY += deckLineH;
-            }
-          });
-        }
-
-        // 5. Dateline Strip Above Bottom Footer
-        const datelineY = H - footerH - 42;
-        ctx.strokeStyle = theme.dividerColor;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(marginX, datelineY - 12);
-        ctx.lineTo(W - marginX, datelineY - 12);
-        ctx.stroke();
-
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = theme.datelineColor;
-        ctx.font = '600 22px "Noto Sans Myanmar", "Inter", sans-serif';
-        ctx.fillText(state.dateline || 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်', marginX, datelineY + 18, contentW);
-
-        // 6. Bottom Editorial Footer Bar
-        ctx.fillStyle = theme.footerBannerBg;
-        ctx.fillRect(0, H - footerH, W, footerH);
-
-        ctx.fillStyle = theme.footerBannerText;
-        ctx.font = '700 21px "Inter", sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText('MINGALABAR CHIANG MAI • NEWSROOM EDITION', marginX, H - 29);
-
-        ctx.textAlign = 'right';
-        ctx.font = '600 20px "Inter", sans-serif';
-        ctx.fillText('fb.com/MingalabarChiangMai', W - marginX, H - 29);
-
-        // 7. Live Broadcast Progress Overlay Bar
-        if (state.isBroadcasting) {
-          ctx.fillStyle = 'rgba(0,0,0,0.35)';
-          ctx.fillRect(0, H - 12, W, 12);
-          ctx.fillStyle = '#C6A25A';
-          ctx.fillRect(0, H - 12, W * state.broadcastProgress, 12);
-        }
-      }
-
-      // =========================================================================
-      // 10. FACEBOOK POST GENERATOR & INPUT SYNCHRONIZATION
-      // =========================================================================
-      function updateFacebookPostOutput() {
-        if (!dom.fbPostOutput) return;
-        const bodyText = state.fbMode === 'full'
-          ? (state.fullReport || state.shortSummary || state.subDeck)
-          : (state.shortSummary || state.subDeck);
-
-        const formatted = [
-          `📰 ${state.headline}`,
-          '',
-          bodyText,
-          '',
-          `📍 ${state.dateline}`,
-          state.hashtags || '#MingalabarChiangMai #ChiangMaiNews'
-        ].join('\n');
-
-        dom.fbPostOutput.value = formatted;
-        if (dom.fbCharCount) {
-          dom.fbCharCount.textContent = `${formatted.length} characters • ${state.fbMode === 'full' ? 'Full Report' : 'Short Summary'}`;
-        }
-      }
-
-      function updateSceneButtons() {
-        document.querySelectorAll('.scene-btn').forEach((btn) => {
-          const isActive = !state.customImage && btn.dataset.scene === state.scene;
-          btn.className = `scene-btn px-2 py-1.5 rounded-lg text-[10.5px] font-semibold transition truncate ${
-            isActive ? 'bg-[#8C6D3F] text-white' : 'bg-[#25211C] text-[#BDB4A6] hover:text-white'
-          }`;
-        });
-      }
-
-      function syncInputsFromState() {
-        if (dom.inputCategoryBadge) dom.inputCategoryBadge.value = state.categoryBadge;
-        if (dom.inputDateline) dom.inputDateline.value = state.dateline;
-        if (dom.inputHeadline) dom.inputHeadline.value = state.headline;
-        if (dom.inputSubDeck) dom.inputSubDeck.value = state.subDeck;
-        if (dom.voiceScriptInput) dom.voiceScriptInput.value = state.voiceScript;
-        updateSceneButtons();
-        updateFacebookPostOutput();
-        renderPressCard();
-      }
-
-      // =========================================================================
-      // 11. RESILIENT NEWS PHOTO SOURCING & AI PHOTO GENERATOR
-      // =========================================================================
-      function buildPhotoPromptForStory() {
-        const scenePrompts = {
-          'airport-aviation': 'Editorial photojournalism of Chiang Mai International Airport terminal and commercial airliner on tarmac at golden hour, Doi Suthep mountain in background, realistic news photography, no text overlay',
-          'southern-rain': 'Editorial news photojournalism of heavy tropical monsoon rain and emergency flood response in Southern Thailand, realistic documentary press photography, no text',
-          'kok-river': 'Editorial news photojournalism of environmental water quality inspection along Kok River in Northern Thailand with misty green mountains, realistic documentary photography, no text',
-          'ping-lanterns': 'Editorial news photojournalism of Ping River in Chiang Mai after Yi Peng festival with traditional krathongs and municipal river cleanup crew, realistic documentary press photo, no text',
-          'bangkok-fire': 'Editorial news photojournalism of Bangkok industrial refinery safety inspection with firefighters and emergency response vehicles, realistic documentary press photography, no text',
-          'weekend-events': 'Editorial news photojournalism of Bangkok city marathon runners at dawn with police traffic barriers and Pattaya bay evening atmosphere, realistic press photography, no text'
-        };
-        const badge = (state.categoryBadge || '').toLowerCase();
-        if (badge.includes('weather') || badge.includes('tmd') || badge.includes('rain')) return scenePrompts['southern-rain'];
-        if (badge.includes('river') || badge.includes('health') || badge.includes('kok')) return scenePrompts['kok-river'];
-        if (badge.includes('ping') || badge.includes('lantern') || badge.includes('yi peng')) return scenePrompts['ping-lanterns'];
-        if (badge.includes('safety') || badge.includes('fire') || badge.includes('bangkok')) return scenePrompts['bangkok-fire'];
-        if (badge.includes('weekend') || badge.includes('marathon')) return scenePrompts['weekend-events'];
-        return scenePrompts[state.scene] || scenePrompts['airport-aviation'];
-      }
-
-      function resetPhotoFraming() {
-        state.photoZoom = 100;
-        state.photoPanX = 0;
-        state.photoPanY = 0;
-        if (dom.sliderPhotoZoom) dom.sliderPhotoZoom.value = 100;
-        if (dom.valPhotoZoom) dom.valPhotoZoom.textContent = '100%';
-        if (dom.sliderPhotoPanX) dom.sliderPhotoPanX.value = 0;
-        if (dom.valPhotoPanX) dom.valPhotoPanX.textContent = '0';
-        if (dom.sliderPhotoPanY) dom.sliderPhotoPanY.value = 0;
-        if (dom.valPhotoPanY) dom.valPhotoPanY.textContent = '0';
-      }
-
-      function inferSceneFromPrompt(promptStr) {
-        const p = (promptStr || '').toLowerCase();
-        if (p.includes('airport') || p.includes('flight') || p.includes('airfare') || p.includes('plane') || p.includes('airline')) return 'airport-aviation';
-        if (p.includes('rain') || p.includes('flood') || p.includes('storm') || p.includes('weather') || p.includes('monsoon') || p.includes('cold')) return 'southern-rain';
-        if (p.includes('river') || p.includes('kok') || p.includes('water') || p.includes('arsenic') || p.includes('mountain') || p.includes('doi suthep')) return 'kok-river';
-        if (p.includes('lantern') || p.includes('yi peng') || p.includes('krathong') || p.includes('ping') || p.includes('temple') || p.includes('lanna')) return 'ping-lanterns';
-        if (p.includes('fire') || p.includes('refinery') || p.includes('bangchak') || p.includes('factory') || p.includes('smoke')) return 'bangkok-fire';
-        if (p.includes('marathon') || p.includes('fireworks') || p.includes('pattaya') || p.includes('weekend') || p.includes('festival')) return 'weekend-events';
-        return state.scene || 'airport-aviation';
-      }
-
-      function renderHighResEditorialPressPhoto(promptText) {
-        const offCanvas = document.createElement('canvas');
-        offCanvas.width = 1280;
-        offCanvas.height = 720;
-        const oCtx = offCanvas.getContext('2d');
-        const matchedScene = inferSceneFromPrompt(promptText);
-        state.scene = matchedScene;
-
-        const savedCustom = state.customImage;
-        state.customImage = null;
-        drawEditorialScene(oCtx, 0, 0, 1280, 720, matchedScene, 0.25);
-        state.customImage = savedCustom;
-
-        const warmKey = oCtx.createRadialGradient(980, 140, 20, 980, 140, 560);
-        warmKey.addColorStop(0, 'rgba(255, 224, 170, 0.22)');
-        warmKey.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        oCtx.fillStyle = warmKey;
-        oCtx.fillRect(0, 0, 1280, 720);
-
-        oCtx.fillStyle = 'rgba(255, 255, 255, 0.025)';
-        for (let i = 0; i < 420; i++) {
-          const gx = (i * 97) % 1280;
-          const gy = (i * 53) % 720;
-          oCtx.fillRect(gx, gy, 2, 2);
-        }
-
-        return offCanvas.toDataURL('image/png', 0.96);
-      }
-
-      async function tryGeminiImageModels(promptText, apiKey) {
-        const models = [
-          { name: 'gemini-3.1-flash-lite-image', modalities: ['TEXT', 'IMAGE'] },
-          { name: 'gemini-3.1-flash-image', modalities: ['IMAGE'] }
-        ];
-
-        for (const modelCfg of models) {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 9000);
-          try {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelCfg.name}:generateContent?key=${apiKey}`;
-            const payload = {
-              contents: [{
-                parts: [{
-                  text: `Create a realistic, high-resolution editorial press photograph for a Southeast Asian news publication (16:9 composition, photorealistic photojournalism, natural lighting, strictly NO text, NO letters, NO watermarks): ${promptText}`
-                }]
-              }],
-              generationConfig: {
-                responseModalities: modelCfg.modalities
-              }
-            };
-
-            const response = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-              signal: controller.signal
-            });
-            clearTimeout(timeoutId);
-            if (!response.ok) continue;
-
-            const result = await response.json();
-            const candidate = result && result.candidates && result.candidates[0];
-            const parts = (candidate && candidate.content && candidate.content.parts) || [];
-            const inlinePart = parts.find((p) => p.inlineData && p.inlineData.data);
-            if (inlinePart) {
-              const mime = inlinePart.inlineData.mimeType || 'image/png';
-              return {
-                url: `data:${mime};base64,${inlinePart.inlineData.data}`,
-                sourceLabel: `Gemini AI (${modelCfg.name})`
-              };
-            }
-          } catch (e) {
-            clearTimeout(timeoutId);
-          }
-        }
-        return null;
-      }
-
-      async function generateAiNewsPhoto() {
-        if (state.isGeneratingPhoto) return;
-        const promptText = (dom.inputAiPhotoPrompt && dom.inputAiPhotoPrompt.value.trim()) || buildPhotoPromptForStory();
-        if (dom.inputAiPhotoPrompt) dom.inputAiPhotoPrompt.value = promptText;
-
-        state.isGeneratingPhoto = true;
-        if (dom.aiPhotoSpinner) dom.aiPhotoSpinner.classList.remove('hidden');
-        if (dom.aiPhotoBtnText) dom.aiPhotoBtnText.textContent = 'Generating...';
-        if (dom.btnGenerateAiPhoto) dom.btnGenerateAiPhoto.disabled = true;
-        showToast('AI သတင်းဓာတ်ပုံကို ဖန်တီးနေပါသည်...', '✨');
-
-        try {
-          const apiKey = getActiveGeminiApiKey();
-          const geminiResult = await tryGeminiImageModels(promptText, apiKey);
-
-          let finalDataUrl = null;
-          let badgeText = 'Editorial Press Scene';
-          let isTrueAi = false;
-
-          if (geminiResult && geminiResult.url) {
-            finalDataUrl = geminiResult.url;
-            badgeText = '✨ Gemini AI Photo';
-            isTrueAi = true;
-          } else {
-            finalDataUrl = renderHighResEditorialPressPhoto(promptText);
-            badgeText = '🎨 Editorial Press Render';
-            isTrueAi = false;
-          }
-
-          await new Promise((resolve, reject) => {
-            const img = new Image();
-            img.onload = () => {
-              state.customImage = img;
-              resetPhotoFraming();
-              updateSceneButtons();
-              setPhotoSourceStatus(badgeText, isTrueAi);
-              renderPressCard();
-              resolve();
-            };
-            img.onerror = reject;
-            img.src = finalDataUrl;
-          });
-
-          if (isTrueAi) {
-            showToast('Gemini AI သတင်းဓာတ်ပုံကို Press Card ပေါ်သို့ ထည့်သွင်းပြီးပါပြီ', '📸');
-          } else {
-            showToast('Editorial Press Scene ဓာတ်ပုံကို ဖန်တီးထည့်သွင်းပြီးပါပြီ (Gemini AI ပုံစစ်စစ်အတွက် 🔑 API Key တွင် Key ထည့်နိုင်ပါသည်)', '🎨');
-          }
-        } catch (err) {
-          const fallbackUrl = renderHighResEditorialPressPhoto(promptText);
-          const fallbackImg = new Image();
-          fallbackImg.onload = () => {
-            state.customImage = fallbackImg;
-            resetPhotoFraming();
-            updateSceneButtons();
-            setPhotoSourceStatus('🎨 Editorial Press Render', false);
-            renderPressCard();
-          };
-          fallbackImg.src = fallbackUrl;
-          showToast('Editorial Press Scene ဓာတ်ပုံကို ထည့်သွင်းပြီးပါပြီ', '🖼️');
-        } finally {
-          state.isGeneratingPhoto = false;
-          if (dom.aiPhotoSpinner) dom.aiPhotoSpinner.classList.add('hidden');
-          if (dom.aiPhotoBtnText) dom.aiPhotoBtnText.textContent = '✨ Generate';
-          if (dom.btnGenerateAiPhoto) dom.btnGenerateAiPhoto.disabled = false;
-        }
-      }
-
-      function applyImageBlobOrFile(blobOrFile, successText) {
-        if (!blobOrFile) return;
+      `;
+      tray.appendChild(div);
+    });
+  }
+
+  window.movePhoto = (idx, dir) => {
+    const target = idx + dir;
+    if (target < 0 || target >= state.images.length) return;
+    const temp = state.images[idx];
+    state.images[idx] = state.images[target];
+    state.images[target] = temp;
+    updatePhotoTray();
+    renderCard();
+  };
+
+  window.removePhoto = (idx) => {
+    state.images.splice(idx, 1);
+    updatePhotoTray();
+    if (state.images.length > 0 && state.images.length < state.layout) {
+      setLayout(state.images.length);
+    } else if (state.images.length === 0) {
+      setLayout(1);
+    } else {
+      renderCard();
+    }
+  };
+
+  document.getElementById('clearPhotosBtn').onclick = () => {
+    state.images = [];
+    updatePhotoTray();
+    setLayout(1);
+    setStatus('🗑️ ပုံအားလုံး ဖျက်ပြီးပါပြီ။');
+  };
+
+  // Multi-File Upload Handler
+  document.getElementById('uploadPhotosInput').onchange = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const remainingSlots = 4 - state.images.length;
+    if (remainingSlots <= 0) {
+      setStatus('⚠️ အများဆုံး ၄ ပုံအထိသာ ထည့်သွင်းနိုင်ပါသည်။ ပုံအဟောင်းတစ်ခု အရင်ဖျက်ပေးပါ။', true);
+      e.target.value = '';
+      return;
+    }
+
+    const filesToLoad = files.slice(0, remainingSlots);
+    for (const file of filesToLoad) {
+      await new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            state.customImage = img;
-            resetPhotoFraming();
-            updateSceneButtons();
-            setPhotoSourceStatus('📷 Custom Photo', true);
-            renderPressCard();
-            showToast(successText || 'သတင်းဓာတ်ပုံကို ထည့်သွင်းပြီးပါပြီ', '🖼️');
+            state.images.push({ img, src: ev.target.result });
+            resolve();
           };
+          img.onerror = () => resolve();
           img.src = ev.target.result;
         };
-        reader.readAsDataURL(blobOrFile);
-      }
+        reader.readAsDataURL(file);
+      });
+    }
 
-      async function pastePhotoFromClipboard() {
-        try {
-          if (navigator.clipboard && navigator.clipboard.read) {
-            const items = await navigator.clipboard.read();
-            for (const item of items) {
-              const imageType = item.types.find((t) => t.startsWith('image/'));
-              if (imageType) {
-                const blob = await item.getType(imageType);
-                applyImageBlobOrFile(blob, 'Clipboard ထဲမှ ဓာတ်ပုံကို Card ပေါ်သို့ ကူးထည့်ပြီးပါပြီ');
-                return;
-              }
-            }
-          }
-          showToast('Clipboard ထဲတွင် ပုံမတွေ့ပါ — ဓာတ်ပုံကို Copy ကူးပြီး Ctrl+V (သို့) Paste နှိပ်ပါ', '📋');
-        } catch (err) {
-          showToast('Keyboard မှ Ctrl+V (သို့ Cmd+V) နှိပ်၍ ဓာတ်ပုံကို တိုက်ရိုက်ကူးထည့်နိုင်ပါသည်', '📋');
-        }
-      }
+    e.target.value = '';
+    updatePhotoTray();
+    // Auto-select matching collage layout (1 to 4)
+    setLayout(Math.min(4, Math.max(1, state.images.length)));
+    setStatus(`✅ ဓာတ်ပုံ ${state.images.length} ပုံ ထည့်သွင်းပြီးပါပြီ။`);
+  };
 
-      function loadPhotoFromUrl() {
-        const rawUrl = (dom.inputImageUrl && dom.inputImageUrl.value.trim()) || '';
-        if (!rawUrl) {
-          showToast('အရင်ဆုံး ဓာတ်ပုံ URL လင့်ခ်ထည့်ပါ', '⚠️');
-          return;
-        }
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          state.customImage = img;
-          resetPhotoFraming();
-          updateSceneButtons();
-          setPhotoSourceStatus('🔗 URL Photo', true);
-          renderPressCard();
-          showToast('URL မှ သတင်းဓာတ်ပုံကို ရယူပြီးပါပြီ', '🔗');
-        };
-        img.onerror = () => {
-          showToast('ထို Website မှ တိုက်ရိုက်ချိတ်ဆက်ခွင့် ပိတ်ထားပါသည် — ပုံကို Save/Copy လုပ်ပြီး Upload သို့မဟုတ် Paste လုပ်ပါ', '⚠️');
-        };
-        img.src = rawUrl;
-      }
+  // Draw Image Cover-Fit into a Rectangular Slot
+  function drawCoverImage(img, dx, dy, dw, dh) {
+    if (!img) {
+      ctx.fillStyle = '#2B080D';
+      ctx.fillRect(dx, dy, dw, dh);
+      ctx.fillStyle = 'rgba(245, 243, 238, 0.35)';
+      ctx.font = '600 22px "Noto Sans Myanmar", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('+ ပုံထည့်ရန်', dx + dw / 2, dy + dh / 2);
+      ctx.textAlign = 'left';
+      return;
+    }
+    const imgRatio = img.width / img.height;
+    const boxRatio = dw / dh;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
 
-      function downloadCleanNewsPhotoOnly() {
-        const photoCanvas = document.createElement('canvas');
-        photoCanvas.width = 1200;
-        photoCanvas.height = 800;
-        const pCtx = photoCanvas.getContext('2d');
-        drawEditorialScene(pCtx, 0, 0, 1200, 800, state.scene, 0);
+    if (imgRatio > boxRatio) {
+      sw = img.height * boxRatio;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / boxRatio;
+      sy = (img.height - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  }
 
-        const filename = `Mingalabar_News_Photo_${Date.now()}.png`;
-        photoCanvas.toBlob((blob) => {
-          if (blob) {
-            deliverExportBlob(blob, filename, 'image/png', 'image');
-            showToast('သတင်းဓာတ်ပုံ သီးသန့် (Clean Photo) ကို ထုတ်ယူပြီးပါပြီ', '🖼️');
-          }
-        }, 'image/png', 1.0);
-      }
+  // Render Multi-Photo Collage inside Photo Zone
+  function drawPhotoCollage(x, y, w, h) {
+    const imgs = state.images.map(item => item.img);
+    const gap = 6; // Gold divider gap between photos
+    const GOLD = '#C6A25A';
 
-      function loadStory(story) {
-        if (!story) return;
-        state.activeStoryId = story.id;
-        state.scene = story.scene || 'airport-aviation';
-        state.customImage = null;
-        resetPhotoFraming();
-        setPhotoSourceStatus('Press Scene', false);
-        state.categoryBadge = story.badge;
-        state.headline = story.headline;
-        state.subDeck = story.subDeck;
-        state.dateline = story.dateline;
-        state.shortSummary = story.shortSummary;
-        state.fullReport = story.fullReport;
-        state.voiceScript = story.voiceScript;
-        state.hashtags = story.hashtags || '#MingalabarChiangMai #ChiangMaiNews';
-        if (dom.inputAiPhotoPrompt) {
-          dom.inputAiPhotoPrompt.value = buildPhotoPromptForStory();
-        }
-        renderNewsWireList();
-        syncInputsFromState();
-      }
+    if (imgs.length === 0) {
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, '#2B080D');
+      grad.addColorStop(1, '#5E1420');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, w, h);
 
-      function renderNewsWireList() {
-        if (!dom.newsWireList) return;
-        const filtered = state.stories.filter((s) => {
-          if (state.wireFilter === 'all') return true;
-          return s.category === state.wireFilter;
-        });
+      ctx.fillStyle = 'rgba(245, 243, 238, 0.32)';
+      ctx.font = '600 28px "Noto Sans Myanmar", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('📸 ပုံများ ရွေးထည့်ရန် (၁ ပုံ မှ ၄ ပုံအထိ)', x + w / 2, y + h / 2);
+      ctx.textAlign = 'left';
+      return;
+    }
 
-        dom.newsWireList.innerHTML = '';
-        if (filtered.length === 0) {
-          dom.newsWireList.innerHTML = `<div class="p-3 rounded-xl bg-[#12100E] border border-[#2E2A24] text-xs text-[#9E9587]">ဤ Filter အောက်တွင် သတင်းမရှိသေးပါ — All Wire သို့ ပြောင်းကြည့်ပါ။</div>`;
-          return;
-        }
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(x, y, w, h);
 
-        filtered.forEach((story) => {
-          const isSelected = story.id === state.activeStoryId;
-          const cardBtn = document.createElement('button');
-          cardBtn.type = 'button';
-          cardBtn.className = `w-full text-left p-3 rounded-xl border transition space-y-1.5 ${
-            isSelected
-              ? 'bg-[#262019] border-[#C6A25A] shadow-md'
-              : 'bg-[#12100E] border-[#2A2620] hover:border-[#5C4E3C]'
-          }`;
+    const mode = state.layout;
+    if (mode === 1) {
+      drawCoverImage(imgs[0], x, y, w, h);
+    } else if (mode === 2) {
+      const halfW = (w - gap) / 2;
+      drawCoverImage(imgs[0], x, y, halfW, h);
+      drawCoverImage(imgs[1], x + halfW + gap, y, halfW, h);
+    } else if (mode === 3) {
+      // Left big photo (55%), Right stacked 2 photos (45%)
+      const leftW = Math.round(w * 0.55) - gap / 2;
+      const rightW = w - leftW - gap;
+      const halfH = (h - gap) / 2;
+      drawCoverImage(imgs[0], x, y, leftW, h);
+      drawCoverImage(imgs[1], x + leftW + gap, y, rightW, halfH);
+      drawCoverImage(imgs[2], x + leftW + gap, y + halfH + gap, rightW, halfH);
+    } else {
+      // 4-Grid (2x2)
+      const halfW = (w - gap) / 2;
+      const halfH = (h - gap) / 2;
+      drawCoverImage(imgs[0], x, y, halfW, halfH);
+      drawCoverImage(imgs[1], x + halfW + gap, y, halfW, halfH);
+      drawCoverImage(imgs[2], x, y + halfH + gap, halfW, halfH);
+      drawCoverImage(imgs[3], x + halfW + gap, y + halfH + gap, halfW, halfH);
+    }
+  }
 
-          cardBtn.innerHTML = `
-            <div class="flex items-center justify-between gap-2 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md font-bold uppercase tracking-wider ${
-                isSelected ? 'bg-[#490E17] text-[#F5E6CC]' : 'bg-[#25211C] text-[#C6A25A]'
-              }">${story.badge}</span>
-              <span class="text-[#9E9587] truncate">${story.sourceTag}</span>
-            </div>
-            <p class="font-myanmar text-xs font-bold text-[#F5F3EE] leading-snug line-clamp-2">${story.headline}</p>
-            <p class="text-[10px] text-[#8E8577]">${story.time}</p>
-          `;
+  // Grapheme-safe Myanmar Text Wrapping using Intl.Segmenter
+  function wrapMyanmarText(context, text, maxWidth) {
+    const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter
+      ? new Intl.Segmenter('my', { granularity: 'grapheme' })
+      : null;
 
-          cardBtn.addEventListener('click', () => {
-            loadStory(story);
-            showToast('သတင်းကို Press Card နှင့် Facebook Post ပေါ်သို့ တင်ပြီးပါပြီ', '📰');
-          });
-          dom.newsWireList.appendChild(cardBtn);
-        });
-      }
+    const paragraphs = (text || '').split('\n');
+    const lines = [];
 
-      // =========================================================================
-      // 12. GEMINI AI POWERED THAI / ENGLISH -> BURMESE EDITORIAL TRANSLATOR
-      // =========================================================================
-      async function runEditorialTranslation() {
-        const rawText = (dom.translatorInput && dom.translatorInput.value.trim()) || '';
-        if (!rawText) {
-          showToast('ဘာသာပြန်ရန် ထိုင်း သို့မဟုတ် အင်္ဂလိပ် သတင်းစာသား အရင်ထည့်ပါ', '⚠️');
-          return;
-        }
+    for (const para of paragraphs) {
+      if (!para.trim()) continue;
+      const graphemes = segmenter
+        ? Array.from(segmenter.segment(para), s => s.segment)
+        : Array.from(para);
 
-        dom.translateSpinner.classList.remove('hidden');
-        dom.btnRunTranslate.disabled = true;
-        dom.translatorStatus.classList.remove('hidden');
-        dom.translatorStatus.textContent = '⏳ Gemini Editorial AI ဖြင့် မြန်မာသတင်းထောက်ရေးဟန်သို့ ဘာသာပြန်နေပါသည်...';
-
-        const apiKey = getActiveGeminiApiKey();
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-        const systemPrompt = `You are the senior Burmese newsroom editor for "Mingalabar Chiang Mai".
-Translate the user's Thai or English news text into natural, idiomatic, authoritative Burmese journalism (မင်္ဂလာပါ ချင်းမိုင် သတင်းရေးဟန်).
-Do NOT include any 5W1H labels anywhere.
-Return ONLY a valid JSON object with these exact keys:
-- "categoryBadge": short uppercase English news badge (e.g. "CHIANG MAI NEWS", "THAILAND BREAKING", "WEATHER ALERT")
-- "headline": punchy 1-2 sentence Burmese news headline (max 110 characters)
-- "subDeck": concise Burmese sub-headline deck summarizing key details (max 140 characters)
-- "dateline": Burmese dateline ending with "မင်္ဂလာပါ ချင်းမိုင်" (e.g. "ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်")
-- "shortSummary": 2-3 sentence Burmese summary paragraph for a short Facebook post
-- "fullReport": complete, well-structured 2-paragraph Burmese news report
-- "voiceScript": natural spoken Burmese newsreader broadcast script (2-3 sentences)
-- "hashtags": 3-4 relevant hashtags starting with #MingalabarChiangMai`;
-
-        const payload = {
-          contents: [{ parts: [{ text: `Source mode: ${state.langMode}\n\nSource news text:\n${rawText}` }] }],
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: {
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: 'OBJECT',
-              properties: {
-                categoryBadge: { type: 'STRING' },
-                headline: { type: 'STRING' },
-                subDeck: { type: 'STRING' },
-                dateline: { type: 'STRING' },
-                shortSummary: { type: 'STRING' },
-                fullReport: { type: 'STRING' },
-                voiceScript: { type: 'STRING' },
-                hashtags: { type: 'STRING' }
-              },
-              required: ['categoryBadge', 'headline', 'subDeck', 'dateline', 'shortSummary', 'fullReport', 'voiceScript', 'hashtags']
-            }
-          }
-        };
-
-        try {
-          let response = null;
-          const delays = [1000, 2000, 4000];
-          for (let attempt = 0; attempt <= delays.length; attempt++) {
-            response = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            if (response.ok || attempt === delays.length) break;
-            await new Promise((r) => setTimeout(r, delays[attempt]));
-          }
-
-          if (!response || !response.ok) {
-            throw new Error('Gemini translation request unavailable');
-          }
-
-          const data = await response.json();
-          const candidate = data && data.candidates && data.candidates[0];
-          const jsonText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
-          if (!jsonText) throw new Error('Empty translation response');
-
-          const parsed = JSON.parse(jsonText);
-
-          if (dom.chkAutoApplyTranslate && dom.chkAutoApplyTranslate.checked) {
-            state.categoryBadge = parsed.categoryBadge || 'CHIANG MAI NEWS';
-            state.headline = parsed.headline || state.headline;
-            state.subDeck = parsed.subDeck || state.subDeck;
-            state.dateline = parsed.dateline || 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်';
-            state.shortSummary = parsed.shortSummary || parsed.subDeck;
-            state.fullReport = parsed.fullReport || parsed.shortSummary;
-            state.voiceScript = parsed.voiceScript || parsed.shortSummary;
-            state.hashtags = parsed.hashtags || '#MingalabarChiangMai #ChiangMaiNews';
-            if (dom.inputAiPhotoPrompt) {
-              dom.inputAiPhotoPrompt.value = buildPhotoPromptForStory();
-            }
-            syncInputsFromState();
-          }
-
-          dom.translatorStatus.textContent = '✅ မြန်မာဘာသာသို့ ဆီလျော်စွာ ဘာသာပြန်ပြီး Press Card နှင့် Facebook Post တွင် ထည့်သွင်းပြီးပါပြီ။';
-          showToast('မြန်မာသတင်းရေးဟန်သို့ ဘာသာပြန်ပြီးပါပြီ', '🌐');
-        } catch (err) {
-          dom.translatorStatus.textContent = '⚠️ ဘာသာပြန် API ချိတ်ဆက်မှု ခေတ္တမရရှိပါ — အပေါ်ဘားရှိ 🔑 API Key တွင် Key ထည့်၍ စမ်းသပ်နိုင်ပါသည်။';
-          showToast('ဘာသာပြန်ချိတ်ဆက်မှု မအောင်မြင်ပါ', '⚠️');
-        } finally {
-          dom.translateSpinner.classList.add('hidden');
-          dom.btnRunTranslate.disabled = false;
-        }
-      }
-
-      // =========================================================================
-      // 13. BURMESE VOICE BROADCAST PREVIEW & SANDBOX-SAFE VIDEO EXPORT
-      // =========================================================================
-      function createBroadcastAudioStream() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return { stream: null, ctx: null };
-          const audioCtx = new AudioCtx();
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-          const dest = audioCtx.createMediaStreamDestination();
-          const masterGain = audioCtx.createGain();
-          masterGain.gain.setValueAtTime(0.09, audioCtx.currentTime);
-          masterGain.connect(dest);
-          masterGain.connect(audioCtx.destination);
-
-          const notes = [523.25, 659.25, 783.99, 1046.5];
-          notes.forEach((freq, idx) => {
-            const osc = audioCtx.createOscillator();
-            const noteGain = audioCtx.createGain();
-            osc.type = 'sine';
-            const startAt = audioCtx.currentTime + idx * 0.12;
-            osc.frequency.setValueAtTime(freq, startAt);
-            noteGain.gain.setValueAtTime(0.18, startAt);
-            noteGain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.55);
-            osc.connect(noteGain);
-            noteGain.connect(masterGain);
-            osc.start(startAt);
-            osc.stop(startAt + 0.58);
-          });
-
-          const padOsc = audioCtx.createOscillator();
-          const padGain = audioCtx.createGain();
-          padOsc.type = 'triangle';
-          padOsc.frequency.setValueAtTime(196.0, audioCtx.currentTime);
-          padGain.gain.setValueAtTime(0.012, audioCtx.currentTime);
-          padOsc.connect(padGain);
-          padGain.connect(dest);
-          padOsc.start();
-
-          return { stream: dest.stream, ctx: audioCtx, padOsc };
-        } catch (e) {
-          return { stream: null, ctx: null };
-        }
-      }
-
-      function stopBroadcast() {
-        state.isBroadcasting = false;
-        state.broadcastProgress = 0;
-        if (state.broadcastAnimFrame) {
-          cancelAnimationFrame(state.broadcastAnimFrame);
-          state.broadcastAnimFrame = null;
-        }
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
-        if (dom.broadcastBtnIcon) dom.broadcastBtnIcon.textContent = '▶️';
-        if (dom.broadcastBtnLabel) dom.broadcastBtnLabel.textContent = 'Preview Voice Video';
-        if (dom.broadcastStatusText) dom.broadcastStatusText.textContent = 'Ready • Burmese Voiceover + Audio Track';
-        if (dom.broadcastProgressFill) dom.broadcastProgressFill.style.width = '0%';
-        renderPressCard();
-      }
-
-      function startBroadcastPreview(recordBlob = false, customDurationMs = null) {
-        if (state.isBroadcasting && !recordBlob) {
-          stopBroadcast();
-          return;
-        }
-        stopBroadcast();
-        const audioSetup = createBroadcastAudioStream();
-
-        state.isBroadcasting = true;
-        state.broadcastProgress = 0;
-        if (dom.broadcastBtnIcon) dom.broadcastBtnIcon.textContent = '⏹️';
-        if (dom.broadcastBtnLabel) dom.broadcastBtnLabel.textContent = 'Stop Preview';
-        if (dom.broadcastStatusText) {
-          dom.broadcastStatusText.textContent = recordBlob
-            ? '🔴 Recording Burmese Voice Broadcast Video...'
-            : '🎙️ Playing Burmese Voice Broadcast Preview...';
-        }
-
-        const scriptText = (dom.voiceScriptInput && dom.voiceScriptInput.value.trim()) || state.shortSummary;
-        const durationMs = customDurationMs || Math.max(6000, Math.min(16000, scriptText.length * 80));
-        const startTime = performance.now();
-
-        if ('speechSynthesis' in window && scriptText) {
-          const utter = new SpeechSynthesisUtterance(scriptText);
-          const voices = window.speechSynthesis.getVoices();
-          const myVoice = voices.find((v) => v.lang && (v.lang.startsWith('my') || v.lang.startsWith('th')));
-          if (myVoice) utter.voice = myVoice;
-          utter.rate = 0.96;
-          window.speechSynthesis.speak(utter);
-        }
-
-        let mediaRecorder = null;
-        const chunks = [];
-        if (recordBlob) {
-          try {
-            if (!dom.canvas || typeof dom.canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-              throw new Error('MediaRecorder unavailable');
-            }
-            const canvasStream = dom.canvas.captureStream(30);
-            const combinedTracks = [...canvasStream.getVideoTracks()];
-            if (audioSetup.stream) {
-              combinedTracks.push(...audioSetup.stream.getAudioTracks());
-            }
-            const mixedStream = new MediaStream(combinedTracks);
-
-            const mimeCandidates = [
-              'video/webm;codecs=vp9,opus',
-              'video/webm;codecs=vp9',
-              'video/webm;codecs=vp8,opus',
-              'video/webm;codecs=vp8',
-              'video/webm',
-              'video/mp4'
-            ];
-            const supportedMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
-            mediaRecorder = supportedMime
-              ? new MediaRecorder(mixedStream, { mimeType: supportedMime })
-              : new MediaRecorder(mixedStream);
-
-            mediaRecorder.ondataavailable = (e) => {
-              if (e.data && e.data.size > 0) chunks.push(e.data);
-            };
-            mediaRecorder.onstop = () => {
-              if (audioSetup.padOsc) {
-                try { audioSetup.padOsc.stop(); } catch (e) {}
-              }
-              if (audioSetup.ctx) {
-                audioSetup.ctx.close().catch(() => {});
-              }
-              const finalMime = mediaRecorder.mimeType || supportedMime || 'video/webm';
-              const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
-              const blob = new Blob(chunks, { type: finalMime });
-              const filename = `Mingalabar_ChiangMai_Broadcast_${Date.now()}.${ext}`;
-              deliverExportBlob(blob, filename, finalMime, 'video');
-            };
-            mediaRecorder.start(250);
-          } catch (recErr) {
-            showToast('Video recording unsupported in this browser — exporting HD PNG card instead', '⚠️');
-            stopBroadcast();
-            downloadHdPng();
-            return;
-          }
-        }
-
-        function animateFrame(now) {
-          if (!state.isBroadcasting) {
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-              mediaRecorder.stop();
-            }
-            return;
-          }
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / durationMs);
-          state.broadcastProgress = progress;
-          if (dom.broadcastProgressFill) {
-            dom.broadcastProgressFill.style.width = `${Math.round(progress * 100)}%`;
-          }
-          renderPressCard();
-
-          if (progress < 1) {
-            state.broadcastAnimFrame = requestAnimationFrame(animateFrame);
-          } else {
-            if (mediaRecorder && mediaRecorder.state === 'recording') {
-              mediaRecorder.stop();
-            } else {
-              if (audioSetup.padOsc) {
-                try { audioSetup.padOsc.stop(); } catch (e) {}
-              }
-              if (audioSetup.ctx) {
-                audioSetup.ctx.close().catch(() => {});
-              }
-            }
-            stopBroadcast();
-          }
-        }
-
-        state.broadcastAnimFrame = requestAnimationFrame(animateFrame);
-      }
-
-      // =========================================================================
-      // 14. SANDBOX & MOBILE-SAFE BLOB DOWNLOAD + PREVIEW MODAL + WEB SHARE
-      // =========================================================================
-      function deliverExportBlob(blob, filename, mimeType, mediaKind) {
-        if (!blob) {
-          showToast('ဖိုင်ထုတ်ယူရာတွင် အမှားအယွင်း ရှိနေပါသည်', '⚠️');
-          return;
-        }
-
-        if (state.revokeTimer) {
-          clearTimeout(state.revokeTimer);
-          state.revokeTimer = null;
-        }
-        if (state.activeExportUrl) {
-          URL.revokeObjectURL(state.activeExportUrl);
-        }
-
-        const blobUrl = URL.createObjectURL(blob);
-        state.activeExportBlob = blob;
-        state.activeExportUrl = blobUrl;
-        state.activeExportFilename = filename;
-        state.activeExportMime = mimeType;
-        state.activeExportType = mediaKind;
-
-        const tempLink = document.createElement('a');
-        tempLink.href = blobUrl;
-        tempLink.download = filename;
-        tempLink.rel = 'noopener';
-        tempLink.style.display = 'none';
-        document.body.appendChild(tempLink);
-        try {
-          tempLink.click();
-        } catch (clickErr) {}
-        document.body.removeChild(tempLink);
-
-        if (dom.downloadDirectLink) {
-          dom.downloadDirectLink.href = blobUrl;
-          dom.downloadDirectLink.download = filename;
-        }
-
-        if (mediaKind === 'video') {
-          dom.downloadModalTag.textContent = 'BURMESE VOICE BROADCAST VIDEO READY';
-          dom.downloadModalTitle.textContent = filename;
-          dom.downloadPreviewImg.classList.add('hidden');
-          dom.downloadPreviewVideo.classList.remove('hidden');
-          dom.downloadPreviewVideo.src = blobUrl;
-          dom.downloadPreviewVideo.play().catch(() => {});
-          showToast('ဗီဒီယို ဖိုင်အသင့်ဖြစ်ပါပြီ — Save File သို့မဟုတ် Share/Save နှိပ်ပါ', '🎬');
+      let currentLine = '';
+      for (const g of graphemes) {
+        const testLine = currentLine + g;
+        if (context.measureText(testLine).width > maxWidth && currentLine.length > 0) {
+          lines.push(currentLine.trim());
+          currentLine = g === ' ' ? '' : g;
         } else {
-          dom.downloadModalTag.textContent = 'HD EDITORIAL PRESS CARD (PNG) READY';
-          dom.downloadModalTitle.textContent = filename;
-          dom.downloadPreviewVideo.pause();
-          dom.downloadPreviewVideo.classList.add('hidden');
-          dom.downloadPreviewImg.classList.remove('hidden');
-          dom.downloadPreviewImg.src = blobUrl;
-          showToast('HD Press Card ပုံအသင့်ဖြစ်ပါပြီ — Save File သို့မဟုတ် ပုံကိုဖိနှိပ်သိမ်းပါ', '📸');
-        }
-
-        dom.downloadModal.classList.remove('hidden');
-
-        state.revokeTimer = setTimeout(() => {
-          if (state.activeExportUrl === blobUrl && dom.downloadModal.classList.contains('hidden')) {
-            URL.revokeObjectURL(blobUrl);
-          }
-        }, 60000);
-      }
-
-      function fallbackDataUrlToBlob(filename) {
-        const dataUrl = dom.canvas.toDataURL('image/png', 1.0);
-        const parts = dataUrl.split(',');
-        const byteStr = atob(parts[1]);
-        const ab = new ArrayBuffer(byteStr.length);
-        const ia = new Uint8Array(ab);
-        for (let i = 0; i < byteStr.length; i++) {
-          ia[i] = byteStr.charCodeAt(i);
-        }
-        const blob = new Blob([ab], { type: 'image/png' });
-        deliverExportBlob(blob, filename, 'image/png', 'image');
-      }
-
-      function downloadHdPng() {
-        renderPressCard();
-        const filename = `Mingalabar_ChiangMai_${state.ratio.replace(':', 'x')}_${Date.now()}.png`;
-        try {
-          if (typeof dom.canvas.toBlob === 'function') {
-            dom.canvas.toBlob((blob) => {
-              if (blob) {
-                deliverExportBlob(blob, filename, 'image/png', 'image');
-              } else {
-                fallbackDataUrlToBlob(filename);
-              }
-            }, 'image/png', 1.0);
-          } else {
-            fallbackDataUrlToBlob(filename);
-          }
-        } catch (err) {
-          showToast('Canvas export error — resetting custom photo and retrying', '⚠️');
-          state.customImage = null;
-          renderPressCard();
-          dom.canvas.toBlob((blob) => {
-            if (blob) deliverExportBlob(blob, filename, 'image/png', 'image');
-          }, 'image/png', 1.0);
+          currentLine = testLine;
         }
       }
+      if (currentLine.trim()) lines.push(currentLine.trim());
+    }
+    return lines;
+  }
 
-      function copyTextareaContent(textareaEl, successMsg) {
-        if (!textareaEl) return;
-        textareaEl.focus();
-        textareaEl.select();
-        textareaEl.setSelectionRange(0, 99999);
-        try {
-          document.execCommand('copy');
-          showToast(successMsg, '📋');
-        } catch (e) {
-          showToast('စာသားကို Select လုပ်ပြီး Copy ကူးယူပါ', 'ℹ️');
-        }
-      }
+  // Draw Official Mingalabar Chiang Mai Crest Emblem
+  function drawCrestLogo(x, y, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
 
-      // =========================================================================
-      // 15. EVENT LISTENERS WIRING
-      // =========================================================================
-      function bindEvents() {
-        if (dom.btnApiKeyModal) {
-          dom.btnApiKeyModal.addEventListener('click', () => {
-            if (dom.inputGeminiApiKey) dom.inputGeminiApiKey.value = getActiveGeminiApiKey();
-            dom.apiKeyModal.classList.remove('hidden');
-          });
-        }
-        if (dom.btnCloseApiKeyModal) {
-          dom.btnCloseApiKeyModal.addEventListener('click', () => {
-            dom.apiKeyModal.classList.add('hidden');
-          });
-        }
-        if (dom.apiKeyModal) {
-          dom.apiKeyModal.addEventListener('click', (e) => {
-            if (e.target === dom.apiKeyModal) dom.apiKeyModal.classList.add('hidden');
-          });
-        }
-        if (dom.btnSaveApiKey) {
-          dom.btnSaveApiKey.addEventListener('click', () => {
-            const val = (dom.inputGeminiApiKey && dom.inputGeminiApiKey.value.trim()) || '';
-            try {
-              if (val) {
-                localStorage.setItem('mingalabar_gemini_api_key', val);
-              } else {
-                localStorage.removeItem('mingalabar_gemini_api_key');
-              }
-            } catch (e) {}
-            updateApiKeyBadge();
-            dom.apiKeyModal.classList.add('hidden');
-            showToast(val ? 'Gemini API Key ကို သိမ်းဆည်းပြီးပါပြီ' : 'Gemini API Key ကို ဖယ်ရှားပြီးပါပြီ', '🔑');
-          });
-        }
-        if (dom.btnClearApiKey) {
-          dom.btnClearApiKey.addEventListener('click', () => {
-            if (dom.inputGeminiApiKey) dom.inputGeminiApiKey.value = '';
-            try {
-              localStorage.removeItem('mingalabar_gemini_api_key');
-            } catch (e) {}
-            updateApiKeyBadge();
-            showToast('Gemini API Key ကို ဖယ်ရှားပြီးပါပြီ', '🔑');
-          });
-        }
+    ctx.strokeStyle = '#C6A25A';
+    ctx.fillStyle = '#C6A25A';
+    ctx.lineWidth = 3.2;
 
-        if (dom.btnCloseDownloadModal) {
-          dom.btnCloseDownloadModal.addEventListener('click', () => {
-            dom.downloadPreviewVideo.pause();
-            dom.downloadModal.classList.add('hidden');
-          });
-        }
+    ctx.beginPath();
+    ctx.arc(0, 0, 34, Math.PI, 0, false);
+    ctx.lineTo(34, 24);
+    ctx.arc(0, 24, 34, 0, Math.PI, false);
+    ctx.closePath();
+    ctx.stroke();
 
-        if (dom.downloadModal) {
-          dom.downloadModal.addEventListener('click', (e) => {
-            if (e.target === dom.downloadModal) {
-              dom.downloadPreviewVideo.pause();
-              dom.downloadModal.classList.add('hidden');
-            }
-          });
-        }
+    ctx.beginPath();
+    ctx.moveTo(0, -24);
+    ctx.lineTo(18, -14);
+    ctx.lineTo(14, 10);
+    ctx.lineTo(-14, 10);
+    ctx.lineTo(-18, -14);
+    ctx.closePath();
+    ctx.stroke();
 
-        if (dom.btnOpenNewTab) {
-          dom.btnOpenNewTab.addEventListener('click', () => {
-            if (state.activeExportUrl) {
-              window.open(state.activeExportUrl, '_blank', 'noopener');
-            }
-          });
-        }
+    ctx.beginPath();
+    ctx.moveTo(-26, 26);
+    ctx.quadraticCurveTo(-10, 14, 0, 22);
+    ctx.quadraticCurveTo(12, 12, 26, 26);
+    ctx.lineTo(26, 36);
+    ctx.lineTo(-26, 36);
+    ctx.closePath();
+    ctx.fill();
 
-        if (dom.btnShareFile) {
-          dom.btnShareFile.addEventListener('click', async () => {
-            if (!state.activeExportBlob) return;
-            try {
-              const file = new File([state.activeExportBlob], state.activeExportFilename, {
-                type: state.activeExportMime || 'application/octet-stream'
-              });
-              if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-                await navigator.share({
-                  files: [file],
-                  title: 'Mingalabar Chiang Mai',
-                  text: state.headline
-                });
-                showToast('ဖိုင်ကို Share / Save လုပ်ပြီးပါပြီ', '📲');
-              } else if (state.activeExportUrl) {
-                window.open(state.activeExportUrl, '_blank', 'noopener');
-                showToast('Browser Tab အသစ်တွင် ဖွင့်ပေးထားပါသည် — ဖိနှိပ်ပြီး Save လုပ်ပါ', '↗️');
-              }
-            } catch (err) {
-              if (err && err.name !== 'AbortError' && state.activeExportUrl) {
-                window.open(state.activeExportUrl, '_blank', 'noopener');
-              }
-            }
-          });
-        }
+    ctx.restore();
+  }
 
-        if (dom.btnAutoFetchMain) dom.btnAutoFetchMain.addEventListener('click', autoFetchLatestNews);
-        if (dom.btnAutoFetchHeader) dom.btnAutoFetchHeader.addEventListener('click', autoFetchLatestNews);
-        if (dom.btnGeminiSearchMain) dom.btnGeminiSearchMain.addEventListener('click', runGeminiLiveNewsSearch);
-        if (dom.btnGeminiSearchHeader) dom.btnGeminiSearchHeader.addEventListener('click', runGeminiLiveNewsSearch);
-        if (dom.btnRunTopicSearch) dom.btnRunTopicSearch.addEventListener('click', runGeminiLiveNewsSearch);
-        if (dom.inputLiveSearchTopic) {
-          dom.inputLiveSearchTopic.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              runGeminiLiveNewsSearch();
-            }
-          });
-        }
+  // Main Canvas Renderer
+  function renderCard() {
+    const W = canvas.width;
+    const H = canvas.height;
+    const BURGUNDY = '#490E17';
+    const GOLD = '#C6A25A';
+    const IVORY = '#F5F3EE';
+    const CHARCOAL = '#171414';
 
-        document.querySelectorAll('.wire-filter-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.wireFilter = btn.dataset.wireFilter;
-            document.querySelectorAll('.wire-filter-btn').forEach((b) => {
-              const active = b.dataset.wireFilter === state.wireFilter;
-              b.className = `wire-filter-btn px-2.5 py-1 rounded-lg text-[10.5px] font-bold transition ${
-                active ? 'bg-[#8C6D3F] text-white' : 'bg-[#25211C] text-[#BDB4A6] hover:text-white'
-              }`;
-            });
-            renderNewsWireList();
-          });
-        });
+    ctx.fillStyle = BURGUNDY;
+    ctx.fillRect(0, 0, W, H);
 
-        document.querySelectorAll('.lang-mode-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.langMode = btn.dataset.langMode;
-            document.querySelectorAll('.lang-mode-btn').forEach((b) => {
-              const active = b.dataset.langMode === state.langMode;
-              b.className = `lang-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
-                active ? 'bg-[#8C6D3F] text-white' : 'text-[#A89F91] hover:text-white'
-              }`;
-            });
-          });
-        });
+    const headerH = Math.round(H * 0.13);
+    const footerH = state.ratio === '9:16' ? Math.round(H * 0.28) : Math.round(H * 0.29);
+    const photoY = headerH;
+    const photoH = H - headerH - footerH;
 
-        if (dom.btnSampleThai) {
-          dom.btnSampleThai.addEventListener('click', () => {
-            dom.translatorInput.value = 'ท่าอากาศยานเชียงใหม่เผยยอดผู้โดยสารพุ่งทำสถิติใหม่ 41,136 คนต่อวันหลังจบเทศกาลยี่เป็ง พร้อมเตือนผู้โดยสารเผื่อเวลาเช็กอินล่วงหน้า 2-3 ชั่วโมงในช่วงสุดสัปดาห์';
-          });
-        }
+    // 1. Render Single or Multi-Photo Collage
+    drawPhotoCollage(0, photoY, W, photoH);
 
-        if (dom.btnSampleEn) {
-          dom.btnSampleEn.addEventListener('click', () => {
-            dom.translatorInput.value = 'Thailand Transport Ministry and CAAT clarify that domestic Bangkok–Chiang Mai airfare ceiling remains 5,320 Baht per one-way trip, blaming overseas online travel agencies and ticket resellers for 30,000-Baht festival spikes.';
-          });
-        }
+    // Subtle Gradient Vignette at Bottom of Photo
+    const vignette = ctx.createLinearGradient(0, photoY + photoH - 95, 0, photoY + photoH);
+    vignette.addColorStop(0, 'rgba(73, 14, 23, 0)');
+    vignette.addColorStop(1, 'rgba(46, 7, 13, 0.85)');
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, photoY + photoH - 95, W, 95);
 
-        if (dom.btnClearTranslator) {
-          dom.btnClearTranslator.addEventListener('click', () => {
-            dom.translatorInput.value = '';
-            dom.translatorStatus.classList.add('hidden');
-          });
-        }
+    // Photo Credit Tag
+    const credit = document.getElementById('creditInput').value.trim();
+    if (credit) {
+      ctx.fillStyle = 'rgba(245, 243, 238, 0.88)';
+      ctx.font = '400 21px "Noto Sans Myanmar", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(credit, W - 36, photoY + photoH - 16);
+      ctx.textAlign = 'left';
+    }
 
-        if (dom.btnRunTranslate) {
-          dom.btnRunTranslate.addEventListener('click', runEditorialTranslation);
-        }
+    // 2. Top Header Bar
+    ctx.fillStyle = BURGUNDY;
+    ctx.fillRect(0, 0, W, headerH);
+    drawCrestLogo(78, headerH / 2 - 4, 0.92);
 
-        document.querySelectorAll('.ratio-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.ratio = btn.dataset.ratio;
-            document.querySelectorAll('.ratio-btn').forEach((b) => {
-              const active = b.dataset.ratio === state.ratio;
-              b.className = `ratio-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                active ? 'bg-[#F5F3EE] text-[#1A1815]' : 'text-[#A89F91] hover:text-white'
-              }`;
-            });
-            dom.canvasAspectWrapper.className = state.ratio === '9:16'
-              ? 'w-full max-w-[300px] transition-all duration-200'
-              : 'w-full max-w-[420px] transition-all duration-200';
-            renderPressCard();
-          });
-        });
+    ctx.fillStyle = GOLD;
+    ctx.font = '800 38px "Playfair Display", serif';
+    ctx.fillText('Mingalabar', 135, headerH / 2 - 2);
 
-        document.querySelectorAll('.align-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.align = btn.dataset.align;
-            document.querySelectorAll('.align-btn').forEach((b) => {
-              const active = b.dataset.align === state.align;
-              b.className = `align-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
-                active ? 'bg-[#8C6D3F] text-white' : 'text-[#A89F91] hover:text-white'
-              }`;
-            });
-            renderPressCard();
-          });
-        });
+    ctx.fillStyle = IVORY;
+    ctx.font = '700 25px "Playfair Display", serif';
+    ctx.fillText('CHIANG MAI', 137, headerH / 2 + 28);
 
-        document.querySelectorAll('.theme-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.themeKey = btn.dataset.theme;
-            document.querySelectorAll('.theme-btn').forEach((b) => {
-              const active = b.dataset.theme === state.themeKey;
-              b.className = `theme-btn px-2 py-2 rounded-xl border text-[11px] font-semibold text-center transition ${
-                active
-                  ? 'border-[#C6A25A] bg-[#26221C] text-[#F5F3EE]'
-                  : 'border-[#2E2A24] bg-[#141210] text-[#A89F91] hover:text-white'
-              }`;
-            });
-            renderPressCard();
-          });
-        });
+    // Category Badge
+    const badgeText = (document.getElementById('badgeInput').value.trim() || 'NEWS').toUpperCase();
+    ctx.font = '700 24px "Noto Sans Myanmar", sans-serif';
+    const badgeTextW = ctx.measureText(badgeText).width;
+    const badgeW = Math.min(380, Math.max(170, badgeTextW + 48));
+    const badgeH = 52;
+    const badgeX = W - badgeW - 40;
+    const badgeY = (headerH - badgeH) / 2;
 
-        document.querySelectorAll('.scene-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.scene = btn.dataset.scene;
-            state.customImage = null;
-            resetPhotoFraming();
-            setPhotoSourceStatus('Press Scene', false);
-            if (dom.inputAiPhotoPrompt) dom.inputAiPhotoPrompt.value = buildPhotoPromptForStory();
-            updateSceneButtons();
-            renderPressCard();
-          });
-        });
+    ctx.fillStyle = GOLD;
+    ctx.beginPath();
+    ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 12);
+    ctx.fill();
 
-        if (dom.inputPhotoUpload) {
-          dom.inputPhotoUpload.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            applyImageBlobOrFile(file, 'သတင်းဓာတ်ပုံကို Card ပေါ်သို့ ထည့်သွင်းပြီးပါပြီ');
-          });
-        }
+    ctx.fillStyle = CHARCOAL;
+    ctx.textAlign = 'center';
+    ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + 34);
+    ctx.textAlign = 'left';
 
-        if (dom.btnPasteClipboardImg) dom.btnPasteClipboardImg.addEventListener('click', pastePhotoFromClipboard);
-        if (dom.btnDownloadPhotoOnly) dom.btnDownloadPhotoOnly.addEventListener('click', downloadCleanNewsPhotoOnly);
-        if (dom.btnSyncPromptFromNews) {
-          dom.btnSyncPromptFromNews.addEventListener('click', () => {
-            dom.inputAiPhotoPrompt.value = buildPhotoPromptForStory();
-            showToast('လက်ရှိသတင်းနှင့် ကိုက်ညီသော Photo Prompt ကို ဖြည့်သွင်းပြီးပါပြီ', '✨');
-          });
-        }
-        if (dom.btnResetPhoto) {
-          dom.btnResetPhoto.addEventListener('click', () => {
-            state.customImage = null;
-            resetPhotoFraming();
-            updateSceneButtons();
-            setPhotoSourceStatus('Press Scene', false);
-            renderPressCard();
-            showToast('သတင်းဓာတ်ပုံကို မူလ Press Scene သို့ ပြန်ပြောင်းပြီးပါပြီ', '🔄');
-          });
-        }
-        if (dom.btnGenerateAiPhoto) dom.btnGenerateAiPhoto.addEventListener('click', generateAiNewsPhoto);
-        if (dom.btnLoadImageUrl) dom.btnLoadImageUrl.addEventListener('click', loadPhotoFromUrl);
+    // Gold Divider Lines
+    ctx.fillStyle = GOLD;
+    ctx.fillRect(0, headerH - 4, W, 4);
+    ctx.fillRect(0, photoY + photoH, W, 5);
 
-        if (dom.sliderPhotoZoom) {
-          dom.sliderPhotoZoom.addEventListener('input', (e) => {
-            state.photoZoom = Number(e.target.value);
-            dom.valPhotoZoom.textContent = `${state.photoZoom}%`;
-            renderPressCard();
-          });
-        }
-        if (dom.sliderPhotoPanX) {
-          dom.sliderPhotoPanX.addEventListener('input', (e) => {
-            state.photoPanX = Number(e.target.value);
-            dom.valPhotoPanX.textContent = `${state.photoPanX}`;
-            renderPressCard();
-          });
-        }
-        if (dom.sliderPhotoPanY) {
-          dom.sliderPhotoPanY.addEventListener('input', (e) => {
-            state.photoPanY = Number(e.target.value);
-            dom.valPhotoPanY.textContent = `${state.photoPanY}`;
-            renderPressCard();
-          });
-        }
+    // 3. Bottom Headline Area
+    const footerY = photoY + photoH + 5;
+    ctx.fillStyle = BURGUNDY;
+    ctx.fillRect(0, footerY, W, footerH);
 
-        window.addEventListener('paste', (e) => {
-          const items = e.clipboardData && e.clipboardData.items;
-          if (!items) return;
-          for (let i = 0; i < items.length; i++) {
-            if (items[i].type && items[i].type.startsWith('image/')) {
-              const file = items[i].getAsFile();
-              if (file) {
-                e.preventDefault();
-                applyImageBlobOrFile(file, 'Clipboard ထဲမှ ဓာတ်ပုံကို Card ပေါ်သို့ ကူးထည့်ပြီးပါပြီ');
-                break;
-              }
-            }
+    const headline = document.getElementById('headlineInput').value.trim() || 'ချင်းမိုင်သတင်း';
+    let fontSize = state.ratio === '1:1' ? 44 : 50;
+    ctx.font = `700 ${fontSize}px "Noto Sans Myanmar", sans-serif`;
+
+    let lines = wrapMyanmarText(ctx, headline, W - 96);
+    while (lines.length > 3 && fontSize > 32) {
+      fontSize -= 4;
+      ctx.font = `700 ${fontSize}px "Noto Sans Myanmar", sans-serif`;
+      lines = wrapMyanmarText(ctx, headline, W - 96);
+    }
+
+    const lineHeight = Math.round(fontSize * 1.48);
+    let textY = footerY + 68;
+    lines.slice(0, 3).forEach((line, idx) => {
+      ctx.fillStyle = idx === 0 ? IVORY : GOLD;
+      ctx.fillText(line, 48, textY);
+      textY += lineHeight;
+    });
+
+    // Bottom Date & Handle Bar
+    const dateVal = document.getElementById('dateInput').value.trim();
+    ctx.fillStyle = 'rgba(245, 243, 238, 0.72)';
+    ctx.font = '600 23px "Noto Sans Myanmar", sans-serif';
+    ctx.fillText(`📅 ${dateVal}   |   @mingalabarchiangmai`, 48, H - 34);
+  }
+
+  ['badgeInput', 'dateInput', 'headlineInput', 'creditInput'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderCard);
+  });
+
+  // Safe Image Prompt Sanitizer
+  function buildSafePhotoPrompt(rawTopic) {
+    const cleaned = (rawTopic || 'Chiang Mai Thailand city street temple lanterns')
+      .replace(/[^\x20-\x7E]/g, ' ')
+      .replace(/\b(arrest|police|crime|dead|death|blood|kill|drug|weapon|accident|crash|smoke|toxic|poison)\b/gi, 'city news')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const baseSubject = cleaned.length > 6 ? cleaned : 'Chiang Mai Thailand scenic cityscape and daily life';
+    return `Editorial documentary press photograph in Chiang Mai, Thailand depicting: ${baseSubject}. Natural daylight, realistic photojournalism, 35mm lens, sharp focus, high resolution, NO text, NO watermarks, NO logos.`;
+  }
+
+  // AI Image Generator (Adds generated photo into multi-photo tray)
+  async function generateNewsPhoto() {
+    if (!state.apiKey) {
+      keyModal.classList.add('open');
+      return setStatus('⚠️ ကျေးဇူးပြု၍ Gemini API Key အရင်ထည့်သွင်းပါ။', true);
+    }
+    if (state.images.length >= 4) {
+      return setStatus('⚠️ အများဆုံး ၄ ပုံ ပြည့်နေပါပြီ။ ပုံအဟောင်းတစ်ခု အရင်ဖျက်ပေးပါ။', true);
+    }
+    if (state.isGeneratingImg) return;
+
+    const btn = document.getElementById('genImgBtn');
+    state.isGeneratingImg = true;
+    btn.disabled = true;
+
+    try {
+      let userPrompt = document.getElementById('imgPromptInput').value.trim();
+      if (!userPrompt) {
+        setStatus('⏳ သတင်းနှင့် ကိုက်ညီသော ဓာတ်ပုံဖော်ပြချက် ပြင်ဆင်နေပါသည်...');
+        const contextText = document.getElementById('rawNewsInput').value.trim() || document.getElementById('headlineInput').value.trim();
+        const promptRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Convert this news topic into a concise, safe English photojournalism scene in Chiang Mai, Thailand (max 25 words, no text in image): "${contextText}"`
+                }]
+              }]
+            })
           }
-        });
-
-        if (dom.inputCategoryBadge) {
-          dom.inputCategoryBadge.addEventListener('input', (e) => {
-            state.categoryBadge = e.target.value;
-            renderPressCard();
-          });
-        }
-        if (dom.inputDateline) {
-          dom.inputDateline.addEventListener('input', (e) => {
-            state.dateline = e.target.value;
-            updateFacebookPostOutput();
-            renderPressCard();
-          });
-        }
-        if (dom.inputHeadline) {
-          dom.inputHeadline.addEventListener('input', (e) => {
-            state.headline = e.target.value;
-            updateFacebookPostOutput();
-            renderPressCard();
-          });
-        }
-        if (dom.inputSubDeck) {
-          dom.inputSubDeck.addEventListener('input', (e) => {
-            state.subDeck = e.target.value;
-            renderPressCard();
-          });
-        }
-
-        if (dom.sliderTitleSize) {
-          dom.sliderTitleSize.addEventListener('input', (e) => {
-            state.titleSize = Number(e.target.value);
-            dom.valTitleSize.textContent = `${state.titleSize}px`;
-            renderPressCard();
-          });
-        }
-        if (dom.sliderLineHeight) {
-          dom.sliderLineHeight.addEventListener('input', (e) => {
-            state.lineHeight = Number(e.target.value);
-            dom.valLineHeight.textContent = state.lineHeight.toFixed(2);
-            renderPressCard();
-          });
-        }
-        if (dom.sliderOffsetX) {
-          dom.sliderOffsetX.addEventListener('input', (e) => {
-            state.offsetX = Number(e.target.value);
-            dom.valOffsetX.textContent = `${state.offsetX}px`;
-            renderPressCard();
-          });
-        }
-        if (dom.sliderOffsetY) {
-          dom.sliderOffsetY.addEventListener('input', (e) => {
-            state.offsetY = Number(e.target.value);
-            dom.valOffsetY.textContent = `${state.offsetY}px`;
-            renderPressCard();
-          });
-        }
-
-        if (dom.btnResetOffsets) {
-          dom.btnResetOffsets.addEventListener('click', () => {
-            state.offsetX = 0;
-            state.offsetY = 0;
-            state.titleSize = 46;
-            state.lineHeight = 1.45;
-            dom.sliderOffsetX.value = 0;
-            dom.valOffsetX.textContent = '0px';
-            dom.sliderOffsetY.value = 0;
-            dom.valOffsetY.textContent = '0px';
-            dom.sliderTitleSize.value = 46;
-            dom.valTitleSize.textContent = '46px';
-            dom.sliderLineHeight.value = 1.45;
-            dom.valLineHeight.textContent = '1.45';
-            renderPressCard();
-            showToast('Typography Offsets များကို မူလအတိုင်း ပြန်ညှိပြီးပါပြီ', '🔄');
-          });
-        }
-
-        document.querySelectorAll('.fb-mode-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.fbMode = btn.dataset.fbMode;
-            document.querySelectorAll('.fb-mode-btn').forEach((b) => {
-              const active = b.dataset.fbMode === state.fbMode;
-              b.className = `fb-mode-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
-                active ? 'bg-[#8C6D3F] text-white' : 'text-[#A89F91] hover:text-white'
-              }`;
-            });
-            updateFacebookPostOutput();
-          });
-        });
-
-        if (dom.fbPostOutput) {
-          dom.fbPostOutput.addEventListener('input', (e) => {
-            if (dom.fbCharCount) {
-              dom.fbCharCount.textContent = `${e.target.value.length} characters • Edited`;
-            }
-          });
-        }
-
-        if (dom.btnCopyFbPost) {
-          dom.btnCopyFbPost.addEventListener('click', () => {
-            copyTextareaContent(dom.fbPostOutput, 'Facebook Post စာသားကို Copy ကူးယူပြီးပါပြီ');
-          });
-        }
-
-        if (dom.btnCopyVoiceScript) {
-          dom.btnCopyVoiceScript.addEventListener('click', () => {
-            copyTextareaContent(dom.voiceScriptInput, 'Burmese Voice Script ကို Copy ကူးယူပြီးပါပြီ');
-          });
-        }
-
-        if (dom.btnDownloadPng) dom.btnDownloadPng.addEventListener('click', downloadHdPng);
-        if (dom.btnQuickPngHeader) dom.btnQuickPngHeader.addEventListener('click', downloadHdPng);
-        if (dom.btnPlayBroadcast) dom.btnPlayBroadcast.addEventListener('click', () => startBroadcastPreview(false));
-        if (dom.btnQuickClip5s) dom.btnQuickClip5s.addEventListener('click', () => startBroadcastPreview(true, 5000));
-        if (dom.btnRecordVideo) dom.btnRecordVideo.addEventListener('click', () => startBroadcastPreview(true));
-        if (dom.btnQuickVideoHeader) dom.btnQuickVideoHeader.addEventListener('click', () => startBroadcastPreview(true));
-      }
-
-      // =========================================================================
-      // 16. INITIALIZE STUDIO SAFELY
-      // =========================================================================
-      function initStudio() {
-        try {
-          updateApiKeyBadge();
-          bindEvents();
-          loadStory(VERIFIED_STORIES[0]);
-          if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(() => renderPressCard()).catch(() => {});
-          }
-          if (dom.studioDiagBadge) {
-            dom.studioDiagBadge.textContent = '● Studio Ready (0 Errors)';
-          }
-        } catch (initErr) {
-          if (dom.studioDiagBadge) {
-            dom.studioDiagBadge.textContent = '● Recovered Mode';
-          }
+        );
+        if (promptRes.ok) {
+          const pData = await promptRes.json();
+          userPrompt = pData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+          if (userPrompt) document.getElementById('imgPromptInput').value = userPrompt;
         }
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initStudio);
+      const finalPrompt = buildSafePhotoPrompt(userPrompt);
+      const apiRatio = RATIOS[state.ratio].apiRatio;
+      let base64Data = null;
+      let mimeType = 'image/png';
+
+      setStatus('🎨 AI သတင်းဓာတ်ပုံ ဖန်တီးနေပါသည်...');
+      const res1 = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(state.apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            instances: [{ prompt: finalPrompt }],
+            parameters: { sampleCount: 1, aspectRatio: apiRatio, personGeneration: 'ALLOW_ADULT' }
+          })
+        }
+      );
+      const d1 = await res1.json();
+      if (res1.ok && d1?.predictions?.[0]?.bytesBase64Encoded) {
+        base64Data = d1.predictions[0].bytesBase64Encoded;
+        mimeType = d1.predictions[0].mimeType || 'image/png';
       } else {
-        initStudio();
+        const res2 = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: finalPrompt }] }],
+              generationConfig: { responseModalities: ['IMAGE'] }
+            })
+          }
+        );
+        const d2 = await res2.json();
+        const imgPart = (d2?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData && p.inlineData.data);
+        if (res2.ok && imgPart) {
+          base64Data = imgPart.inlineData.data;
+          mimeType = imgPart.inlineData.mimeType || 'image/png';
+        }
       }
-    })();
-  </script>
+
+      if (!base64Data) throw new Error('AI ပုံထုတ်ယူ၍ မရပါ');
+
+      const dataUrl = `data:${mimeType};base64,${base64Data}`;
+      await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          state.images.push({ img, src: dataUrl });
+          updatePhotoTray();
+          setLayout(Math.min(4, state.images.length));
+          resolve();
+        };
+        img.onerror = () => reject(new Error('Image decoding failed'));
+        img.src = dataUrl;
+      });
+
+      setStatus('✅ AI သတင်းဓာတ်ပုံ ထည့်သွင်းပြီးပါပြီ!');
+    } catch (err) {
+      setStatus(`❌ ပုံထုတ်ရာတွင် အခက်အခဲရှိပါသည်: ${err.message}`, true);
+    } finally {
+      state.isGeneratingImg = false;
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('genImgBtn').onclick = generateNewsPhoto;
+
+  // AI Burmese Editorial Translator
+  document.getElementById('translateBtn').onclick = async () => {
+    if (!state.apiKey) {
+      keyModal.classList.add('open');
+      return setStatus('⚠️ ကျေးဇူးပြု၍ Gemini API Key အရင်ထည့်သွင်းပါ။', true);
+    }
+    const raw = document.getElementById('rawNewsInput').value.trim();
+    if (!raw) return setStatus('⚠️ မူရင်းသတင်းစာသား အရင်ထည့်ပေးပါ။', true);
+
+    setStatus('✨ မြန်မာသတင်း အယ်ဒီတာဟန်ဖြင့် ပြန်ဆိုနေပါသည်...');
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `သင်သည် "Mingalabar Chiang Mai - မင်္ဂလာပါ ချင်းမိုင်" ၏ Professional News Editor ဖြစ်သည်။ အောက်ပါသတင်းကို မြန်မာဘာသာသို့ တိကျစွာ ပြန်ဆိုပြီး JSON format ဖြင့်သာ ပြန်ဖြေပါ-
+{"badge": "တိုတုတ်သော ကဏ္ဍ (ဥပမာ- မြန်မာသတင်း သို့မဟုတ် BREAKING NEWS)", "headline": "Card ပေါ်တင်ရန် ဆွဲဆောင်မှုရှိသော မြန်မာခေါင်းစဉ် (စာလုံးရေ ၁၂ လုံးခန့်)", "fb_post": "Facebook တွင် တင်ရန် ခေါင်းစဉ်၊ ဖြစ်စဉ်အပြည့်အစုံ၊ ချင်းမိုင်ရောက် မြန်မာများ သတိပြုရန်အချက်နှင့် Hashtags", "image_prompt": "Safe English photojournalism prompt describing this Chiang Mai news scene without text"}
+
+News:
+${raw}`
+              }]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || res.statusText);
+      const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+
+      if (parsed.badge) document.getElementById('badgeInput').value = parsed.badge;
+      if (parsed.headline) document.getElementById('headlineInput').value = parsed.headline;
+      if (parsed.fb_post) document.getElementById('fbCaptionOutput').value = parsed.fb_post;
+      if (parsed.image_prompt) document.getElementById('imgPromptInput').value = parsed.image_prompt;
+
+      renderCard();
+      setStatus('✅ ဘာသာပြန်ဆိုခြင်း ပြီးစီးပါပြီ။');
+    } catch (e) {
+      setStatus(`❌ ဘာသာပြန် Error: ${e.message}`, true);
+    }
+  };
+
+  // Multi-Source RSS Fetcher
+  document.getElementById('fetchRssBtn').onclick = async () => {
+    const listEl = document.getElementById('newsList');
+    listEl.innerHTML = '';
+    setStatus('🔄 ချင်းမိုင်သတင်းများ ဆွဲယူနေပါသည်...');
+    try {
+      const feedUrl = encodeURIComponent('https://www.chiangmaicitylife.com/citynews/feed/');
+      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${feedUrl}`);
+      const data = await res.json();
+      if (data.status !== 'ok') throw new Error('RSS Feed ခေါ်ယူ၍ မရပါ');
+
+      data.items.slice(0, 8).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'news-item';
+        div.textContent = `📰 ${item.title}`;
+        div.onclick = () => {
+          const cleanDesc = item.description.replace(/<[^>]*>?/gm, '').trim();
+          document.getElementById('rawNewsInput').value = `${item.title}\n\n${cleanDesc}`;
+          setStatus('✅ သတင်းရွေးချယ်ပြီးပါပြီ။');
+        };
+        listEl.appendChild(div);
+      });
+      setStatus(`✅ သတင်း ${data.items.slice(0, 8).length} ပုဒ် ရရှိပါပြီ။`);
+    } catch (e) {
+      setStatus(`❌ RSS Error: ${e.message}`, true);
+    }
+  };
+
+  // Gemini Live Search
+  document.getElementById('liveSearchBtn').onclick = async () => {
+    if (!state.apiKey) {
+      keyModal.classList.add('open');
+      return setStatus('⚠️ Gemini API Key အရင်ထည့်ပါ။', true);
+    }
+    const q = document.getElementById('searchQuery').value.trim() || 'Chiang Mai latest news today';
+    setStatus('🔍 Google Search ဖြင့် နောက်ဆုံးရသတင်း ရှာဖွေနေပါသည်...');
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Find the latest verified news about: ${q}. Summarize key facts clearly.` }] }],
+            tools: [{ google_search: {} }]
+          })
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || res.statusText);
+      document.getElementById('rawNewsInput').value = data.candidates[0].content.parts[0].text;
+      setStatus('✅ နောက်ဆုံးရသတင်း ရှာဖွေတွေ့ရှိပါပြီ။');
+    } catch (e) {
+      setStatus(`❌ Search Error: ${e.message}`, true);
+    }
+  };
+
+  // Download PNG
+  document.getElementById('downloadPngBtn').onclick = () => {
+    const link = document.createElement('a');
+    link.download = `mingalabar_cm_${state.ratio.replace(':', 'x')}_${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+    setStatus('📥 Press Card (PNG) သိမ်းဆည်းပြီးပါပြီ!');
+  };
+
+  // Copy FB Caption
+  document.getElementById('copyCaptionBtn').onclick = () => {
+    const txt = document.getElementById('fbCaptionOutput').value;
+    if (!txt) return;
+    navigator.clipboard.writeText(txt);
+    setStatus('📋 Facebook Post စာသား Copy ကူးပြီးပါပြီ!');
+  };
+
+  document.fonts.ready.then(renderCard);
+  renderCard();
+</script>
 </body>
 </html>
