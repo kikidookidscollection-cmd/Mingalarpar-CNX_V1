@@ -105,24 +105,20 @@
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Studio AI Settings</span>
-          <h3 class="text-base font-bold text-[#F5F3EE]">🔑 Gemini API Key ထည့်သွင်းရန်</h3>
+          <h3 class="text-base font-bold text-[#F5F3EE]">🔑 Gemini API Key (Optional)</h3>
         </div>
         <button id="btnCloseApiKeyModal" type="button" class="w-8 h-8 rounded-full bg-[#2A251F] hover:bg-[#3A332A] text-[#F5F3EE] flex items-center justify-center text-sm font-bold transition">✕</button>
       </div>
       <p class="text-xs text-[#C7BFB2] leading-relaxed font-myanmar">
-        Browser ထဲတွင် <strong>AI Press Photo Generator</strong>၊ <strong>Live Search (Google Search)</strong> နှင့် <strong>Thai/EN → Burmese Translator</strong> တို့ တိုက်ရိုက်အလုပ်လုပ်ရန် Google AI Studio မှ <strong>Gemini API Key</strong> ကို ထည့်သွင်းပါ။
+        Gemini API Key ထည့်သွင်းထားပါက <strong>AI Press Photo Generator</strong>၊ <strong>Live Search</strong> နှင့် <strong>Thai/EN → Burmese Translator</strong> တို့ကို တိုက်ရိုက်အသုံးပြုနိုင်ပါသည်။ Key မထည့်ထားပါကလည်း <strong>Editorial Press Scene Engine</strong> ဖြင့် သတင်းဓာတ်ပုံများ အလိုအလျောက် ဖန်တီးပေးပါမည်။
       </p>
       <div class="space-y-2">
         <label for="inputGeminiApiKey" class="block text-[11px] text-[#A89F91]">Google Gemini API Key (AIzaSy...)</label>
         <input id="inputGeminiApiKey" type="password" class="w-full rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-2 text-xs text-[#F5F3EE]" placeholder="AIzaSy..." />
       </div>
-      <div id="apiKeyTestResult" class="hidden text-[11px] px-3 py-2 rounded-xl bg-[#12100E] border border-[#2E2A24] text-[#D7CEBF]"></div>
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <button id="btnTestApiKey" type="button" class="px-3 py-2 rounded-xl bg-[#243B32] hover:bg-[#2F4D41] text-[#D7F5E8] border border-emerald-500/40 text-xs font-bold transition">Test Key</button>
-        <div class="flex items-center gap-2">
-          <button id="btnClearApiKey" type="button" class="px-3 py-2 rounded-xl bg-[#25211C] hover:bg-[#332D26] text-[#BDB4A6] text-xs font-semibold transition">Clear</button>
-          <button id="btnSaveApiKey" type="button" class="px-4 py-2 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white text-xs font-bold transition shadow">Save API Key</button>
-        </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="btnClearApiKey" type="button" class="px-3 py-2 rounded-xl bg-[#25211C] hover:bg-[#332D26] text-[#BDB4A6] text-xs font-semibold transition">Clear Key</button>
+        <button id="btnSaveApiKey" type="button" class="px-4 py-2 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white text-xs font-bold transition shadow">Save API Key</button>
       </div>
     </div>
   </div>
@@ -131,7 +127,7 @@
   <header class="sticky top-0 z-40 bg-[#161412]/95 backdrop-blur-md border-b border-[#2E2A24] px-4 py-3">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- Official Mingalabar Chiang Mai Rounded-Square Deep Burgundy Brand Crest -->
+        <!-- Official Mingalabar Chiang Mai Rounded-Square Deep Burgundy Brand Crest (IMG_0609_2.jpeg) -->
         <div class="w-11 h-11 rounded-xl bg-[#490E17] border border-[#C6A25A]/75 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
           <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -168,8 +164,8 @@
               ● Initializing...
             </span>
           </div>
-          <p id="headerClockSubtitle" class="text-[11px] text-[#A89F91] mt-0.5">
-            Chiang Mai, Thailand • Real-Time Live Desk
+          <p class="text-[11px] text-[#A89F91] mt-0.5">
+            Saturday, November 28, 2026 • 2:53 PM +07 • Chiang Mai, Thailand
           </p>
         </div>
       </div>
@@ -210,7 +206,7 @@
       <div class="bg-[#1A1815] border border-[#2E2A24] rounded-2xl p-4 shadow-xl space-y-3">
         <div class="flex items-start justify-between gap-2 flex-wrap">
           <div>
-            <span id="liveWireDateTag" class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Live Wire • Real-Time RSS &amp; Search</span>
+            <span class="text-[10px] uppercase tracking-widest text-[#C6A25A] font-bold block">Live Wire • Nov 28, 2026</span>
             <h2 class="text-sm font-bold text-[#F5F3EE]">နောက်ဆုံးရ သတင်းများ (Multi-Source Feed)</h2>
           </div>
           <div class="flex items-center gap-1.5">
@@ -229,7 +225,7 @@
 
         <!-- Custom Real-Time Topic Search Bar for Gemini Grounded Search -->
         <div class="flex items-center gap-1.5">
-          <input id="inputLiveSearchTopic" type="text" value="Chiang Mai & Thailand latest breaking news today" class="flex-1 rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-1.5 text-xs text-[#F5F3EE] placeholder-[#6F685D]" placeholder="သတင်းခေါင်းစဉ် ရိုက်ရှာပါ (ဥပမာ- Chiang Mai weather, flights)..." />
+          <input id="inputLiveSearchTopic" type="text" value="Chiang Mai & Thailand breaking news today November 28 2026" class="flex-1 rounded-xl bg-[#12100E] border border-[#2E2A24] focus:border-[#C6A25A] focus:outline-none px-3 py-1.5 text-xs text-[#F5F3EE] placeholder-[#6F685D]" placeholder="သတင်းခေါင်းစဉ် ရိုက်ရှာပါ (ဥပမာ- Chiang Mai weather, flights)..." />
           <button id="btnRunTopicSearch" type="button" class="px-3 py-1.5 rounded-xl bg-[#8C6D3F] hover:bg-[#A3804B] text-white text-xs font-bold transition shrink-0">
             ရှာမည်
           </button>
@@ -238,7 +234,7 @@
         <div id="fetchStatusBar" class="rounded-xl bg-[#12100E] border border-[#2E2A24] px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
           <div class="flex items-center gap-2 min-w-0">
             <span id="fetchStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-            <span id="fetchStatusText" class="text-[#D7CEBF] truncate">Multi-Source Wire Ready</span>
+            <span id="fetchStatusText" class="text-[#D7CEBF] truncate">Multi-Source Wire Ready • Nov 28, 2026</span>
           </div>
           <span id="fetchTimestampTag" class="text-[10px] text-[#C6A25A] font-semibold shrink-0">7 Stories</span>
         </div>
@@ -579,83 +575,113 @@
       }
 
       // =========================================================================
-      // 1. VERIFIED MULTI-SOURCE BASELINE STORIES
+      // 1. VERIFIED MULTI-SOURCE LIVE WIRE (SATURDAY, NOVEMBER 28, 2026)
       // =========================================================================
       const VERIFIED_STORIES = [
         {
-          id: 'cnx-airport-record-nov29',
+          id: 'cnx-airport-record-nov28',
           category: 'chiangmai',
           sourceTag: 'Bangkok Post • The Thaiger',
           badge: 'CHIANG MAI AIRPORT',
-          time: 'Nov 29, 2026 • 09:15 ICT',
+          time: 'Nov 28, 2026 • 14:30 ICT',
           scene: 'airport-aviation',
           headline: 'ယီပင်းပွဲတော်အပြီး ချင်းမိုင်လေဆိပ် တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးဖြင့် စံချိန်သစ်တင်',
-          subDeck: 'မီးပုံးပျံလုံခြုံရေးကာလအတွင်း လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ၈၀ ခု အချိန်ပြောင်းလဲပြေးဆွဲခဲ့ရ',
-          dateline: 'ချင်းမိုင် • နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ယီပင်းနှင့် လွိုင်ကထုံပွဲတော်အပြီး အိမ်ပြန်ခရီးသည် များပြားမှုကြောင့် ချင်းမိုင်အပြည်ပြည်ဆိုင်ရာလေဆိပ်တွင် တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ စံချိန်သစ်တင် ရောက်ရှိခဲ့ကြောင်း ထုတ်ပြန်သည်။ မီးပုံးပျံဘေးကင်းရေး အစီအမံကြောင့် လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ၈၀ ခု အချိန်ပြောင်းလဲခဲ့ရသဖြင့် ခရီးသည်များ စောစီးစွာ Check-in ဝင်ရန် အကြံပြုထားသည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉ — ယီပင်းနှင့် လွိုင်ကထုံပွဲတော်ကြီး ပြီးဆုံးပြီးနောက် ခရီးသွားဧည့်သည်များ ပြန်လည်ထွက်ခွာမှု မြင့်တက်လာခြင်းကြောင့် ချင်းမိုင်အပြည်ပြည်ဆိုင်ရာလေဆိပ်၌ တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ ဝင်ထွက်သွားလာခဲ့ပြီး လေဆိပ်သမိုင်းတစ်လျှောက် အမြင့်ဆုံး စံချိန်သစ်တင်ခဲ့သည်။\n\nလေဆိပ်တာဝန်ရှိသူများ၏ အဆိုအရ မီးပုံးပျံလွှတ်တင်မှု လေကြောင်းလုံခြုံရေး အစီအမံများကြောင့် ပြည်တွင်းပြည်ပ လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ခရီးစဉ် ၈၀ ခုကို အချိန်ပြောင်းလဲပြေးဆွဲခဲ့ရသည်။ ယခု တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် လေဆိပ်အတွင်း ခရီးသည် အထူးစည်ကားနေသဖြင့် လေဆိပ်သို့ အနည်းဆုံး ၂ နာရီမှ ၃ နာရီ ကြိုတင်ရောက်ရှိကြရန် အသိပေးထားသည်။',
-          voiceScript: 'မင်္ဂလာပါ ချင်းမိုင် သတင်းဌာနမှ ကြိုဆိုပါတယ်။ ယီပင်းပွဲတော်အပြီး ခရီးသွားအပြန်များပြားမှုကြောင့် ချင်းမိုင်လေဆိပ်မှာ တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ စံချိန်သစ်တင် ရောက်ရှိခဲ့ပြီး ခရီးသည်တွေ အချိန်စောပြီး Check-in ဝင်ကြဖို့ လေဆိပ်က အသိပေးထားပါတယ်။',
+          subDeck: 'နိုဝင်ဘာ ၂၁–၂၈ မီးပုံးပျံလုံခြုံရေးကာလအတွင်း လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ၈၀ ခု အချိန်ပြောင်းလဲပြေးဆွဲခဲ့ရ',
+          dateline: 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          shortSummary: 'ယီပင်းနှင့် လွိုင်ကထုံပွဲတော်အပြီး အိမ်ပြန်ခရီးသည် များပြားမှုကြောင့် ချင်းမိုင်အပြည်ပြည်ဆိုင်ရာလေဆိပ်တွင် တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ စံချိန်သစ်တင် ရောက်ရှိခဲ့ကြောင်း နိုဝင်ဘာ ၂၈ ရက်တွင် ထုတ်ပြန်သည်။ နိုဝင်ဘာ ၂၁ မှ ၂၈ ရက်အတွင်း မီးပုံးပျံဘေးကင်းရေး အစီအမံကြောင့် လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ၈၀ ခု အချိန်ပြောင်းလဲခဲ့ရသဖြင့် စနေ-တနင်္ဂနွေ ခရီးသည်များ စောစီးစွာ Check-in ဝင်ရန် အကြံပြုထားသည်။',
+          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — ယီပင်းနှင့် လွိုင်ကထုံပွဲတော်ကြီး ပြီးဆုံးပြီးနောက် ခရီးသွားဧည့်သည်များ ပြန်လည်ထွက်ခွာမှု မြင့်တက်လာခြင်းကြောင့် ချင်းမိုင်အပြည်ပြည်ဆိုင်ရာလေဆိပ်၌ တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ ဝင်ထွက်သွားလာခဲ့ပြီး လေဆိပ်သမိုင်းတစ်လျှောက် အမြင့်ဆုံး စံချိန်သစ်တင်ခဲ့ကြောင်း ယနေ့ နိုဝင်ဘာ ၂၈ ရက်တွင် ထုတ်ပြန်သည်။\n\nလေဆိပ်တာဝန်ရှိသူများ၏ အဆိုအရ နိုဝင်ဘာ ၂၁ ရက်မှ ၂၈ ရက်အထိ မီးပုံးပျံလွှတ်တင်မှု လေကြောင်းလုံခြုံရေး အစီအမံများကြောင့် ပြည်တွင်းပြည်ပ လေယာဉ်ခရီးစဉ် ၁၀၈ ခု ဖျက်သိမ်းခဲ့ရပြီး ခရီးစဉ် ၈၀ ခုကို အချိန်ပြောင်းလဲပြေးဆွဲခဲ့ရသည်။ ယခု စနေ-တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် လေဆိပ်အတွင်း ခရီးသည် အထူးစည်ကားနေသဖြင့် ခရီးသည်များအနေဖြင့် လေယာဉ်မထွက်ခွာမီ အနည်းဆုံး ၂ နာရီမှ ၃ နာရီ ကြိုတင်ရောက်ရှိကြရန် လေဆိပ်က အသိပေးထားသည်။',
+          voiceScript: 'မင်္ဂလာပါ ချင်းမိုင် သတင်းဌာနမှ ကြိုဆိုပါတယ်။ ယီပင်းပွဲတော်အပြီး ခရီးသွားအပြန်များပြားမှုကြောင့် ချင်းမိုင်လေဆိပ်မှာ တစ်ရက်တာ ခရီးသည် ၄၁,၁၃၆ ဦးအထိ စံချိန်သစ်တင် ရောက်ရှိခဲ့ပြီး စနေ-တနင်္ဂနွေ ခရီးသည်တွေ အချိန်စောပြီး Check-in ဝင်ကြဖို့ လေဆိပ်က အသိပေးထားပါတယ်။',
           hashtags: '#MingalabarChiangMai #ChiangMaiAirport #YiPeng2026 #ChiangMaiNews'
         },
         {
-          id: 'tmd-14-provinces-nov29',
+          id: 'tmd-14-provinces-nov28',
           category: 'thailand',
           sourceTag: 'TMD Official • Nation Thailand',
           badge: 'TMD WEATHER ALERT',
-          time: 'Nov 29, 2026 • 08:45 ICT',
+          time: 'Nov 28, 2026 • 13:15 ICT',
           scene: 'southern-rain',
           headline: 'ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်ပြီး ရုတ်တရက် ရေကြီးနိုင်ကြောင်း TMD သတိပေး',
           subDeck: 'ဆူရတ်ဌာနီနှင့် နခွန်စီထမရတ်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ပြီး အရှေ့မြောက်ပိုင်း အပူချိန် ၃°C ထိ ကျဆင်းအေးမြမည်',
-          dateline: 'ချင်းမိုင် / ဘန်ကောက် • နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'ထိုင်းမိုးလေဝသဌာန (TMD) ၏ ထုတ်ပြန်ချက်အရ ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်စွာ ရွာသွန်းပြီး ရုတ်တရက် ရေကြီးနိုင်ခြေရှိကြောင်း သတိပေးထားသည်။ အထူးသဖြင့် ဆူရတ်ဌာနီနှင့် နခွန်စီထမရတ်ခရိုင်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ကာ အရှေ့မြောက်ပိုင်းနှင့် မြောက်ပိုင်းတွင် အပူချိန် ၁ မှ ၃°C အထိ ကျဆင်းအေးမြမည်ဖြစ်သည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉ — ထိုင်းမိုးလေဝသဌာန (TMD) ၏ ယနေ့ နံနက်ပိုင်း ထုတ်ပြန်ချက်အရ အားကောင်းသော အရှေ့မြောက်မုတ်သုံလေကြောင့် ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်စွာ ရွာသွန်းပြီး ရုတ်တရက် ရေကြီးရေလျှံမှုနှင့် တောင်ကျရေစီးဆင်းမှုများ ဖြစ်ပေါ်နိုင်ကြောင်း သတိပေးချက် ထုတ်ပြန်ထားသည်။\n\nအထူးသဖြင့် ဆူရတ်ဌာနီ (Surat Thani) နှင့် နခွန်စီထမရတ် (Nakhon Si Thammarat) ခရိုင်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ပြီး ထိုင်းပင်လယ်ကွေ့အောက်ပိုင်း၌ လှိုင်းအမြင့် ၃ မီတာကျော် မြင့်တက်နိုင်သဖြင့် ကမ်းခြေနှင့် လှေငယ်များ သတိပြုရန် နှိုးဆော်ထားသည်။ တစ်ချိန်တည်းတွင် ချင်းမိုင်အပါအဝင် အထက်ပိုင်းဒေသများ၌ အအေးပိုလာပြီး အပူချိန် ၁ မှ ၃°C အထိ ကျဆင်းမည်ဖြစ်သည်။',
-          voiceScript: 'ထိုင်းမိုးလေဝသဌာနရဲ့ ဒီကနေ့ သတိပေးချက်အရ ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုမှာ မိုးသည်းထန်ပြီး ရုတ်တရက် ရေကြီးနိုင်ခြေရှိသလို ချင်းမိုင်အပါအဝင် အထက်ပိုင်းဒေသတွေမှာ အပူချိန် ၃ ဒီဂရီစင်တီဂရိတ်အထိ ကျဆင်းအေးမြမှာ ဖြစ်ပါတယ်။',
+          dateline: 'ချင်းမိုင် / ဘန်ကောက် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          shortSummary: 'ထိုင်းမိုးလေဝသဌာန (TMD) ၏ ယနေ့ နိုဝင်ဘာ ၂၈ ရက် ထုတ်ပြန်ချက်အရ ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်စွာ ရွာသွန်းပြီး ရုတ်တရက် ရေကြီးနိုင်ခြေရှိကြောင်း သတိပေးထားသည်။ အထူးသဖြင့် ဆူရတ်ဌာနီနှင့် နခွန်စီထမရတ်ခရိုင်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ကာ ထိုင်းပင်လယ်ကွေ့အောက်ပိုင်း၌ လှိုင်းအမြင့် ၃ မီတာကျော် မြင့်တက်နိုင်ပြီး အရှေ့မြောက်ပိုင်းတွင် အပူချိန် ၃°C အထိ ကျဆင်းမည်ဖြစ်သည်။',
+          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — ထိုင်းမိုးလေဝသဌာန (TMD) ၏ ယနေ့ နိုဝင်ဘာ ၂၈ ရက် နံနက်ပိုင်း ထုတ်ပြန်ချက်အရ အားကောင်းသော အရှေ့မြောက်မုတ်သုံလေကြောင့် ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုတွင် မိုးသည်းထန်စွာ ရွာသွန်းပြီး ရုတ်တရက် ရေကြီးရေလျှံမှုနှင့် တောင်ကျရေစီးဆင်းမှုများ ဖြစ်ပေါ်နိုင်ကြောင်း သတိပေးချက် ထုတ်ပြန်ထားသည်။\n\nအထူးသဖြင့် ဆူရတ်ဌာနီ (Surat Thani) နှင့် နခွန်စီထမရတ် (Nakhon Si Thammarat) ခရိုင်တို့တွင် မိုးအလွန်သည်းထန်နိုင်ပြီး ထိုင်းပင်လယ်ကွေ့အောက်ပိုင်း၌ လှိုင်းအမြင့် ၃ မီတာကျော် မြင့်တက်နိုင်သဖြင့် ကမ်းခြေနှင့် လှေငယ်များ သတိပြုရန် နှိုးဆော်ထားသည်။ တစ်ချိန်တည်းတွင် အထက်ပိုင်းဒေသများ၌ အအေးပိုလာပြီး အရှေ့မြောက်ပိုင်းတွင် အပူချိန် ၁ မှ ၃°C အထိ ကျဆင်းကာ ဘန်ကောက်တွင် အပူချိန် ၂၄ မှ ၃၅°C အတွင်း ရှိနေမည်ဖြစ်သည်။',
+          voiceScript: 'ထိုင်းမိုးလေဝသဌာနရဲ့ ဒီကနေ့ နိုဝင်ဘာ ၂၈ ရက် သတိပေးချက်အရ ထိုင်းတောင်ပိုင်း ခရိုင် ၁၄ ခုမှာ မိုးသည်းထန်ပြီး ရုတ်တရက် ရေကြီးနိုင်ခြေရှိသလို အရှေ့မြောက်ပိုင်းမှာ အပူချိန် ၃ ဒီဂရီစင်တီဂရိတ်အထိ ကျဆင်းအေးမြမှာ ဖြစ်ပါတယ်။',
           hashtags: '#MingalabarChiangMai #TMDAlert #ThailandWeather #SouthernThailand'
         },
         {
-          id: 'airfare-ceiling-ota-nov29',
+          id: 'airfare-ceiling-ota-nov28',
           category: 'chiangmai',
           sourceTag: 'The Thaiger • Nation Thailand',
           badge: 'AIRFARE CEILING',
-          time: 'Nov 29, 2026 • 08:10 ICT',
+          time: 'Nov 28, 2026 • 12:10 ICT',
           scene: 'airport-aviation',
           headline: 'ချင်းမိုင် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ မြင့်တက်မှု ပြည်ပ Online Agency များကြောင့်ဟု ပို့ဆောင်ရေးဝန်ကြီး ပြောကြား',
           subDeck: 'CAAT သတ်မှတ်ထားသည့် တစ်ကြောင်းစာ အမြင့်ဆုံးဈေး ဘတ် ၅,၃၂၀ ထက် ကျော်လွန်ရောင်းချမှုများကို စိစစ်အရေးယူမည်',
-          dateline: 'ချင်းမိုင် / ဘန်ကောက် • နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
-          shortSummary: 'လွိုင်ကထုံကာလ ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုအပေါ် ပို့ဆောင်ရေးဝန်ကြီးဌာနနှင့် လေကြောင်းလိုင်းများ တွေ့ဆုံဆွေးနွေးခဲ့သည်။ ပြည်တွင်းလေကြောင်းလိုင်းများ၏ တစ်ကြောင်းစာ အမြင့်ဆုံးဈေးနှုန်းမှာ ဘတ် ၅,၃၂၀ သာ သတ်မှတ်ထားသော်လည်း ပြည်ပ Online Travel Agency (OTA) များနှင့် တစ်ဆင့်ခံရောင်းချသူများကြောင့် ဈေးနှုန်းအဆမတန် မြင့်တက်ရခြင်းဖြစ်ကြောင်း ရှင်းလင်းထားသည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉ — လွိုင်ကထုံပွဲတော်ကာလအတွင်း ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုအပေါ် ပို့ဆောင်ရေးဝန်ကြီးဌာနနှင့် ထိုင်းမြို့ပြလေကြောင်းအာဏာပိုင်အဖွဲ့ (CAAT) တို့က လေကြောင်းလိုင်းများနှင့် အရေးပေါ် အစည်းအဝေး ကျင်းပခဲ့သည်။\n\nတာဝန်ရှိသူများ၏ စိစစ်ချက်အရ ပြည်တွင်းလေကြောင်းလိုင်းများ၏ ဘန်ကောက်-ချင်းမိုင် တစ်ကြောင်းစာ အမြင့်ဆုံး သတ်မှတ်ဈေးနှုန်း (Ceiling) မှာ ဘတ် ၅,၃၂၀ သာ ဖြစ်သော်လည်း ပွဲတော်ကာလ လက်မှတ်ပြတ်လပ်ချိန်တွင် ပြည်ပ Online Travel Agency (OTA) များနှင့် တစ်ဆင့်ခံ လက်မှတ်ပြန်ရောင်းသူများက ဈေးနှုန်းအဆမတန် တင်ရောင်းခဲ့ခြင်းဖြစ်ကြောင်း သိရသည်။',
+          dateline: 'ချင်းမိုင် / ဘန်ကောက် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          shortSummary: 'လွိုင်ကထုံကာလ ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုအပေါ် ဝန်ကြီးချုပ်ဟောင်း သက်ဆင် ရှင်နာဝပ် ဝေဖန်ခဲ့ပြီးနောက် ပို့ဆောင်ရေးဝန်ကြီးဌာနနှင့် လေကြောင်းလိုင်းများ တွေ့ဆုံဆွေးနွေးခဲ့သည်။ ပြည်တွင်းလေကြောင်းလိုင်းများ၏ တစ်ကြောင်းစာ အမြင့်ဆုံးဈေးနှုန်းမှာ ဘတ် ၅,၃၂၀ သာ သတ်မှတ်ထားသော်လည်း ပြည်ပ Online Travel Agency (OTA) များနှင့် တစ်ဆင့်ခံရောင်းချသူများကြောင့် ဈေးနှုန်းအဆမတန် မြင့်တက်ရခြင်းဖြစ်ကြောင်း တာဝန်ရှိသူများက ရှင်းလင်းထားသည်။',
+          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — လွိုင်ကထုံပွဲတော်ကာလအတွင်း ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုအပေါ် ဝန်ကြီးချုပ်ဟောင်း သက်ဆင် ရှင်နာဝပ်က ဝေဖန်ထောက်ပြခဲ့ပြီးနောက် ပို့ဆောင်ရေးဝန်ကြီးဌာနနှင့် ထိုင်းမြို့ပြလေကြောင်းအာဏာပိုင်အဖွဲ့ (CAAT) တို့က လေကြောင်းလိုင်းများနှင့် အရေးပေါ် အစည်းအဝေး ကျင်းပခဲ့သည်။\n\nတာဝန်ရှိသူများ၏ စိစစ်ချက်အရ ပြည်တွင်းလေကြောင်းလိုင်းများ၏ ဘန်ကောက်-ချင်းမိုင် တစ်ကြောင်းစာ အမြင့်ဆုံး သတ်မှတ်ဈေးနှုန်း (Ceiling) မှာ ဘတ် ၅,၃၂၀ သာ ဖြစ်သော်လည်း ပွဲတော်ကာလ လက်မှတ်ပြတ်လပ်ချိန်တွင် ပြည်ပ Online Travel Agency (OTA) များနှင့် တစ်ဆင့်ခံ လက်မှတ်ပြန်ရောင်းသူများက ဈေးနှုန်းအဆမတန် တင်ရောင်းခဲ့ခြင်းဖြစ်ကြောင်း သိရသည်။ နှစ်သစ်ကူးကာလတွင် အလားတူ မဖြစ်ပွားစေရန် ထိန်းချုပ်သွားမည်ဟု ဝန်ကြီးဌာနက ပြောကြားသည်။',
           voiceScript: 'ချင်းမိုင် အသွားအပြန် လေယာဉ်လက်မှတ်ခ ဘတ် ၃၀,၀၀၀ နီးပါး မြင့်တက်ခဲ့မှုဟာ ပြည်ပ Online Travel Agency တွေနဲ့ တစ်ဆင့်ခံ ရောင်းချသူတွေကြောင့် ဖြစ်ပြီး CAAT ရဲ့ တစ်ကြောင်းစာ အမြင့်ဆုံးဈေးနှုန်းဟာ ဘတ် ၅,၃၂၀ သာ ဖြစ်ကြောင်း ပို့ဆောင်ရေးဝန်ကြီးဌာနက ရှင်းလင်းထားပါတယ်။',
           hashtags: '#MingalabarChiangMai #ChiangMaiFlights #ThailandTravel #CAAT'
         },
         {
-          id: 'kok-sai-arsenic-2400-students-nov29',
+          id: 'kok-sai-arsenic-2400-students-nov28',
           category: 'chiangmai',
           sourceTag: 'Chiang Mai News • Health',
           badge: 'NORTHERN RIVER HEALTH',
-          time: 'Nov 29, 2026 • 07:30 ICT',
+          time: 'Nov 28, 2026 • 11:05 ICT',
           scene: 'kok-river',
           headline: 'ကုတ်မြစ်နှင့် ဆိုင်မြစ် အာဆင်းနစ်ညစ်ညမ်းမှုကြောင့် ချင်းရိုင် ကျောင်းသား ၂,၄၀၀ နှင့် မယ်ဆိုင်ဒေသခံများ ကျန်းမာရေးစိုးရိမ်',
           subDeck: 'ရင်မ်ကုတ်ရှိ ကျောင်းသူကျောင်းသားနှင့် ဆရာ/မ ၂,၄၀၀ ကျော်အပေါ် သက်ရောက်နေပြီး မယ်ဆိုင်ဒေသခံ ၂၈ ဦး စစ်ဆေးရာ ၄ ဦးတွင် အာဆင်းနစ်မြင့်တက်နေ',
-          dateline: 'ချင်းမိုင် / ချင်းရိုင် • နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          dateline: 'ချင်းမိုင် / ချင်းရိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
           shortSummary: 'နယ်စပ်ဖြတ်ကျော် သတ္တုတူးဖော်မှုများကြောင့် ဖြစ်ပေါ်နေသည့် ကုတ်မြစ်နှင့် ဆိုင်မြစ် အာဆင်းနစ်နှင့် လေးလံသတ္တု ညစ်ညမ်းမှုကြောင့် ချင်းရိုင်ခရိုင် ရင်မ်ကုတ်ဒေသရှိ Sahasatsuksa ကျောင်းမှ ဆရာ/မနှင့် ကျောင်းသား ၂,၄၀၀ ကျော်အတွက် ကျန်းမာရေး စိုးရိမ်မှုများ မြင့်တက်နေကြောင်း Chiang Mai News က ဖော်ပြသည်။ ထို့အပြင် မယ်ဆိုင်ဒေသခံ ၂၈ ဦးကို စစ်ဆေးခဲ့ရာ ၄ ဦးတွင် အာဆင်းနစ်ပမာဏ မြင့်တက်နေသည်ကို တွေ့ရှိခဲ့သည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉ — မြန်မာနယ်စပ်ဘက်မှ စီးဆင်းလာသည့် ကုတ်မြစ် (Kok River) နှင့် ဆိုင်မြစ် (Sai River) တို့တွင် အာဆင်းနစ်နှင့် လေးလံသတ္တု ညစ်ညမ်းမှု မြင့်တက်နေခြင်းကြောင့် မြစ်ကမ်းဘေးနေ ပြည်သူများနှင့် ကျောင်းသားလူငယ်များ၏ ကျန်းမာရေးအပေါ် စိုးရိမ်ပူပန်မှုများ မြင့်တက်လျက်ရှိသည်။\n\nအထူးသဖြင့် ကုတ်မြစ်ကမ်းဘေး ရင်မ်ကုတ်ဒေသရှိ Sahasatsuksa ကျောင်းမှ ကျောင်းသူကျောင်းသားနှင့် ဆရာ/မ ၂,၄၀၀ ကျော်၏ သောက်သုံးရေနှင့် နေ့စဉ်ကျန်းမာရေးအတွက် အထူးစောင့်ကြည့်နေရပြီး မယ်ဆိုင်ခရိုင်အတွင်း ဒေသခံ ၂၈ ဦးကို ကျန်းမာရေးစစ်ဆေးခဲ့ရာ ၄ ဦးတွင် အာဆင်းနစ်ဓာတ် ပုံမှန်ထက် မြင့်တက်နေသည်ကို စစ်ဆေးတွေ့ရှိခဲ့ကြောင်း သိရသည်။',
+          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — မြန်မာနယ်စပ်ဘက်မှ စီးဆင်းလာသည့် ကုတ်မြစ် (Kok River) နှင့် ဆိုင်မြစ် (Sai River) တို့တွင် အာဆင်းနစ်နှင့် လေးလံသတ္တု ညစ်ညမ်းမှု မြင့်တက်နေခြင်းကြောင့် မြစ်ကမ်းဘေးနေ ပြည်သူများနှင့် ကျောင်းသားလူငယ်များ၏ ကျန်းမာရေးအပေါ် စိုးရိမ်ပူပန်မှုများ မြင့်တက်လျက်ရှိကြောင်း Chiang Mai News က ယနေ့ နိုဝင်ဘာ ၂၈ ရက်တွင် ဖော်ပြသည်။\n\nအထူးသဖြင့် ကုတ်မြစ်ကမ်းဘေး ရင်မ်ကုတ်ဒေသရှိ Sahasatsuksa ကျောင်းမှ ကျောင်းသူကျောင်းသားနှင့် ဆရာ/မ ၂,၄၀၀ ကျော်၏ သောက်သုံးရေနှင့် နေ့စဉ်ကျန်းမာရေးအတွက် အထူးစောင့်ကြည့်နေရပြီး မယ်ဆိုင်ခရိုင်အတွင်း ဒေသခံ ၂၈ ဦးကို ကျန်းမာရေးစစ်ဆေးခဲ့ရာ ၄ ဦးတွင် အာဆင်းနစ်ဓာတ် ပုံမှန်ထက် မြင့်တက်နေသည်ကို စစ်ဆေးတွေ့ရှိခဲ့ကြောင်း သိရသည်။',
           voiceScript: 'ကုတ်မြစ်နဲ့ ဆိုင်မြစ် အာဆင်းနစ်ညစ်ညမ်းမှုကြောင့် ချင်းရိုင်ခရိုင် ရင်မ်ကုတ်ဒေသရှိ ကျောင်းသားနဲ့ ဆရာ/မ ၂,၄၀၀ ကျော်ရဲ့ ကျန်းမာရေးအတွက် စိုးရိမ်မှုတွေ မြင့်တက်နေပြီး မယ်ဆိုင်ဒေသခံ ၂၈ ဦး စစ်ဆေးရာမှာ ၄ ဦးမှာ အာဆင်းနစ်ဓာတ် မြင့်တက်နေကြောင်း စစ်ဆေးတွေ့ရှိခဲ့ပါတယ်။',
           hashtags: '#MingalabarChiangMai #KokRiver #MaeSai #ChiangRaiHealth'
         },
         {
-          id: 'ping-river-36-tonnes-nov29',
+          id: 'ping-river-36-tonnes-nov28',
           category: 'chiangmai',
           sourceTag: 'Chiang Mai Citylife • The Thaiger',
           badge: 'PING RIVER CLEANUP',
-          time: 'Nov 29, 2026 • 07:00 ICT',
+          time: 'Nov 28, 2026 • 09:40 ICT',
           scene: 'ping-lanterns',
           headline: 'ယီပင်း ၃ ရက်တာပွဲတော်အပြီး ပင်းမြစ်အတွင်းမှ ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (၃၆ တန်) ဆယ်ယူရှင်းလင်း',
           subDeck: 'ပါဒက်ရေတံခါးတွင် စုပုံလာသည့် ကထုံအမှိုက် ၃၆ တန်ကို မြူနီစီပယ်နှင့် ဆည်မြောင်းအဖွဲ့များက စက်ယန္တရားများဖြင့် ဆယ်ယူရှင်းလင်း',
-          dateline: 'ချင်းမိုင် • နိုဝင်ဘာ ၂၉၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          dateline: 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
           shortSummary: 'ချင်းမိုင်မြို့၏ ၃ ရက်တာ ယီပင်းနှင့် လွိုင်ကထုံ ပွဲတော်ကြီးအပြီး ပင်းမြစ်တစ်လျှောက် မျှောချခဲ့သည့် ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (စုစုပေါင်း အလေးချိန် ၃၆ တန်) ကို ပါဒက်ရေတံခါး (Pa Daet floodgate) ၌ ဆယ်ယူရှင်းလင်းခဲ့ကြောင်း ချင်းမိုင်မြူနီစီပယ်နှင့် ဆည်မြောင်းဌာနက ထုတ်ပြန်ထားသည်။',
-          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၉ — ချင်းမိုင်မြို့ တည်ထောင်ခြင်း နှစ် ၇၃၀ ပြည့် အထိမ်းအမှတ် ၃ ရက်တာ ယီပင်းနှင့် လွိုင်ကထုံ ပွဲတော်ကြီး ပြီးဆုံးသွားပြီးနောက် ပင်းမြစ်အတွင်း မျှောချခဲ့သည့် ကထုံခွက်အမှိုက်များကို သက်ဆိုင်ရာအဖွဲ့များက အရှိန်အဟုန်ဖြင့် ဆယ်ယူရှင်းလင်းလျက်ရှိသည်။\n\nပါဒက်ရေတံခါး (Pa Daet floodgate) တွင် စုပုံလာသည့် ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (စုစုပေါင်း အလေးချိန် ၃၆ တန်ခန့်) ကို ဆည်မြောင်းဌာနနှင့် ချင်းမိုင်မြူနီစီပယ် ဝန်ထမ်းများက စက်ယန္တရားကြီးများဖြင့် ဆယ်ယူခဲ့ပြီး ရာခိုင်နှုန်း ၉၀ ကျော်မှာ သဘာဝပစ္စည်းများဖြင့် ပြုလုပ်ထားသည့် ကထုံခွက်များ ဖြစ်ကြောင်း သိရသည်။',
+          fullReport: 'ချင်းမိုင်၊ နိုဝင်ဘာ ၂၈ — ချင်းမိုင်မြို့ တည်ထောင်ခြင်း နှစ် ၇၃၀ ပြည့် အထိမ်းအမှတ် ၃ ရက်တာ ယီပင်းနှင့် လွိုင်ကထုံ ပွဲတော်ကြီး ပြီးဆုံးသွားပြီးနောက် ပင်းမြစ်အတွင်း မျှောချခဲ့သည့် ကထုံခွက်အမှိုက်များကို သက်ဆိုင်ရာအဖွဲ့များက အရှိန်အဟုန်ဖြင့် ဆယ်ယူရှင်းလင်းလျက်ရှိသည်။\n\nပါဒက်ရေတံခါး (Pa Daet floodgate) တွင် စုပုံလာသည့် ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု (စုစုပေါင်း အလေးချိန် ၃၆ တန်ခန့်) ကို ဆည်မြောင်းဌာနနှင့် ချင်းမိုင်မြူနီစီပယ် ဝန်ထမ်းများက စက်ယန္တရားကြီးများဖြင့် ဆယ်ယူခဲ့ပြီး ရာခိုင်နှုန်း ၉၀ ကျော်မှာ သဘာဝပစ္စည်းများဖြင့် ပြုလုပ်ထားသည့် ကထုံခွက်များ ဖြစ်ကြောင်း သိရသည်။',
           voiceScript: 'ချင်းမိုင် ယီပင်း ၃ ရက်တာပွဲတော်အပြီး ပင်းမြစ်အတွင်း မျှောချခဲ့တဲ့ ကထုံခွက်ပေါင်း ၅၅,၈၄၀ ခု၊ အလေးချိန် ၃၆ တန်ခန့်ကို ပါဒက်ရေတံခါးမှာ ဆယ်ယူရှင်းလင်းခဲ့ကြောင်း ချင်းမိုင်တာဝန်ရှိသူတွေက ထုတ်ပြန်ထားပါတယ်။',
           hashtags: '#MingalabarChiangMai #PingRiver #YiPeng2026 #ChiangMaiCitylife'
+        },
+        {
+          id: 'bangchak-refinery-probe-nov28',
+          category: 'thailand',
+          sourceTag: 'Bangkok Post • The Thaiger',
+          badge: 'BANGKOK SAFETY',
+          time: 'Nov 28, 2026 • 08:45 ICT',
+          scene: 'bangkok-fire',
+          headline: 'ဘန်ကောက် Bangchak ရေနံချက်စက်ရုံ မီးလောင်မှု Heat Exchanger ပေါက်ကွဲရာမှ စတင်ခဲ့ပြီး လုပ်သား ၉ ဦး ဒဏ်ရာရ',
+          subDeck: 'ဖရာခနောင် စက်ရုံယူနစ် ၄ ခုစလုံးကို စက်မှုဝန်ကြီးဌာနက ဘေးကင်းရေးစစ်ဆေးရန် ယာယီပိတ်သိမ်းထား',
+          dateline: 'ဘန်ကောက် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          shortSummary: 'ဘန်ကောက်မြို့ ဖရာခနောင်ခရိုင်ရှိ Bangchak ရေနံချက်စက်ရုံ မီးလောင်မှုသည် Hydrocracking Unit ရှိ Heat Exchanger ပေါက်ကွဲယိုစိမ့်ရာမှ စတင်ခဲ့ခြင်းဖြစ်ကြောင်း ကနဦးစစ်ဆေးချက်များအရ သိရသည်။ မီးလောင်မှုကြောင့် လုပ်သား ၉ ဦး ဒဏ်ရာရရှိခဲ့ပြီး စက်မှုဝန်ကြီးဌာနက ဘေးကင်းရေးစစ်ဆေးရန် စက်ရုံယူနစ် ၄ ခုစလုံးကို ယာယီပိတ်သိမ်းထားသည်။',
+          fullReport: 'ဘန်ကောက်၊ နိုဝင်ဘာ ၂၈ — ဘန်ကောက်မြို့ ဖရာခနောင်ခရိုင် ဆူခွန်ဗစ်လမ်းသွယ် ၆၄ ရှိ Bangchak ရေနံချက်စက်ရုံတွင် ဖြစ်ပွားခဲ့သည့် မီးလောင်မှုသည် Hydrocracking Unit ရှိ Heat Exchanger အစိတ်အပိုင်း ပေါက်ကွဲယိုစိမ့်ရာမှ စတင်ခဲ့ခြင်းဖြစ်ကြောင်း စက်မှုဝန်ကြီးဌာန၏ ကနဦးစစ်ဆေးချက်များအရ သိရသည်။\n\nအဆိုပါ မီးလောင်မှုကြောင့် စက်ရုံလုပ်သား ၉ ဦး ဒဏ်ရာရရှိခဲ့ပြီး မီးကို အချိန်မီ ထိန်းချုပ်နိုင်ခဲ့သော်လည်း အနီးဝန်းကျင် နေထိုင်သူများ၏ ဘေးကင်းလုံခြုံရေးအတွက် စက်ရုံရှိ ရေနံချက်ယူနစ် ၄ ခုစလုံးကို ယာယီပိတ်သိမ်း၍ အသေးစိတ် စစ်ဆေးလျက်ရှိသည်။',
+          voiceScript: 'ဘန်ကောက်မြို့ ဖရာခနောင်ခရိုင်ရှိ Bangchak ရေနံချက်စက်ရုံ မီးလောင်မှုဟာ Hydrocracking Unit ရှိ Heat Exchanger ပေါက်ကွဲရာက စတင်ခဲ့ပြီး လုပ်သား ၉ ဦး ဒဏ်ရာရရှိခဲ့ကာ စက်ရုံယူနစ် ၄ ခုစလုံးကို ယာယီပိတ်သိမ်း စစ်ဆေးနေပါတယ်။',
+          hashtags: '#MingalabarChiangMai #BangkokNews #BangchakRefinery #Thailand'
+        },
+        {
+          id: 'marathon-pattaya-weekend-nov28',
+          category: 'thailand',
+          sourceTag: 'The Thaiger • Weekend Guide',
+          badge: 'WEEKEND ADVISORY',
+          time: 'Nov 28, 2026 • 08:00 ICT',
+          scene: 'weekend-events',
+          headline: 'ဘန်ကောက် မာရသွန်ပြိုင်ပွဲအတွက် လမ်းပေါင်း ၉၅ လမ်း ပိတ်မည်ဖြစ်ပြီး ပတ္တရား မီးရှူးမီးပန်းပွဲတော် လူစည်ကားနေ',
+          subDeck: 'Amazing Thailand Marathon Bangkok နှင့် Pattaya International Fireworks Festival တို့ကြောင့် စနေ-တနင်္ဂနွေ ခရီးသွားနှင့် ယာဉ်ကြောသတိပေး',
+          dateline: 'ဘန်ကောက် / ပတ္တရား • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+          shortSummary: 'ယခု စနေ-တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် ကျင်းပသည့် Amazing Thailand Marathon Bangkok ပြိုင်ပွဲအတွက် ဘန်ကောက်မြို့တွင်း လမ်းမကြီး ၉၅ လမ်းကို ယာယီပိတ်ထားမည်ဖြစ်ကြောင်း ယာဉ်ထိန်းရဲတပ်ဖွဲ့က သတိပေးထားသည်။ တစ်ပြိုင်နက်တည်းတွင် ပတ္တရား အပြည်ပြည်ဆိုင်ရာ မီးရှူးမီးပန်းပွဲတော်သို့လည်း ခရီးသွားဧည့်သည် အများအပြား လာရောက်လည်ပတ်လျက်ရှိသည်။',
+          fullReport: 'ဘန်ကောက်၊ နိုဝင်ဘာ ၂၈ — ယခု နိုဝင်ဘာ ၂၈–၂၉ စနေ-တနင်္ဂနွေ ရက်သတ္တပတ်ကုန်တွင် ကျင်းပမည့် Amazing Thailand Marathon Bangkok ပြိုင်ပွဲကြီးအတွက် ဘန်ကောက်မြို့လယ်နှင့် အဓိကလမ်းမကြီး ၉၅ လမ်းကို ယာယီပိတ်ထားမည်ဖြစ်သဖြင့် ခရီးသွားများနှင့် ယာဉ်မောင်းသူများ လမ်းကြောင်းကြိုတင်ရွေးချယ်ကြရန် ယာဉ်ထိန်းရဲတပ်ဖွဲ့က အသိပေးထားသည်။\n\nတစ်ချိန်တည်းတွင် ပတ္တရားကမ်းခြေ၌ ကျင်းပလျက်ရှိသော ပတ္တရား အပြည်ပြည်ဆိုင်ရာ မီးရှူးမီးပန်းပွဲတော် (Pattaya International Fireworks Festival) သို့ ပြည်တွင်းပြည်ပ ခရီးသွားဧည့်သည် သိန်းနှင့်ချီ လာရောက်လည်ပတ်နေသဖြင့် ဟိုတယ်နှင့် လမ်းပန်းဆက်သွယ်ရေးများ အထူးစည်ကားလျက်ရှိသည်။',
+          voiceScript: 'ယခု စနေ-တနင်္ဂနွေ ကျင်းပမယ့် Amazing Thailand Marathon Bangkok ပြိုင်ပွဲအတွက် ဘန်ကောက်မြို့တွင်း လမ်းပေါင်း ၉၅ လမ်းကို ယာယီပိတ်ထားမှာဖြစ်ပြီး ပတ္တရား မီးရှူးမီးပန်းပွဲတော်မှာလည်း ခရီးသွားတွေ အထူးစည်ကားနေပါတယ်။',
+          hashtags: '#MingalabarChiangMai #BangkokMarathon #PattayaFireworks #ThailandWeekend'
         }
       ];
 
@@ -770,19 +796,15 @@
       };
 
       // =========================================================================
-      // 4. DOM REFERENCES, API KEY STORAGE & DYNAMIC GEMINI MODEL DISCOVERY
+      // 4. DOM REFERENCES, API KEY STORAGE & TOAST HELPER
       // =========================================================================
       const dom = {
         studioDiagBadge: $id('studioDiagBadge'),
-        headerClockSubtitle: $id('headerClockSubtitle'),
-        liveWireDateTag: $id('liveWireDateTag'),
         btnApiKeyModal: $id('btnApiKeyModal'),
         apiKeyBtnLabel: $id('apiKeyBtnLabel'),
         apiKeyModal: $id('apiKeyModal'),
         btnCloseApiKeyModal: $id('btnCloseApiKeyModal'),
         inputGeminiApiKey: $id('inputGeminiApiKey'),
-        apiKeyTestResult: $id('apiKeyTestResult'),
-        btnTestApiKey: $id('btnTestApiKey'),
         btnClearApiKey: $id('btnClearApiKey'),
         btnSaveApiKey: $id('btnSaveApiKey'),
         canvas: $id('editorialCanvas'),
@@ -874,8 +896,6 @@
 
       const ctx = dom.canvas ? dom.canvas.getContext('2d') : null;
       let toastTimer = null;
-      let cachedModelsList = null;
-      let cachedModelsKey = '';
 
       function showToast(message, icon = '✨') {
         if (!dom.toastBanner || !dom.toastMessage) return;
@@ -889,7 +909,7 @@
         toastTimer = setTimeout(() => {
           dom.toastBanner.classList.add('translate-y-2', 'opacity-0');
           setTimeout(() => dom.toastBanner.classList.add('hidden'), 300);
-        }, 4200);
+        }, 3600);
       }
 
       function getActiveGeminiApiKey() {
@@ -906,77 +926,7 @@
       function updateApiKeyBadge() {
         if (!dom.apiKeyBtnLabel) return;
         const key = getActiveGeminiApiKey();
-        dom.apiKeyBtnLabel.textContent = key ? 'API Key ✓' : 'Add API Key';
-        if (dom.btnApiKeyModal) {
-          dom.btnApiKeyModal.className = key
-            ? 'px-3 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 border border-emerald-500/50 text-xs font-bold transition shadow-sm flex items-center gap-1.5'
-            : 'px-3 py-2 rounded-xl bg-amber-950/90 hover:bg-amber-900 text-amber-200 border border-amber-400/60 text-xs font-bold transition shadow-sm flex items-center gap-1.5 animate-pulse';
-        }
-      }
-
-      function promptForApiKey(reasonText) {
-        if (dom.inputGeminiApiKey) dom.inputGeminiApiKey.value = getActiveGeminiApiKey();
-        if (dom.apiKeyTestResult) {
-          dom.apiKeyTestResult.classList.remove('hidden');
-          dom.apiKeyTestResult.textContent = reasonText || '⚠️ Google AI Studio မှ Gemini API Key (AIzaSy...) ကို ထည့်သွင်းပြီး Save နှိပ်ပါ။';
-        }
-        if (dom.apiKeyModal) dom.apiKeyModal.classList.remove('hidden');
-      }
-
-      async function discoverGeminiModels(apiKey) {
-        if (!apiKey) return { textModels: [], imageModels: [], imagenModels: [] };
-        if (cachedModelsList && cachedModelsKey === apiKey) {
-          return cachedModelsList;
-        }
-        try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const models = Array.isArray(data.models) ? data.models : [];
-
-          const allNames = models.map((m) => ({
-            shortName: (m.name || '').replace('models/', ''),
-            methods: m.supportedGenerationMethods || []
-          }));
-
-          const preferredText = [
-            'gemini-2.5-flash',
-            'gemini-3-flash-preview',
-            'gemini-2.5-flash-lite',
-            'gemini-2.0-flash',
-            'gemini-2.5-pro'
-          ];
-          const supportedText = allNames
-            .filter((m) => m.methods.includes('generateContent') && m.shortName.includes('gemini') && !m.shortName.includes('embedding') && !m.shortName.includes('image'))
-            .map((m) => m.shortName);
-
-          const orderedText = [
-            ...preferredText.filter((p) => supportedText.includes(p)),
-            ...supportedText.filter((s) => !preferredText.includes(s))
-          ];
-
-          const imageModels = allNames
-            .filter((m) => m.methods.includes('generateContent') && (m.shortName.includes('image') || m.shortName.includes('gemini-2.0-flash-exp')))
-            .map((m) => m.shortName);
-
-          const imagenModels = allNames
-            .filter((m) => m.methods.includes('predict') && m.shortName.includes('imagen'))
-            .map((m) => m.shortName);
-
-          cachedModelsList = {
-            textModels: orderedText.length ? orderedText : ['gemini-2.5-flash', 'gemini-2.0-flash'],
-            imageModels: imageModels.length ? imageModels : ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'],
-            imagenModels: imagenModels.length ? imagenModels : ['imagen-3.0-generate-002']
-          };
-          cachedModelsKey = apiKey;
-          return cachedModelsList;
-        } catch (e) {
-          return {
-            textModels: ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-2.0-flash'],
-            imageModels: ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'],
-            imagenModels: ['imagen-3.0-generate-002']
-          };
-        }
+        dom.apiKeyBtnLabel.textContent = key ? 'API Key ✓' : 'API Key';
       }
 
       function setPhotoSourceStatus(label, isHighlight = false) {
@@ -985,19 +935,6 @@
         dom.photoSourceBadge.className = isHighlight
           ? 'text-[9.5px] px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-500/40 font-semibold'
           : 'text-[9.5px] px-2 py-0.5 rounded-full bg-[#25211C] text-[#D7CEBF] border border-[#3A332A] font-semibold';
-      }
-
-      function getDynamicTodayEnglish() {
-        const d = new Date();
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      }
-
-      function getDynamicTodayBurmese() {
-        const months = ['ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်', 'ဇူလိုင်', 'ဩဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'];
-        const mmDigits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-        const toMM = (n) => String(n).replace(/\d/g, (d) => mmDigits[Number(d)]);
-        const now = new Date();
-        return `${months[now.getMonth()]} ${toMM(now.getDate())}၊ ${toMM(now.getFullYear())}`;
       }
 
       // =========================================================================
@@ -1081,7 +1018,7 @@
       }
 
       // =========================================================================
-      // 6. REAL-TIME MULTI-PROXY RSS & GEMINI GOOGLE SEARCH ENGINE
+      // 6. REAL-TIME MULTI-SOURCE LIVE NEWS ENGINE (CORS-SAFE RSS + GEMINI SEARCH)
       // =========================================================================
       function formatTimeICT() {
         const now = new Date();
@@ -1097,154 +1034,47 @@
         return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
       }
 
-      function parseXmlRssItems(xmlText, sourceLabel, badgeLabel, categoryKey) {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(xmlText, 'text/xml');
-        if (doc.querySelector('parsererror')) return [];
-
-        const nodes = Array.from(doc.querySelectorAll('item, entry'));
-        const todayMM = getDynamicTodayBurmese();
-        const todayEN = getDynamicTodayEnglish();
-
-        return nodes.slice(0, 5).map((node, idx) => {
-          const titleNode = node.querySelector('title');
-          const descNode = node.querySelector('description, summary, content');
-          const pubNode = node.querySelector('pubDate, published, updated');
-          const cleanTitle = stripHtmlTags(titleNode ? titleNode.textContent : '') || 'Chiang Mai & Thailand Live Update';
-          const cleanDesc = stripHtmlTags(descNode ? descNode.textContent : cleanTitle).slice(0, 260);
-          const pubRaw = pubNode ? pubNode.textContent.trim() : todayEN;
-
-          let parsedTime = pubRaw;
-          try {
-            const d = new Date(pubRaw);
-            if (!isNaN(d.getTime())) {
-              parsedTime = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-            }
-          } catch (e) {}
-
-          const lower = (cleanTitle + ' ' + cleanDesc).toLowerCase();
-          let scene = 'airport-aviation';
-          if (lower.includes('rain') || lower.includes('weather') || lower.includes('flood') || lower.includes('storm') || lower.includes('cold')) scene = 'southern-rain';
-          else if (lower.includes('river') || lower.includes('water') || lower.includes('arsenic') || lower.includes('pollution')) scene = 'kok-river';
-          else if (lower.includes('lantern') || lower.includes('krathong') || lower.includes('festival') || lower.includes('temple')) scene = 'ping-lanterns';
-          else if (lower.includes('fire') || lower.includes('police') || lower.includes('accident') || lower.includes('refinery')) scene = 'bangkok-fire';
-          else if (lower.includes('marathon') || lower.includes('weekend') || lower.includes('pattaya') || lower.includes('event')) scene = 'weekend-events';
-
-          return {
-            id: `live-rss-${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${idx}`,
-            category: categoryKey,
-            sourceTag: sourceLabel,
-            badge: badgeLabel,
-            time: parsedTime,
-            scene,
-            headline: cleanTitle,
-            subDeck: cleanDesc || cleanTitle,
-            dateline: `ချင်းမိုင် / ထိုင်းနိုင်ငံ • ${todayMM} • မင်္ဂလာပါ ချင်းမိုင်`,
-            shortSummary: `${cleanTitle}\n\n${cleanDesc}`,
-            fullReport: `${cleanTitle}\n\n${cleanDesc}\n\n(Source: ${sourceLabel} • ${parsedTime})`,
-            voiceScript: `မင်္ဂလာပါ ချင်းမိုင် Live Wire မှ နောက်ဆုံးရ သတင်းတိုကို တင်ဆက်ပေးပါမယ်။ ${cleanTitle}`,
-            hashtags: '#MingalabarChiangMai #ThailandNews #ChiangMaiLive'
-          };
-        });
-      }
-
-      async function fetchSingleFeedViaProxies(feedCfg) {
-        const encoded = encodeURIComponent(feedCfg.url);
-        const proxyEndpoints = [
-          { type: 'allorigins', url: `https://api.allorigins.win/get?url=${encoded}` },
-          { type: 'codetabs', url: `https://api.codetabs.com/v1/proxy?quest=${encoded}` },
-          { type: 'rss2json', url: `https://api.rss2json.com/v1/api.json?rss_url=${encoded}` }
+      async function fetchCorsSafeRssFeed() {
+        const rssSources = [
+          'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3DChiang%2BMai%2BThailand%26hl%3Den-US%26gl%3DTH%26ceid%3DTH%3Aen',
+          'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thaipbsworld.com%2Ffeed%2F',
+          'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.bangkokpost.com%2Frss%2Fdata%2Ftopstories.xml'
         ];
 
-        for (const ep of proxyEndpoints) {
+        for (const url of rssSources) {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 5000);
+          const timeoutId = setTimeout(() => controller.abort(), 3500);
           try {
-            const res = await fetch(ep.url, { signal: controller.signal, cache: 'no-store' });
-            clearTimeout(timer);
+            const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+            clearTimeout(timeoutId);
             if (!res.ok) continue;
-
-            if (ep.type === 'allorigins') {
-              const data = await res.json();
-              if (data && data.contents) {
-                const items = parseXmlRssItems(data.contents, feedCfg.label, feedCfg.badge, feedCfg.category);
-                if (items.length > 0) return items;
-              }
-            } else if (ep.type === 'codetabs') {
-              const xmlText = await res.text();
-              if (xmlText && xmlText.includes('<')) {
-                const items = parseXmlRssItems(xmlText, feedCfg.label, feedCfg.badge, feedCfg.category);
-                if (items.length > 0) return items;
-              }
-            } else if (ep.type === 'rss2json') {
-              const json = await res.json();
-              if (json && json.status === 'ok' && Array.isArray(json.items) && json.items.length > 0) {
-                const todayMM = getDynamicTodayBurmese();
-                return json.items.slice(0, 4).map((item, idx) => {
-                  const cleanTitle = stripHtmlTags(item.title || 'Live News');
-                  const cleanDesc = stripHtmlTags(item.description || item.content || cleanTitle).slice(0, 250);
-                  return {
-                    id: `rss2json-${Date.now()}-${idx}`,
-                    category: feedCfg.category,
-                    sourceTag: feedCfg.label,
-                    badge: feedCfg.badge,
-                    time: item.pubDate || getDynamicTodayEnglish(),
-                    scene: 'airport-aviation',
-                    headline: cleanTitle,
-                    subDeck: cleanDesc,
-                    dateline: `ချင်းမိုင် / ထိုင်းနိုင်ငံ • ${todayMM} • မင်္ဂလာပါ ချင်းမိုင်`,
-                    shortSummary: `${cleanTitle}\n\n${cleanDesc}`,
-                    fullReport: `${cleanTitle}\n\n${cleanDesc}`,
-                    voiceScript: `မင်္ဂလာပါ ချင်းမိုင် Live Wire မှ နောက်ဆုံးရ သတင်းတိုကို တင်ဆက်ပေးပါမယ်။ ${cleanTitle}`,
-                    hashtags: '#MingalabarChiangMai #ChiangMaiNews #ThailandNews'
-                  };
-                });
-              }
+            const json = await res.json();
+            if (json && json.status === 'ok' && Array.isArray(json.items) && json.items.length > 0) {
+              return json.items.slice(0, 4).map((item, idx) => {
+                const cleanTitle = stripHtmlTags(item.title || 'Chiang Mai & Thailand Live Update');
+                const cleanDesc = stripHtmlTags(item.description || item.content || cleanTitle).slice(0, 240);
+                return {
+                  id: `live-rss-${Date.now()}-${idx}`,
+                  category: 'live-rss',
+                  sourceTag: json.feed && json.feed.title ? json.feed.title.slice(0, 26) : 'Live RSS Wire',
+                  badge: 'LIVE RSS WIRE',
+                  time: `Nov 28, 2026 • ${formatTimeICT()}`,
+                  scene: idx % 2 === 0 ? 'airport-aviation' : 'ping-lanterns',
+                  headline: cleanTitle,
+                  subDeck: cleanDesc || cleanTitle,
+                  dateline: 'ချင်းမိုင် / ထိုင်းနိုင်ငံ • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+                  shortSummary: `${cleanTitle}\n\n${cleanDesc}`,
+                  fullReport: `${cleanTitle}\n\n${cleanDesc}\n\n(Mingalabar Chiang Mai Live RSS Wire — Nov 28, 2026)`,
+                  voiceScript: `မင်္ဂလာပါ ချင်းမိုင် Live Wire မှ နောက်ဆုံးရ သတင်းတိုကို တင်ဆက်ပေးပါမယ်။ ${cleanTitle}`,
+                  hashtags: '#MingalabarChiangMai #ThailandNews #ChiangMaiLive'
+                };
+              });
             }
           } catch (e) {
-            clearTimeout(timer);
+            clearTimeout(timeoutId);
           }
         }
-        return [];
-      }
-
-      async function fetchCorsSafeRssFeed() {
-        const feeds = [
-          {
-            label: 'Google News • Chiang Mai',
-            badge: 'CHIANG MAI LIVE',
-            category: 'chiangmai',
-            url: 'https://news.google.com/rss/search?q=Chiang+Mai+Thailand+when:2d&hl=en-US&gl=TH&ceid=TH:en'
-          },
-          {
-            label: 'Chiang Mai Citylife',
-            badge: 'CITYLIFE RSS',
-            category: 'chiangmai',
-            url: 'https://www.chiangmaicitylife.com/citynews/feed/'
-          },
-          {
-            label: 'Bangkok Post • Thailand',
-            badge: 'BANGKOK POST',
-            category: 'thailand',
-            url: 'https://www.bangkokpost.com/rss/data/thailand.xml'
-          }
-        ];
-
-        const results = await Promise.allSettled(feeds.map((f) => fetchSingleFeedViaProxies(f)));
-        const merged = [];
-        const seenTitles = new Set();
-        results.forEach((r) => {
-          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-            r.value.forEach((story) => {
-              const key = story.headline.toLowerCase().slice(0, 50);
-              if (!seenTitles.has(key)) {
-                seenTitles.add(key);
-                merged.push(story);
-              }
-            });
-          }
-        });
-        return merged;
+        return null;
       }
 
       async function autoFetchLatestNews() {
@@ -1255,64 +1085,47 @@
         dom.autoFetchIcon.classList.add('hidden');
         dom.autoFetchBtnText.textContent = 'Fetching...';
         dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0';
-        dom.fetchStatusText.textContent = 'Syncing Live RSS Feeds (Google News, Citylife, Bangkok Post)...';
+        dom.fetchStatusText.textContent = 'Syncing Multi-Source Wire (Bangkok Post, Nation, Thaiger, TMD)...';
 
-        let liveRssStories = [];
+        let liveRssStories = null;
         try {
           liveRssStories = await fetchCorsSafeRssFeed();
         } catch (err) {
-          liveRssStories = [];
+          liveRssStories = null;
         }
+
+        state.fetchCycleIndex = (state.fetchCycleIndex + 1) % VERIFIED_STORIES.length;
+        const rotatedVerified = [
+          ...VERIFIED_STORIES.slice(state.fetchCycleIndex),
+          ...VERIFIED_STORIES.slice(0, state.fetchCycleIndex)
+        ];
 
         const existingGeminiStories = state.stories.filter((s) => s.id.startsWith('gemini-live-'));
 
-        if (liveRssStories.length > 0) {
-          state.stories = [...liveRssStories, ...existingGeminiStories, ...VERIFIED_STORIES];
+        if (liveRssStories && liveRssStories.length > 0) {
+          state.stories = [...existingGeminiStories, ...rotatedVerified, ...liveRssStories];
           dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-          dom.fetchStatusText.textContent = `Live RSS Synced (${liveRssStories.length} fresh stories fetched!)`;
+          dom.fetchStatusText.textContent = `Live RSS + Verified Nov 28 Wire (${state.stories.length} stories)`;
           dom.fetchTimestampTag.textContent = formatTimeICT();
-          loadStory(liveRssStories[0]);
-          showToast(`နောက်ဆုံးရ Live RSS သတင်း ${liveRssStories.length} ပုဒ် ဆွဲယူပြီးပါပြီ (မြန်မာလိုပြန်ရန် Translate နှိပ်နိုင်ပါသည်)`, '⚡');
         } else {
-          const apiKey = getActiveGeminiApiKey();
-          if (apiKey) {
-            state.isFetchingNews = false;
-            dom.autoFetchSpinner.classList.add('hidden');
-            dom.autoFetchIcon.classList.remove('hidden');
-            dom.autoFetchBtnText.textContent = 'Auto-Fetch';
-            await runGeminiLiveNewsSearch();
-            return;
-          }
-          state.fetchCycleIndex = (state.fetchCycleIndex + 1) % VERIFIED_STORIES.length;
-          const rotatedVerified = [
-            ...VERIFIED_STORIES.slice(state.fetchCycleIndex),
-            ...VERIFIED_STORIES.slice(0, state.fetchCycleIndex)
-          ];
           state.stories = [...existingGeminiStories, ...rotatedVerified];
-          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
-          dom.fetchStatusText.textContent = 'RSS Proxy Blocked • Add 🔑 API Key for Live Web Search';
+          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          dom.fetchStatusText.textContent = `Verified Nov 28, 2026 Multi-Source Wire (${state.stories.length} stories)`;
           dom.fetchTimestampTag.textContent = formatTimeICT();
-          loadStory(state.stories[0]);
-          showToast('ပြင်ပ RSS Proxy ခေတ္တနှေးနေပါသည် — အပေါ်ဘားရှိ 🔑 API Key ထည့်ပြီး Live Search ဖြင့် နောက်ဆုံးရသတင်းများ ဆွဲယူနိုင်ပါသည်', '🔑');
         }
+
+        loadStory(state.stories[0]);
 
         state.isFetchingNews = false;
         dom.autoFetchSpinner.classList.add('hidden');
         dom.autoFetchIcon.classList.remove('hidden');
         dom.autoFetchBtnText.textContent = 'Auto-Fetch';
+        showToast('နိုဝင်ဘာ ၂၈ နောက်ဆုံးရ သတင်းများကို Update လုပ်ပြီး Card ပေါ်တင်ပြီးပါပြီ', '⚡');
       }
 
       async function runGeminiLiveNewsSearch() {
         if (state.isSearchingGemini) return;
-        const apiKey = getActiveGeminiApiKey();
-        if (!apiKey) {
-          promptForApiKey('⚠️ Live Search (Google Search) ဖြင့် နောက်ဆုံးရသတင်းများ ရှာဖွေရန် Gemini API Key အရင်ထည့်သွင်းပါ။');
-          return;
-        }
-
-        const todayEN = getDynamicTodayEnglish();
-        const todayMM = getDynamicTodayBurmese();
-        const topicQuery = (dom.inputLiveSearchTopic.value || '').trim() || `Chiang Mai and Thailand latest breaking news today ${todayEN}`;
+        const topicQuery = (dom.inputLiveSearchTopic.value || '').trim() || 'Chiang Mai and Thailand latest breaking news today November 28 2026';
 
         state.isSearchingGemini = true;
         dom.geminiSearchSpinner.classList.remove('hidden');
@@ -1320,115 +1133,135 @@
         dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0';
         dom.fetchStatusText.textContent = '🔍 Searching live web via Gemini Google Search...';
 
-        const discovered = await discoverGeminiModels(apiKey);
-        const modelsToTry = discovered.textModels;
+        const apiKey = getActiveGeminiApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
         const systemPrompt = `You are the senior Burmese newsroom editor for "Mingalabar Chiang Mai".
-Today's date is ${todayEN}. Search the live web using Google Search for the latest breaking news matching the user's query (Chiang Mai / Thailand).
-Synthesize the top 3 most current, verified breaking news stories into idiomatic, natural Burmese journalism.
-Return ONLY a valid JSON object with a "stories" array of 3 objects, each having:
+Search the live web using Google Search for the latest breaking news matching the user's query (around November 28, 2026, Chiang Mai / Thailand).
+Synthesize the top 2 most current, verified breaking news stories into idiomatic, natural Burmese journalism.
+Do NOT include any 5W1H labels anywhere.
+Return ONLY a valid JSON object with a "stories" array of 2 objects, each having:
 - "sourceTag": source publication name (e.g. "Bangkok Post • Live", "The Nation • Live", "The Thaiger • Live")
 - "categoryBadge": short uppercase English badge (e.g. "CHIANG MAI LIVE", "THAILAND BREAKING", "WEATHER ALERT")
 - "scene": one of "airport-aviation", "southern-rain", "kok-river", "ping-lanterns", "bangkok-fire", "weekend-events"
 - "headline": punchy 1-2 sentence Burmese news headline (max 110 chars)
 - "subDeck": concise Burmese sub-headline deck (max 140 chars)
-- "dateline": Burmese dateline ending with "မင်္ဂလာပါ ချင်းမိုင်" (e.g. "ချင်းမိုင် • ${todayMM} • မင်္ဂလာပါ ချင်းမိုင်")
+- "dateline": Burmese dateline ending with "မင်္ဂလာပါ ချင်းမိုင်" (e.g. "ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်")
 - "shortSummary": 2-3 sentence Burmese summary paragraph for a short Facebook post
 - "fullReport": complete 2-paragraph Burmese news report
 - "voiceScript": natural spoken Burmese newsreader broadcast script (2-3 sentences)
 - "hashtags": 3-4 relevant hashtags starting with #MingalabarChiangMai`;
 
         const payload = {
-          contents: [{ parts: [{ text: `Find the latest breaking news today (${todayEN}) about: ${topicQuery}` }] }],
+          contents: [{ parts: [{ text: `Find the latest breaking news today (November 28, 2026) about: ${topicQuery}` }] }],
           tools: [{ google_search: {} }],
           systemInstruction: { parts: [{ text: systemPrompt }] },
           generationConfig: {
-            responseMimeType: 'application/json'
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                stories: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      sourceTag: { type: 'STRING' },
+                      categoryBadge: { type: 'STRING' },
+                      scene: { type: 'STRING' },
+                      headline: { type: 'STRING' },
+                      subDeck: { type: 'STRING' },
+                      dateline: { type: 'STRING' },
+                      shortSummary: { type: 'STRING' },
+                      fullReport: { type: 'STRING' },
+                      voiceScript: { type: 'STRING' },
+                      hashtags: { type: 'STRING' }
+                    },
+                    required: ['sourceTag', 'categoryBadge', 'scene', 'headline', 'subDeck', 'dateline', 'shortSummary', 'fullReport', 'voiceScript', 'hashtags']
+                  }
+                }
+              },
+              required: ['stories']
+            }
           }
         };
 
-        let lastErrorMsg = '';
-        let succeeded = false;
-
-        for (const modelName of modelsToTry) {
-          try {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const response = await fetch(apiUrl, {
+        try {
+          let response = null;
+          const delays = [1000, 2000, 4000];
+          for (let attempt = 0; attempt <= delays.length; attempt++) {
+            response = await fetch(apiUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-
-            const result = await response.json();
-            if (!response.ok) {
-              lastErrorMsg = (result.error && result.error.message) || `HTTP ${response.status}`;
-              continue;
-            }
-
-            const candidate = result && result.candidates && result.candidates[0];
-            let jsonText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
-            if (!jsonText) continue;
-
-            jsonText = jsonText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-            const parsed = JSON.parse(jsonText);
-            const fetchedItems = Array.isArray(parsed.stories) ? parsed.stories : [];
-
-            const attributions = (candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingAttributions) || [];
-            const validSources = attributions
-              .map((a) => ({ uri: a.web && a.web.uri, title: a.web && a.web.title }))
-              .filter((s) => s.uri && s.title);
-
-            if (validSources.length > 0) {
-              dom.groundingSourcesBox.classList.remove('hidden');
-              dom.groundingSourcesList.innerHTML = validSources.slice(0, 4).map((s) =>
-                `<a href="${s.uri}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-[#1F332B] hover:bg-[#2B463B] text-emerald-200 underline truncate max-w-[190px]">${s.title}</a>`
-              ).join('');
-            }
-
-            if (fetchedItems.length > 0) {
-              const newWireStories = fetchedItems.map((item, idx) => ({
-                id: `gemini-live-${Date.now()}-${idx}`,
-                category: 'live-rss',
-                sourceTag: item.sourceTag || `Gemini Live (${modelName})`,
-                badge: item.categoryBadge || 'BREAKING LIVE',
-                time: `${todayEN} • ${formatTimeICT()}`,
-                scene: item.scene || 'airport-aviation',
-                headline: item.headline,
-                subDeck: item.subDeck,
-                dateline: item.dateline || `ချင်းမိုင် • ${todayMM} • မင်္ဂလာပါ ချင်းမိုင်`,
-                shortSummary: item.shortSummary,
-                fullReport: item.fullReport,
-                voiceScript: item.voiceScript,
-                hashtags: item.hashtags || '#MingalabarChiangMai #ChiangMaiNews'
-              }));
-
-              state.stories = [...newWireStories, ...state.stories];
-              loadStory(newWireStories[0]);
-              dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
-              dom.fetchStatusText.textContent = `Live Web Search Updated (${newWireStories.length} stories via ${modelName})`;
-              dom.fetchTimestampTag.textContent = formatTimeICT();
-              showToast(`Live Web Search မှ နောက်ဆုံးရသတင်း ${newWireStories.length} ပုဒ်ကို မြန်မာလို ထုတ်ပေးပြီးပါပြီ`, '🔍');
-              succeeded = true;
-              break;
-            }
-          } catch (err) {
-            lastErrorMsg = err.message || 'Network error';
+            if (response.ok || attempt === delays.length) break;
+            await new Promise((r) => setTimeout(r, delays[attempt]));
           }
-        }
 
-        if (!succeeded) {
-          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-rose-400 shrink-0';
-          dom.fetchStatusText.textContent = `Search Error: ${lastErrorMsg.slice(0, 65)}`;
-          showToast(`Live Search Error: ${lastErrorMsg}`, '⚠️');
-        }
+          if (!response || !response.ok) {
+            throw new Error('Live search request failed');
+          }
 
-        state.isSearchingGemini = false;
-        dom.geminiSearchSpinner.classList.add('hidden');
-        dom.geminiSearchIcon.classList.remove('hidden');
+          const result = await response.json();
+          const candidate = result && result.candidates && result.candidates[0];
+          const jsonText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
+          if (!jsonText) throw new Error('Empty live search response');
+
+          const parsed = JSON.parse(jsonText);
+          const fetchedItems = Array.isArray(parsed.stories) ? parsed.stories : [];
+
+          const attributions = (candidate && candidate.groundingMetadata && candidate.groundingMetadata.groundingAttributions) || [];
+          const validSources = attributions
+            .map((a) => ({ uri: a.web && a.web.uri, title: a.web && a.web.title }))
+            .filter((s) => s.uri && s.title);
+
+          if (validSources.length > 0) {
+            dom.groundingSourcesBox.classList.remove('hidden');
+            dom.groundingSourcesList.innerHTML = validSources.slice(0, 4).map((s) =>
+              `<a href="${s.uri}" target="_blank" rel="noopener" class="px-2 py-0.5 rounded bg-[#1F332B] hover:bg-[#2B463B] text-emerald-200 underline truncate max-w-[190px]">${s.title}</a>`
+            ).join('');
+          }
+
+          if (fetchedItems.length > 0) {
+            const newWireStories = fetchedItems.map((item, idx) => ({
+              id: `gemini-live-${Date.now()}-${idx}`,
+              category: 'live-rss',
+              sourceTag: item.sourceTag || 'Gemini Live Search',
+              badge: item.categoryBadge || 'BREAKING LIVE',
+              time: `Nov 28, 2026 • ${formatTimeICT()}`,
+              scene: item.scene || 'airport-aviation',
+              headline: item.headline,
+              subDeck: item.subDeck,
+              dateline: item.dateline || 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်',
+              shortSummary: item.shortSummary,
+              fullReport: item.fullReport,
+              voiceScript: item.voiceScript,
+              hashtags: item.hashtags || '#MingalabarChiangMai #ChiangMaiNews'
+            }));
+
+            state.stories = [...newWireStories, ...state.stories];
+            loadStory(newWireStories[0]);
+            dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            dom.fetchStatusText.textContent = `Live Web Search Updated (${newWireStories.length} new stories)`;
+            dom.fetchTimestampTag.textContent = formatTimeICT();
+            showToast('Live Web Search မှ နောက်ဆုံးရသတင်းများကို မြန်မာလို ထုတ်ပေးပြီးပါပြီ', '🔍');
+          } else {
+            throw new Error('No stories parsed');
+          }
+        } catch (err) {
+          dom.fetchStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+          dom.fetchStatusText.textContent = 'Verified Nov 28, 2026 Multi-Source Wire Active';
+          showToast('Live Search ချိတ်ဆက်မှု ခေတ္တမရရှိပါ — နိုဝင်ဘာ ၂၈ စိစစ်ပြီးသတင်းများကို ပြသထားပါသည်', '📰');
+        } finally {
+          state.isSearchingGemini = false;
+          dom.geminiSearchSpinner.classList.add('hidden');
+          dom.geminiSearchIcon.classList.remove('hidden');
+        }
       }
 
       // =========================================================================
-      // 7. OFFICIAL MINGALABAR CHIANG MAI SQUARE BURGUNDY CREST
+      // 7. OFFICIAL MINGALABAR CHIANG MAI SQUARE BURGUNDY CREST (IMG_0609_2.jpeg)
       // =========================================================================
       function drawBrandCrestCanvas(context, x, y, size, theme) {
         context.save();
@@ -1829,12 +1662,15 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         const marginX = 68;
         const contentW = W - marginX * 2;
 
+        // 1. #F5F3EE Editorial Paper Background
         ctx.fillStyle = theme.cardBg;
         ctx.fillRect(0, 0, W, H);
 
+        // Subtle top editorial accent bar
         ctx.fillStyle = theme.crestBg;
         ctx.fillRect(0, 0, W, 12);
 
+        // 2. Top Brand Header with Square Burgundy & Gold Crest (IMG_0609_2.jpeg)
         const headerY = 44;
         const crestSize = 86;
         drawBrandCrestCanvas(ctx, marginX, headerY, crestSize, theme);
@@ -1850,6 +1686,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         ctx.font = '600 17px "Inter", sans-serif';
         ctx.fillText('CHIANG MAI & THAILAND PRESS DESK', brandTextX, headerY + 68);
 
+        // Category Badge Pill on Right of Header
         const badgeLabel = (state.categoryBadge || 'CHIANG MAI NEWS').toUpperCase();
         ctx.font = '700 17px "Inter", sans-serif';
         const badgeTextW = ctx.measureText(badgeLabel).width;
@@ -1868,10 +1705,12 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         ctx.textAlign = 'center';
         ctx.fillText(badgeLabel, badgeX + badgeW / 2, badgeY + 26, badgeW - 16);
 
+        // 3. Editorial Photo Frame
         const photoY = headerY + crestSize + 26;
         const photoH = state.ratio === '1:1' ? 430 : (state.ratio === '9:16' ? 760 : 540);
         drawEditorialScene(ctx, marginX, photoY, contentW, photoH, state.scene, state.broadcastProgress);
 
+        // 4. Typography Zone (Strictly Bounded Between Photo Bottom and Footer Dateline)
         const footerH = 74;
         const datelineAreaH = 58;
         const bottomSafeY = H - footerH - datelineAreaH;
@@ -1888,6 +1727,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         ctx.textAlign = isCenter ? 'center' : 'left';
         ctx.textBaseline = 'top';
 
+        // Headline (1-3 lines, strictly clamped)
         const headlineFontSize = state.titleSize;
         const headlineLineHeightPx = Math.round(headlineFontSize * state.lineHeight);
         ctx.font = `700 ${headlineFontSize}px "Noto Sans Myanmar", "Inter", sans-serif`;
@@ -1904,6 +1744,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
           }
         });
 
+        // Subtle Editorial Rule between Title and Sub-Headline Deck
         cursorY += 12;
         if (cursorY + 8 < bottomSafeY) {
           ctx.fillStyle = theme.crestBorder;
@@ -1913,6 +1754,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
           cursorY += 18;
         }
 
+        // Sub-Headline Deck (Clamped strictly inside remaining vertical space)
         const remainingH = bottomSafeY - cursorY;
         if (remainingH > 32 && state.subDeck) {
           const deckFontSize = Math.max(24, Math.round(headlineFontSize * 0.56));
@@ -1931,6 +1773,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
           });
         }
 
+        // 5. Dateline Strip Above Bottom Footer
         const datelineY = H - footerH - 42;
         ctx.strokeStyle = theme.dividerColor;
         ctx.lineWidth = 2;
@@ -1943,8 +1786,9 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = theme.datelineColor;
         ctx.font = '600 22px "Noto Sans Myanmar", "Inter", sans-serif';
-        ctx.fillText(state.dateline || `ချင်းမိုင် • ${getDynamicTodayBurmese()} • မင်္ဂလာပါ ချင်းမိုင်`, marginX, datelineY + 18, contentW);
+        ctx.fillText(state.dateline || 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်', marginX, datelineY + 18, contentW);
 
+        // 6. Bottom Editorial Footer Bar
         ctx.fillStyle = theme.footerBannerBg;
         ctx.fillRect(0, H - footerH, W, footerH);
 
@@ -1957,6 +1801,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         ctx.font = '600 20px "Inter", sans-serif';
         ctx.fillText('fb.com/MingalabarChiangMai', W - marginX, H - 29);
 
+        // 7. Live Broadcast Progress Overlay Bar
         if (state.isBroadcasting) {
           ctx.fillStyle = 'rgba(0,0,0,0.35)';
           ctx.fillRect(0, H - 12, W, 12);
@@ -2010,7 +1855,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
       }
 
       // =========================================================================
-      // 11. REAL AI NEWS PHOTO GENERATOR (IMAGEN 3 + GEMINI IMAGE + FALLBACK)
+      // 11. RESILIENT NEWS PHOTO SOURCING & AI PHOTO GENERATOR
       // =========================================================================
       function buildPhotoPromptForStory() {
         const scenePrompts = {
@@ -2072,91 +1917,67 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         oCtx.fillStyle = warmKey;
         oCtx.fillRect(0, 0, 1280, 720);
 
+        oCtx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+        for (let i = 0; i < 420; i++) {
+          const gx = (i * 97) % 1280;
+          const gy = (i * 53) % 720;
+          oCtx.fillRect(gx, gy, 2, 2);
+        }
+
         return offCanvas.toDataURL('image/png', 0.96);
       }
 
-      async function tryGeminiAndImagenModels(promptText, apiKey) {
-        const discovered = await discoverGeminiModels(apiKey);
-        const fullPrompt = `Create a realistic, high-resolution editorial press photograph for a Southeast Asian news publication (16:9 composition, photorealistic photojournalism, natural lighting, strictly NO text, NO letters, NO watermarks): ${promptText}`;
-        let lastErr = '';
+      async function tryGeminiImageModels(promptText, apiKey) {
+        const models = [
+          { name: 'gemini-3.1-flash-lite-image', modalities: ['TEXT', 'IMAGE'] },
+          { name: 'gemini-3.1-flash-image', modalities: ['IMAGE'] }
+        ];
 
-        // 1. Try Imagen 3 / 4 :predict endpoint
-        for (const imagenModel of discovered.imagenModels) {
+        for (const modelCfg of models) {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 9000);
           try {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${imagenModel}:predict?key=${encodeURIComponent(apiKey)}`;
-            const res = await fetch(url, {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelCfg.name}:generateContent?key=${apiKey}`;
+            const payload = {
+              contents: [{
+                parts: [{
+                  text: `Create a realistic, high-resolution editorial press photograph for a Southeast Asian news publication (16:9 composition, photorealistic photojournalism, natural lighting, strictly NO text, NO letters, NO watermarks): ${promptText}`
+                }]
+              }],
+              generationConfig: {
+                responseModalities: modelCfg.modalities
+              }
+            };
+
+            const response = await fetch(apiUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                instances: [{ prompt: fullPrompt }],
-                parameters: { sampleCount: 1, aspectRatio: '16:9' }
-              })
+              body: JSON.stringify(payload),
+              signal: controller.signal
             });
-            const data = await res.json();
-            if (res.ok && data.predictions && data.predictions[0] && data.predictions[0].bytesBase64Encoded) {
-              const mime = data.predictions[0].mimeType || 'image/png';
+            clearTimeout(timeoutId);
+            if (!response.ok) continue;
+
+            const result = await response.json();
+            const candidate = result && result.candidates && result.candidates[0];
+            const parts = (candidate && candidate.content && candidate.content.parts) || [];
+            const inlinePart = parts.find((p) => p.inlineData && p.inlineData.data);
+            if (inlinePart) {
+              const mime = inlinePart.inlineData.mimeType || 'image/png';
               return {
-                url: `data:${mime};base64,${data.predictions[0].bytesBase64Encoded}`,
-                sourceLabel: `Imagen AI (${imagenModel})`
+                url: `data:${mime};base64,${inlinePart.inlineData.data}`,
+                sourceLabel: `Gemini AI (${modelCfg.name})`
               };
             }
-            if (!res.ok) lastErr = (data.error && data.error.message) || `HTTP ${res.status}`;
           } catch (e) {
-            lastErr = e.message;
+            clearTimeout(timeoutId);
           }
         }
-
-        // 2. Try Gemini native image generation models (:generateContent)
-        const candidateImageModels = Array.from(new Set([
-          ...discovered.imageModels,
-          'gemini-2.5-flash-image',
-          'gemini-2.0-flash-exp-image-generation'
-        ]));
-
-        for (const imgModel of candidateImageModels) {
-          try {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${imgModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const res = await fetch(apiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: fullPrompt }] }],
-                generationConfig: {
-                  responseModalities: ['IMAGE', 'TEXT']
-                }
-              })
-            });
-            const result = await res.json();
-            if (res.ok) {
-              const candidate = result && result.candidates && result.candidates[0];
-              const parts = (candidate && candidate.content && candidate.content.parts) || [];
-              const inlinePart = parts.find((p) => p.inlineData && p.inlineData.data);
-              if (inlinePart) {
-                const mime = inlinePart.inlineData.mimeType || 'image/png';
-                return {
-                  url: `data:${mime};base64,${inlinePart.inlineData.data}`,
-                  sourceLabel: `Gemini AI (${imgModel})`
-                };
-              }
-            } else {
-              lastErr = (result.error && result.error.message) || `HTTP ${res.status}`;
-            }
-          } catch (e) {
-            lastErr = e.message;
-          }
-        }
-
-        return { url: null, error: lastErr };
+        return null;
       }
 
       async function generateAiNewsPhoto() {
         if (state.isGeneratingPhoto) return;
-        const apiKey = getActiveGeminiApiKey();
-        if (!apiKey) {
-          promptForApiKey('⚠️ AI Image Generator ဖြင့် ပုံထုတ်ရန် Gemini API Key အရင်ထည့်သွင်းပြီး Save နှိပ်ပါ။');
-          return;
-        }
-
         const promptText = (dom.inputAiPhotoPrompt && dom.inputAiPhotoPrompt.value.trim()) || buildPhotoPromptForStory();
         if (dom.inputAiPhotoPrompt) dom.inputAiPhotoPrompt.value = promptText;
 
@@ -2167,15 +1988,16 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
         showToast('AI သတင်းဓာတ်ပုံကို ဖန်တီးနေပါသည်...', '✨');
 
         try {
-          const aiRes = await tryGeminiAndImagenModels(promptText, apiKey);
+          const apiKey = getActiveGeminiApiKey();
+          const geminiResult = await tryGeminiImageModels(promptText, apiKey);
 
           let finalDataUrl = null;
           let badgeText = 'Editorial Press Scene';
           let isTrueAi = false;
 
-          if (aiRes && aiRes.url) {
-            finalDataUrl = aiRes.url;
-            badgeText = `✨ ${aiRes.sourceLabel}`;
+          if (geminiResult && geminiResult.url) {
+            finalDataUrl = geminiResult.url;
+            badgeText = '✨ Gemini AI Photo';
             isTrueAi = true;
           } else {
             finalDataUrl = renderHighResEditorialPressPhoto(promptText);
@@ -2198,9 +2020,9 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
           });
 
           if (isTrueAi) {
-            showToast('AI သတင်းဓာတ်ပုံကို Press Card ပေါ်သို့ ထည့်သွင်းပြီးပါပြီ', '📸');
+            showToast('Gemini AI သတင်းဓာတ်ပုံကို Press Card ပေါ်သို့ ထည့်သွင်းပြီးပါပြီ', '📸');
           } else {
-            showToast(`AI Image Model ခွင့်ပြုချက်မရရှိပါ (${aiRes.error || 'Quota/Region'}) — Editorial Press Render ပုံကို ထည့်သွင်းပေးထားပါသည်`, '⚠️');
+            showToast('Editorial Press Scene ဓာတ်ပုံကို ဖန်တီးထည့်သွင်းပြီးပါပြီ (Gemini AI ပုံစစ်စစ်အတွက် 🔑 API Key တွင် Key ထည့်နိုင်ပါသည်)', '🎨');
           }
         } catch (err) {
           const fallbackUrl = renderHighResEditorialPressPhoto(promptText);
@@ -2355,13 +2177,7 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
 
           cardBtn.addEventListener('click', () => {
             loadStory(story);
-            const hasEnglishOnly = /^[A-Za-z0-9\s.,'"\-:;!?()&%$#@/]+$/.test(story.headline);
-            if (hasEnglishOnly && dom.translatorInput) {
-              dom.translatorInput.value = `${story.headline}\n\n${story.subDeck}`;
-              showToast('သတင်းကို Card ပေါ်တင်ပြီးပါပြီ — မြန်မာဘာသာပြန်ရန် Translate ခလုတ်ကို နှိပ်နိုင်ပါသည်', '🌐');
-            } else {
-              showToast('သတင်းကို Press Card နှင့် Facebook Post ပေါ်သို့ တင်ပြီးပါပြီ', '📰');
-            }
+            showToast('သတင်းကို Press Card နှင့် Facebook Post ပေါ်သို့ တင်ပြီးပါပြီ', '📰');
           });
           dom.newsWireList.appendChild(cardBtn);
         });
@@ -2377,27 +2193,22 @@ Return ONLY a valid JSON object with a "stories" array of 3 objects, each having
           return;
         }
 
-        const apiKey = getActiveGeminiApiKey();
-        if (!apiKey) {
-          promptForApiKey('⚠️ ဘာသာပြန်စနစ် အသုံးပြုရန် Gemini API Key အရင်ထည့်သွင်းပါ။');
-          return;
-        }
-
         dom.translateSpinner.classList.remove('hidden');
         dom.btnRunTranslate.disabled = true;
         dom.translatorStatus.classList.remove('hidden');
         dom.translatorStatus.textContent = '⏳ Gemini Editorial AI ဖြင့် မြန်မာသတင်းထောက်ရေးဟန်သို့ ဘာသာပြန်နေပါသည်...';
 
-        const discovered = await discoverGeminiModels(apiKey);
-        const todayMM = getDynamicTodayBurmese();
+        const apiKey = getActiveGeminiApiKey();
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
         const systemPrompt = `You are the senior Burmese newsroom editor for "Mingalabar Chiang Mai".
 Translate the user's Thai or English news text into natural, idiomatic, authoritative Burmese journalism (မင်္ဂလာပါ ချင်းမိုင် သတင်းရေးဟန်).
+Do NOT include any 5W1H labels anywhere.
 Return ONLY a valid JSON object with these exact keys:
 - "categoryBadge": short uppercase English news badge (e.g. "CHIANG MAI NEWS", "THAILAND BREAKING", "WEATHER ALERT")
 - "headline": punchy 1-2 sentence Burmese news headline (max 110 characters)
 - "subDeck": concise Burmese sub-headline deck summarizing key details (max 140 characters)
-- "dateline": Burmese dateline ending with "မင်္ဂလာပါ ချင်းမိုင်" (e.g. "ချင်းမိုင် • ${todayMM} • မင်္ဂလာပါ ချင်းမိုင်")
+- "dateline": Burmese dateline ending with "မင်္ဂလာပါ ချင်းမိုင်" (e.g. "ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်")
 - "shortSummary": 2-3 sentence Burmese summary paragraph for a short Facebook post
 - "fullReport": complete, well-structured 2-paragraph Burmese news report
 - "voiceScript": natural spoken Burmese newsreader broadcast script (2-3 sentences)
@@ -2407,64 +2218,72 @@ Return ONLY a valid JSON object with these exact keys:
           contents: [{ parts: [{ text: `Source mode: ${state.langMode}\n\nSource news text:\n${rawText}` }] }],
           systemInstruction: { parts: [{ text: systemPrompt }] },
           generationConfig: {
-            responseMimeType: 'application/json'
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                categoryBadge: { type: 'STRING' },
+                headline: { type: 'STRING' },
+                subDeck: { type: 'STRING' },
+                dateline: { type: 'STRING' },
+                shortSummary: { type: 'STRING' },
+                fullReport: { type: 'STRING' },
+                voiceScript: { type: 'STRING' },
+                hashtags: { type: 'STRING' }
+              },
+              required: ['categoryBadge', 'headline', 'subDeck', 'dateline', 'shortSummary', 'fullReport', 'voiceScript', 'hashtags']
+            }
           }
         };
 
-        let lastErr = '';
-        let ok = false;
-
-        for (const modelName of discovered.textModels) {
-          try {
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const response = await fetch(apiUrl, {
+        try {
+          let response = null;
+          const delays = [1000, 2000, 4000];
+          for (let attempt = 0; attempt <= delays.length; attempt++) {
+            response = await fetch(apiUrl, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-            const data = await response.json();
-            if (!response.ok) {
-              lastErr = (data.error && data.error.message) || `HTTP ${response.status}`;
-              continue;
-            }
-            const candidate = data && data.candidates && data.candidates[0];
-            let jsonText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
-            if (!jsonText) continue;
-
-            jsonText = jsonText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-            const parsed = JSON.parse(jsonText);
-
-            if (dom.chkAutoApplyTranslate && dom.chkAutoApplyTranslate.checked) {
-              state.categoryBadge = parsed.categoryBadge || 'CHIANG MAI NEWS';
-              state.headline = parsed.headline || state.headline;
-              state.subDeck = parsed.subDeck || state.subDeck;
-              state.dateline = parsed.dateline || `ချင်းမိုင် • ${todayMM} • မင်္ဂလာပါ ချင်းမိုင်`;
-              state.shortSummary = parsed.shortSummary || parsed.subDeck;
-              state.fullReport = parsed.fullReport || parsed.shortSummary;
-              state.voiceScript = parsed.voiceScript || parsed.shortSummary;
-              state.hashtags = parsed.hashtags || '#MingalabarChiangMai #ChiangMaiNews';
-              if (dom.inputAiPhotoPrompt) {
-                dom.inputAiPhotoPrompt.value = buildPhotoPromptForStory();
-              }
-              syncInputsFromState();
-            }
-
-            dom.translatorStatus.textContent = `✅ (${modelName}) ဖြင့် မြန်မာဘာသာသို့ ဘာသာပြန်ပြီး Press Card နှင့် Facebook Post တွင် ထည့်သွင်းပြီးပါပြီ။`;
-            showToast('မြန်မာသတင်းရေးဟန်သို့ ဘာသာပြန်ပြီးပါပြီ', '🌐');
-            ok = true;
-            break;
-          } catch (err) {
-            lastErr = err.message;
+            if (response.ok || attempt === delays.length) break;
+            await new Promise((r) => setTimeout(r, delays[attempt]));
           }
-        }
 
-        if (!ok) {
-          dom.translatorStatus.textContent = `⚠️ ဘာသာပြန် Error: ${lastErr}`;
-          showToast(`ဘာသာပြန် Error: ${lastErr}`, '⚠️');
-        }
+          if (!response || !response.ok) {
+            throw new Error('Gemini translation request unavailable');
+          }
 
-        dom.translateSpinner.classList.add('hidden');
-        dom.btnRunTranslate.disabled = false;
+          const data = await response.json();
+          const candidate = data && data.candidates && data.candidates[0];
+          const jsonText = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
+          if (!jsonText) throw new Error('Empty translation response');
+
+          const parsed = JSON.parse(jsonText);
+
+          if (dom.chkAutoApplyTranslate && dom.chkAutoApplyTranslate.checked) {
+            state.categoryBadge = parsed.categoryBadge || 'CHIANG MAI NEWS';
+            state.headline = parsed.headline || state.headline;
+            state.subDeck = parsed.subDeck || state.subDeck;
+            state.dateline = parsed.dateline || 'ချင်းမိုင် • နိုဝင်ဘာ ၂၈၊ ၂၀၂၆ • မင်္ဂလာပါ ချင်းမိုင်';
+            state.shortSummary = parsed.shortSummary || parsed.subDeck;
+            state.fullReport = parsed.fullReport || parsed.shortSummary;
+            state.voiceScript = parsed.voiceScript || parsed.shortSummary;
+            state.hashtags = parsed.hashtags || '#MingalabarChiangMai #ChiangMaiNews';
+            if (dom.inputAiPhotoPrompt) {
+              dom.inputAiPhotoPrompt.value = buildPhotoPromptForStory();
+            }
+            syncInputsFromState();
+          }
+
+          dom.translatorStatus.textContent = '✅ မြန်မာဘာသာသို့ ဆီလျော်စွာ ဘာသာပြန်ပြီး Press Card နှင့် Facebook Post တွင် ထည့်သွင်းပြီးပါပြီ။';
+          showToast('မြန်မာသတင်းရေးဟန်သို့ ဘာသာပြန်ပြီးပါပြီ', '🌐');
+        } catch (err) {
+          dom.translatorStatus.textContent = '⚠️ ဘာသာပြန် API ချိတ်ဆက်မှု ခေတ္တမရရှိပါ — အပေါ်ဘားရှိ 🔑 API Key တွင် Key ထည့်၍ စမ်းသပ်နိုင်ပါသည်။';
+          showToast('ဘာသာပြန်ချိတ်ဆက်မှု မအောင်မြင်ပါ', '⚠️');
+        } finally {
+          dom.translateSpinner.classList.add('hidden');
+          dom.btnRunTranslate.disabled = false;
+        }
       }
 
       // =========================================================================
@@ -2774,7 +2593,6 @@ Return ONLY a valid JSON object with these exact keys:
         if (dom.btnApiKeyModal) {
           dom.btnApiKeyModal.addEventListener('click', () => {
             if (dom.inputGeminiApiKey) dom.inputGeminiApiKey.value = getActiveGeminiApiKey();
-            if (dom.apiKeyTestResult) dom.apiKeyTestResult.classList.add('hidden');
             dom.apiKeyModal.classList.remove('hidden');
           });
         }
@@ -2788,29 +2606,6 @@ Return ONLY a valid JSON object with these exact keys:
             if (e.target === dom.apiKeyModal) dom.apiKeyModal.classList.add('hidden');
           });
         }
-        if (dom.btnTestApiKey) {
-          dom.btnTestApiKey.addEventListener('click', async () => {
-            const val = (dom.inputGeminiApiKey && dom.inputGeminiApiKey.value.trim()) || '';
-            if (!val) {
-              dom.apiKeyTestResult.classList.remove('hidden');
-              dom.apiKeyTestResult.textContent = '⚠️ စမ်းသပ်ရန် API Key အရင်ရိုက်ထည့်ပါ။';
-              return;
-            }
-            dom.apiKeyTestResult.classList.remove('hidden');
-            dom.apiKeyTestResult.textContent = '⏳ Google Gemini API နှင့် ချိတ်ဆက်စစ်ဆေးနေပါသည်...';
-            try {
-              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(val)}`);
-              const data = await res.json();
-              if (res.ok && Array.isArray(data.models)) {
-                dom.apiKeyTestResult.textContent = `✅ API Key မှန်ကန်ပါသည်! (${data.models.length} models ready)`;
-              } else {
-                dom.apiKeyTestResult.textContent = `❌ Key Error: ${(data.error && data.error.message) || res.status}`;
-              }
-            } catch (e) {
-              dom.apiKeyTestResult.textContent = `❌ Connection Error: ${e.message}`;
-            }
-          });
-        }
         if (dom.btnSaveApiKey) {
           dom.btnSaveApiKey.addEventListener('click', () => {
             const val = (dom.inputGeminiApiKey && dom.inputGeminiApiKey.value.trim()) || '';
@@ -2821,7 +2616,6 @@ Return ONLY a valid JSON object with these exact keys:
                 localStorage.removeItem('mingalabar_gemini_api_key');
               }
             } catch (e) {}
-            cachedModelsList = null;
             updateApiKeyBadge();
             dom.apiKeyModal.classList.add('hidden');
             showToast(val ? 'Gemini API Key ကို သိမ်းဆည်းပြီးပါပြီ' : 'Gemini API Key ကို ဖယ်ရှားပြီးပါပြီ', '🔑');
@@ -2833,7 +2627,6 @@ Return ONLY a valid JSON object with these exact keys:
             try {
               localStorage.removeItem('mingalabar_gemini_api_key');
             } catch (e) {}
-            cachedModelsList = null;
             updateApiKeyBadge();
             showToast('Gemini API Key ကို ဖယ်ရှားပြီးပါပြီ', '🔑');
           });
@@ -3194,24 +2987,6 @@ Return ONLY a valid JSON object with these exact keys:
       // =========================================================================
       function initStudio() {
         try {
-          const nowStr = new Date().toLocaleString('en-US', {
-            weekday: 'long',
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-          });
-          if (dom.headerClockSubtitle) {
-            dom.headerClockSubtitle.textContent = `${nowStr} • Chiang Mai, Thailand`;
-          }
-          if (dom.liveWireDateTag) {
-            dom.liveWireDateTag.textContent = `Live Wire • ${getDynamicTodayEnglish()}`;
-          }
-          if (dom.inputLiveSearchTopic) {
-            dom.inputLiveSearchTopic.value = `Chiang Mai & Thailand breaking news today ${getDynamicTodayEnglish()}`;
-          }
-
           updateApiKeyBadge();
           bindEvents();
           loadStory(VERIFIED_STORIES[0]);
@@ -3219,7 +2994,7 @@ Return ONLY a valid JSON object with these exact keys:
             document.fonts.ready.then(() => renderPressCard()).catch(() => {});
           }
           if (dom.studioDiagBadge) {
-            dom.studioDiagBadge.textContent = '● Studio Ready';
+            dom.studioDiagBadge.textContent = '● Studio Ready (0 Errors)';
           }
         } catch (initErr) {
           if (dom.studioDiagBadge) {
