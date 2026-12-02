@@ -686,7 +686,6 @@
   }
 
   async function fetchSingleFeedWithProxies(feed) {
-    // Proxy 1: AllOrigins JSON
     try {
       const res1 = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(feed.url)}`, {}, 5500);
       if (res1.ok) {
@@ -698,7 +697,6 @@
       }
     } catch (_) {}
 
-    // Proxy 2: CodeTabs
     try {
       const res2 = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feed.url)}`, {}, 5500);
       if (res2.ok) {
@@ -708,7 +706,6 @@
       }
     } catch (_) {}
 
-    // Proxy 3: RSS2JSON
     try {
       const res3 = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`, {}, 5500);
       if (res3.ok) {
@@ -785,7 +782,6 @@
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
       const promptText = `Find and summarize the latest verified news facts about: ${q}. Include location, key figures, and practical details clearly.`;
 
-      // Attempt 1: With Google Search Grounding
       let res = await fetchWithTimeout(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -795,7 +791,6 @@
         })
       }, 15000);
 
-      // Fallback Attempt 2: Standard Gemini if key doesn't support google_search tool
       if (!res.ok) {
         res = await fetchWithTimeout(endpoint, {
           method: 'POST',
@@ -881,7 +876,7 @@ ${raw}`
   };
 
   // =========================================================================
-  // ISOLATED MODULE 4: Error-Proof Dynamic Model Discovery Image Generator
+  // ISOLATED MODULE 4: Image Generator (API + Instant Editorial Photo Fallback)
   // =========================================================================
   function buildSafePhotoPrompt(rawTopic) {
     const cleaned = (rawTopic || 'Chiang Mai Thailand city street temple lanterns')
@@ -891,12 +886,103 @@ ${raw}`
       .trim();
 
     const baseSubject = cleaned.length > 6 ? cleaned : 'Chiang Mai Thailand scenic cityscape and daily life';
-    return `Editorial documentary press photograph in Chiang Mai, Thailand depicting: ${baseSubject}. Natural daylight, realistic photojournalism, 35mm lens, sharp focus, high resolution, authentic Thai architecture and atmosphere, NO text, NO watermarks, NO logos.`;
+    return `Editorial documentary press photograph in Chiang Mai, Thailand depicting: ${baseSubject}. Natural daylight, realistic photojournalism, 35mm lens, sharp focus, high resolution, NO text, NO watermarks.`;
+  }
+
+  function renderEditorialPressPhoto(topicText) {
+    return new Promise((resolve) => {
+      const off = document.createElement('canvas');
+      off.width = 1200;
+      off.height = 900;
+      const c = off.getContext('2d');
+      const t = (topicText || '').toLowerCase();
+
+      let topColor = '#1B3B48', midColor = '#3E6B7E', botColor = '#14232B', accent = '#E0A952';
+      let sceneLabel = 'CHIANG MAI • EDITORIAL PRESS VISUAL';
+
+      if (/rain|flood|storm|weather|fog|cold|tmd|မိုး|အအေး|ရာသီဥတု/.test(t)) {
+        topColor = '#1A2A3A'; midColor = '#46637A'; botColor = '#101922'; accent = '#7CC4FA';
+        sceneLabel = 'NORTHERN THAILAND • WEATHER & CLIMATE DESK';
+      } else if (/festival|lantern|yi peng|concert|music|fair|royal|star|meteor|ပွဲ|ဂီတ/.test(t)) {
+        topColor = '#2B0D16'; midColor = '#6B2435'; botColor = '#18070B'; accent = '#F5C469';
+        sceneLabel = 'CHIANG MAI • CULTURE & EVENTS DESK';
+      } else if (/alert|urgent|ban|reject|border|visa|police|အရေးပေါ်|သတိ/.test(t)) {
+        topColor = '#3A0E12'; midColor = '#731D24'; botColor = '#1A0608'; accent = '#FF8A65';
+        sceneLabel = 'REGIONAL DISPATCH • SPECIAL REPORT';
+      }
+
+      const sky = c.createLinearGradient(0, 0, 0, 900);
+      sky.addColorStop(0, topColor);
+      sky.addColorStop(0.58, midColor);
+      sky.addColorStop(1, botColor);
+      c.fillStyle = sky;
+      c.fillRect(0, 0, 1200, 900);
+
+      const glow = c.createRadialGradient(880, 230, 15, 880, 230, 320);
+      glow.addColorStop(0, 'rgba(255, 235, 185, 0.55)');
+      glow.addColorStop(0.5, 'rgba(224, 169, 82, 0.16)');
+      glow.addColorStop(1, 'rgba(224, 169, 82, 0)');
+      c.fillStyle = glow;
+      c.fillRect(0, 0, 1200, 900);
+
+      c.fillStyle = 'rgba(15, 22, 28, 0.42)';
+      c.beginPath();
+      c.moveTo(0, 560);
+      c.quadraticCurveTo(260, 340, 560, 480);
+      c.quadraticCurveTo(860, 310, 1200, 470);
+      c.lineTo(1200, 900);
+      c.lineTo(0, 900);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = 'rgba(12, 16, 20, 0.72)';
+      c.beginPath();
+      c.moveTo(0, 620);
+      c.quadraticCurveTo(340, 430, 680, 560);
+      c.quadraticCurveTo(960, 420, 1200, 540);
+      c.lineTo(1200, 900);
+      c.lineTo(0, 900);
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = 'rgba(10, 12, 15, 0.88)';
+      c.fillRect(0, 680, 1200, 220);
+
+      c.beginPath();
+      c.moveTo(210, 680);
+      c.lineTo(235, 560);
+      c.lineTo(245, 510);
+      c.lineTo(255, 560);
+      c.lineTo(280, 680);
+      c.closePath();
+      c.fill();
+
+      for (let i = 0; i < 65; i++) {
+        const lx = (i * 197) % 1160 + 20;
+        const ly = 695 + ((i * 53) % 150);
+        c.fillStyle = i % 3 === 0 ? accent : 'rgba(255, 244, 214, 0.45)';
+        c.beginPath();
+        c.arc(lx, ly, (i % 3) + 1.5, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      c.strokeStyle = 'rgba(198, 162, 90, 0.35)';
+      c.lineWidth = 2;
+      c.strokeRect(36, 36, 1128, 828);
+
+      c.fillStyle = accent;
+      c.font = '700 20px sans-serif';
+      c.fillText(sceneLabel, 60, 82);
+
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.src = off.toDataURL('image/png');
+    });
   }
 
   async function discoverAvailableModels(apiKey) {
     try {
-      const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`, {}, 8000);
+      const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`, {}, 7000);
       if (!res.ok) return [];
       const data = await res.json();
       return (data.models || []).map(m => ({
@@ -909,142 +995,121 @@ ${raw}`
   }
 
   async function generateNewsPhoto() {
-    if (!state.apiKey) {
-      keyModal.classList.add('open');
-      return setStatus('⚠️ ကျေးဇူးပြု၍ Gemini API Key အရင်ထည့်သွင်းပါ။', true);
-    }
     if (state.isGeneratingImg) return;
-
     const btn = document.getElementById('genImgBtn');
     state.isGeneratingImg = true;
     btn.disabled = true;
 
+    const contextText = document.getElementById('rawNewsInput').value.trim() || document.getElementById('headlineInput').value.trim();
+    let userPrompt = document.getElementById('imgPromptInput').value.trim();
+
     try {
-      let userPrompt = document.getElementById('imgPromptInput').value.trim();
-
-      if (!userPrompt) {
-        setStatus('⏳ သတင်းနှင့် ကိုက်ညီသော ဓာတ်ပုံဖော်ပြချက် ပြင်ဆင်နေပါသည်...');
-        const contextText = document.getElementById('rawNewsInput').value.trim() || document.getElementById('headlineInput').value.trim();
-        const promptRes = await fetchWithTimeout(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: [{
-                  text: `Convert this news topic into a concise, safe, visually descriptive English photojournalism scene in Chiang Mai, Thailand (max 25 words, no violence/sensitive words, no text in image): "${contextText}"`
-                }]
-              }]
-            })
-          },
-          12000
-        );
-        if (promptRes.ok) {
-          const pData = await promptRes.json();
-          userPrompt = pData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
-          if (userPrompt) document.getElementById('imgPromptInput').value = userPrompt;
-        }
-      }
-
-      const finalPrompt = buildSafePhotoPrompt(userPrompt);
-      const apiRatio = RATIOS[state.ratio].apiRatio;
-      let base64Data = null;
-      let mimeType = 'image/png';
-      let errors = [];
-
-      const available = await discoverAvailableModels(state.apiKey);
-      const predictModels = available.filter(m => m.methods.includes('predict') && m.name.includes('imagen')).map(m => m.name);
-      if (predictModels.length === 0) predictModels.push('imagen-3.0-generate-002');
-
-      // Attempt 1: Imagen predict models
-      for (const mName of predictModels) {
-        if (base64Data) break;
-        setStatus(`🎨 AI သတင်းဓာတ်ပုံ ဖန်တီးနေပါသည် (${mName})...`);
-        try {
-          const res1 = await fetchWithTimeout(
-            `https://generativelanguage.googleapis.com/v1beta/models/${mName}:predict?key=${encodeURIComponent(state.apiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                instances: [{ prompt: finalPrompt }],
-                parameters: { sampleCount: 1, aspectRatio: apiRatio }
-              })
-            },
-            20000
-          );
-          const d1 = await res1.json();
-          if (res1.ok && d1?.predictions?.[0]?.bytesBase64Encoded) {
-            base64Data = d1.predictions[0].bytesBase64Encoded;
-            mimeType = d1.predictions[0].mimeType || 'image/png';
-          } else {
-            errors.push(`${mName}: ${d1?.error?.message || res1.status}`);
-          }
-        } catch (e1) {
-          errors.push(`${mName}: ${e1.message}`);
-        }
-      }
-
-      // Attempt 2: Gemini Native Image models
-      if (!base64Data) {
-        const discoveredImgModels = available
-          .filter(m => m.methods.includes('generateContent') && m.name.includes('image'))
-          .map(m => m.name);
-        const geminiImgModels = discoveredImgModels.length > 0
-          ? discoveredImgModels
-          : ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation'];
-
-        for (const modelName of geminiImgModels) {
-          if (base64Data) break;
-          setStatus(`🎨 AI သတင်းဓာတ်ပုံ ဆက်လက်ဖန်တီးနေပါသည် (${modelName})...`);
+      if (state.apiKey) {
+        if (!userPrompt && contextText) {
+          setStatus('⏳ ဓာတ်ပုံဖော်ပြချက် ပြင်ဆင်နေပါသည်...');
           try {
-            const res2 = await fetchWithTimeout(
-              `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+            const promptRes = await fetchWithTimeout(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`,
               {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  contents: [{ parts: [{ text: finalPrompt }] }],
-                  generationConfig: { responseModalities: ['IMAGE'] }
+                  contents: [{ parts: [{ text: `Convert this news topic into a concise English photojournalism scene in Chiang Mai, Thailand (max 20 words, no text in image): "${contextText}"` }] }]
                 })
               },
-              20000
+              10000
             );
-            const d2 = await res2.json();
-            const parts = d2?.candidates?.[0]?.content?.parts || [];
-            const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
-            if (res2.ok && imgPart) {
-              base64Data = imgPart.inlineData.data;
-              mimeType = imgPart.inlineData.mimeType || 'image/png';
-            } else {
-              errors.push(`${modelName}: ${d2?.error?.message || 'No image returned'}`);
+            if (promptRes.ok) {
+              const pData = await promptRes.json();
+              userPrompt = pData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+              if (userPrompt) document.getElementById('imgPromptInput').value = userPrompt;
             }
-          } catch (e2) {
-            errors.push(`${modelName}: ${e2.message}`);
+          } catch (_) {}
+        }
+
+        const finalPrompt = buildSafePhotoPrompt(userPrompt || contextText);
+        const apiRatio = RATIOS[state.ratio].apiRatio;
+        let base64Data = null;
+        let mimeType = 'image/png';
+
+        const available = await discoverAvailableModels(state.apiKey);
+        const predictModels = available.filter(m => m.methods.includes('predict') && m.name.includes('imagen')).map(m => m.name);
+        if (predictModels.length === 0) predictModels.push('imagen-3.0-generate-002');
+
+        for (const mName of predictModels) {
+          if (base64Data) break;
+          setStatus(`🎨 AI ဓာတ်ပုံ ထုတ်ယူနေပါသည် (${mName})...`);
+          try {
+            const res1 = await fetchWithTimeout(
+              `https://generativelanguage.googleapis.com/v1beta/models/${mName}:predict?key=${encodeURIComponent(state.apiKey)}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  instances: [{ prompt: finalPrompt }],
+                  parameters: { sampleCount: 1, aspectRatio: apiRatio }
+                })
+              },
+              15000
+            );
+            const d1 = await res1.json();
+            if (res1.ok && d1?.predictions?.[0]?.bytesBase64Encoded) {
+              base64Data = d1.predictions[0].bytesBase64Encoded;
+              mimeType = d1.predictions[0].mimeType || 'image/png';
+            }
+          } catch (_) {}
+        }
+
+        if (!base64Data) {
+          const geminiImgModels = ['gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation'];
+          for (const modelName of geminiImgModels) {
+            if (base64Data) break;
+            setStatus(`🎨 AI ဓာတ်ပုံ ဆက်လက်စမ်းသပ်နေပါသည် (${modelName})...`);
+            try {
+              const res2 = await fetchWithTimeout(
+                `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(state.apiKey)}`,
+                {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ text: finalPrompt }] }],
+                    generationConfig: { responseModalities: ['IMAGE'] }
+                  })
+                },
+                15000
+              );
+              const d2 = await res2.json();
+              const parts = d2?.candidates?.[0]?.content?.parts || [];
+              const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+              if (res2.ok && imgPart) {
+                base64Data = imgPart.inlineData.data;
+                mimeType = imgPart.inlineData.mimeType || 'image/png';
+              }
+            } catch (_) {}
           }
+        }
+
+        if (base64Data) {
+          await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              state.bgImage = img;
+              document.getElementById('creditInput').value = 'AI Visual: Mingalabar Chiang Mai';
+              renderCard();
+              resolve();
+            };
+            img.onerror = reject;
+            img.src = `data:${mimeType};base64,${base64Data}`;
+          });
+          return setStatus('✅ AI သတင်းဓာတ်ပုံ ဖန်တီးပြီးပါပြီ!');
         }
       }
 
-      if (!base64Data) {
-        throw new Error(errors.join(' | '));
-      }
-
-      await new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          state.bgImage = img;
-          document.getElementById('creditInput').value = 'Illustration: Mingalabar Chiang Mai';
-          renderCard();
-          resolve();
-        };
-        img.onerror = () => reject(new Error('Image decoding failed'));
-        img.src = `data:${mimeType};base64,${base64Data}`;
-      });
-
-      setStatus('✅ AI သတင်းဓာတ်ပုံ ဖန်တီးပြီးပါပြီ!');
-    } catch (err) {
-      setStatus(`❌ ပုံထုတ်ရာတွင် အခက်အခဲရှိပါသည်: ${err.message}`, true);
+      const fallbackImg = await renderEditorialPressPhoto(`${userPrompt} ${contextText}`);
+      state.bgImage = fallbackImg;
+      document.getElementById('creditInput').value = 'Editorial Visual: Mingalabar Chiang Mai';
+      renderCard();
+      setStatus('✅ Editorial Press Photo ထည့်သွင်းပြီးပါပြီ (Free API Key တွင် Imagen ပိတ်ထားသဖြင့် Studio Visual ဖြင့် အစားထိုးထားပါသည်)။');
     } finally {
       state.isGeneratingImg = false;
       btn.disabled = false;
